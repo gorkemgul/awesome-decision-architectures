@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**13 models · Reviewed 2026-10-21**
+**9 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -20,15 +20,11 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [AutoTrust-JEV-27B v1.1](#autotrust-jev-27b-v1-1) | — | T → noul, choice | custom |
 | [Intern-Decision](#intern-decision) | 2026-10-15 | T, I → noul, choice, score | custom |
 | [JevK5](#jevk5) | — | T → noul, choice, score | systemone |
-| [Large Decision Models](#ldm) | 2026-10-11 | T → choice | custom |
 | [lev](#lev) | — | T → noul, choice, score | systemone |
 | [Matilda-Jev](#matilda-jev) | — | T, I → noul, choice, score | systemone |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | — | T → noul, choice, score | systemone |
-| [SanSi](#sansi) | 2026-10-06 | T → choice | custom |
 | [SII-Decision](#sii-decision) | 2026-10-02 | T → noul, choice, score | custom |
 | [StartLux-Decision](#startlux-decision) | 2026-10-12 | T, I → noul, choice, score | systemone |
-| [System X](#system-x) | 2026-10-18 | T → choice | custom |
-| [Visual Jev](#visual-jev) | 2026-09-22 | T, I → choice | custom |
 | [W1-JEV](#w1-jev) | — | T → noul, choice, score | custom |
 
 </details>
@@ -112,29 +108,6 @@ JevK5 is an independent open-weight alternative to TypeSafe's Jev, released by a
 
 </details>
 
-<a id="ldm"></a>
-
-### Large Decision Models
-
-A LoRA-adapted decoder performs one prefill, projects the final input hidden state through its existing LM head, selects the caller's option logits and softmaxes them.
-
-Large Decision Models (LDMs) adapt language models to answer run-time label-set decisions with explicit probabilities in one prefill pass. The paper combines diverse decision supervision with self-posed reasoning distillation, then optionally routes low-margin cases to a generative rollout; the LDM readout itself does not generate. It evaluates the trained family on the DecisionVista schema-transfer suite and links its code repository.
-
-[Paper](https://arxiv.org/abs/2610.15501) · [GitHub](https://github.com/JianhuiWei7/LDM)
-
-![Large Decision Models — Figure 1 (PDF p. 2)](../assets/architectures/ldm.png)
-
-*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2610.15501)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T → choice · **Interaction:** custom
-
-The paper evaluates three base-model families and reports a 182x latency reduction relative to reasoning rollout for Gemma-4-31B. Its confidence router is a separate selective-reasoning deployment path; the LDM's primary readout is the LM-head option-logit softmax. The paper links JianhuiWei7/LDM.
-
-</details>
-
 <a id="lev"></a>
 
 ### lev
@@ -212,31 +185,6 @@ MiniCPM5-2B-Jev is a System One decision model released by ytbai on top of OpenB
 
 </details>
 
-<a id="sansi"></a>
-
-### SanSi
-
-Frozen Ouro looped decoder with shared rank-64 LoRA adapters and a rank-16 correction to the option-letter LM-head rows; the same transformer stack is applied repeatedly and emits a temperature-scaled option softmax after every loop.
-
-SanSi is a family of looped typed decision models built on Ouro. Rather than generate a rationale, it repeatedly applies the same pretrained transformer stack and reads an option distribution after each loop, allowing a caller to choose a one- through eight-loop compute budget from the same trained model. The paper trains all loop readouts with cross-entropy plus Brier score and evaluates the resulting models on 10,027 decisions from 59 sources, including depth-controlled reasoning tests.
-
-[Paper](https://arxiv.org/abs/2610.07730) · GitHub: no author-linked repository found
-
-![SanSi — Figure 2 (PDF p. 3)](../assets/architectures/sansi.png)
-
-*Figure 2 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.07730)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T → choice · **Interaction:** custom
-
-The paper documents declared-option probabilities, not separate noul or score request types. Its 1.4B and 2.6B variants keep the backbone frozen and train shared LoRA adapters plus per-loop readouts.
-
-**Variants:** SanSi (Ouro-1.4B); SanSi-2.6B (Ouro-2.6B).
-
-</details>
-
 <a id="sii-decision"></a>
 
 ### SII-Decision
@@ -286,56 +234,6 @@ Paper arXiv 2610.17309 (v1 submitted 2026-10-12, v2 2026-10-20; technical report
 **License:** code: Apache-2.0; weights: cc-by-nc-4.0.
 
 **Variants:** StartLux-Decision-v1.1 Instant 0.8B, 2B, 4B, 9B and 27B (bidirectional prompt attention, single pass); StartLux-Decision-v1.1 AutoThink 4B, 9B and 27B (confidence-gated reasoning, RLCD2; no 0.8B or 2B); StartLux-Decision-v1 0.8B, 2B, 4B, 9B, 27B and 35B-A3B (first release; Decision Index 0.2.1 and JevBench public results on its cards); GGUF (Q8_0, Q4_K_M, BF16) and MLX 8-bit and 4-bit builds of the above (format conversions).
-
-</details>
-
-<a id="system-x"></a>
-
-### System X
-
-Qwen3 causal decoder with a mergeable LoRA adapter whose unchanged LM head scores each bracketed option suffix from copies of one prompt KV cache; when a reply option wins or confidence is low, greedy text decoding continues from that same cache.
-
-System X is an open decision layer that makes a categorical decision from an LLM prompt without generating an answer token, then can produce a short customer-facing reply without rereading the state. It scores the tokenized numeric suffix of every supplied option from a single Qwen3 prompt prefill and normalizes those scores. A REPLY_WITH_TEXT option and a confidence threshold select continuation from the preserved cache; otherwise it returns the highest-probability action. The paper evaluates the decision and reply procedure with adapted Qwen3 checkpoints and releases code and models.
-
-[Paper](https://arxiv.org/abs/2610.25456) · [GitHub](https://github.com/Turinglogicuk/system-x)
-
-![System X — Figure 1 (PDF p. 4)](../assets/architectures/system-x.png)
-
-*Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.25456)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T → choice · **Interaction:** custom
-
-Paper v1 uses Qwen3 with a LoRA adapter and no added layers or output head. Option suffixes may contain multiple tokens; the implementation scores them teacher-forced from copies of the prompt cache and batches up to 32 suffixes. Text is generated only after the decision selects REPLY_WITH_TEXT or falls below the configured threshold, so it is not a typed text-output readout.
-
-**Variants:** System X (repository v2, Qwen3-0.6B); System X+ (repository v3, Qwen3-0.6B); System X v4 (Qwen3-1.7B).
-
-</details>
-
-<a id="visual-jev"></a>
-
-### Visual Jev
-
-Qwen3-VL decoder that encodes an image and shared public context into one cached prefix, executes isolated question-and-option suffixes in a batch, and normalizes the backbone LM-head candidate-token logits over valid options.
-
-Visual Jev is a visual typed-decision system for efficiently answering many independent forced-choice questions about one image. It caches the image and shared-context prefix, runs each question suffix against that prefix in a batch, and reads candidate probabilities from the existing language-model head. The paper separates the effects of answer-supervised post-training, LM-head versus typed-head readout, and shared/batched execution, then evaluates the chosen design on four visual benchmarks.
-
-[Paper](https://arxiv.org/abs/2609.25845) · [GitHub](https://github.com/guanxuyu-sv/Visual-Jev)
-
-![Visual Jev — Figure 1 (PDF p. 2)](../assets/architectures/visual-jev.png)
-
-*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2609.25845)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T, I → choice · **Interaction:** custom
-
-The reported system uses LM-head candidate-token logits rather than the paper's matched typed-head control. Question suffixes are isolated from one another; the paper notes that cache/batching paths can introduce small mixed-precision numerical differences. The paper front page links the project website and GitHub repository.
-
-**Variants:** Qwen3-VL-4B backbone; Qwen3-VL-8B backbone.
 
 </details>
 

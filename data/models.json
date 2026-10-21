@@ -335,43 +335,6 @@
    ]
   },
   {
-   "id": "ci-decision",
-   "name": "CI-Decision",
-   "category": "decoder-head",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A decoder decision head isolates candidate blocks behind a shared causal prefix and resets their positions, then applies a candidate softmax so each candidate score cannot use other candidates' tokens",
-   "description": "CI-Decision is the candidate-independent block-causal decision architecture studied across Gemma 3 and Qwen3 backbones. Its mask preserves causal computation within the prefix and each candidate but blocks cross-candidate attention, while equal candidate positions remove serialization-order features. The paper links code and a released Qwen3-4B CI decision checkpoint.",
-   "notes": "The paper reports lower permutation flip rates without a systematic quality penalty in matched causal-versus-CI runs, and releases a Qwen3-4B artifact trained on 250,000 decision examples. The paper links guyAmit/ci-decision-models and its Hugging Face artifact.",
-   "variants": [
-    "Qwen3-4B CI Decision 4096 proof-of-concept"
-   ],
-   "source_date": "2026-10-01",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "Permutation-Robust Decision Modeling with Candidate-Independent Block-Causal Attention",
-     "url": "https://arxiv.org/abs/2610.01601",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "guyAmit/ci-decision-models",
-     "url": "https://github.com/guyAmit/ci-decision-models",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
-    }
-   ]
-  },
-  {
    "id": "d1-omni",
    "name": "d1-omni-600M",
    "category": "encoder",
@@ -443,44 +406,6 @@
      "url": "https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision",
      "reviewed_on": "2026-10-21",
      "review_level": "model-card"
-    }
-   ]
-  },
-  {
-   "id": "fundm",
-   "name": "FunDM",
-   "category": "decoder-head",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A frozen Qwen3-8B causal decoder stopped at layer 24, with learned projections of the contextual option states and answer state into a dot-product choice head; the +1T variant adds one bidirectional transformer layer to that head",
-   "description": "FunDM is a label-free choice decision model distilled from the answer probabilities of a frozen language model. It places the question and all options in one causal prompt, stops Qwen3-8B after 24 of 36 layers, and uses learned option-key and answer-query projections to softmax over the supplied options. The primary FunDM head and the FunDM+1T head are trained with KL divergence to the frozen full model's renormalized option-letter probabilities, not correct-answer labels. The paper also trains analogous heads for selecting coding-agent runs and releases the code.",
-   "notes": "The paper reports authors' eight-benchmark mean accuracies of 0.747 for FunDM and 0.750 for FunDM+1T versus 0.757 for the 36-layer teacher, with 1.56–1.57 times batched vLLM throughput and about one-third lower peak allocator memory on its MMLU-Pro protocol. The reported heads have 1.05M and 5.38M trainable parameters respectively. The paper links the author repository; no license is asserted here because it was not established from the reviewed paper.",
-   "variants": [
-    "FunDM",
-    "FunDM+1T"
-   ],
-   "source_date": "2026-10-12",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "FunDM: Cheap & Label-Free Decision Models from Frozen Language Models",
-     "url": "https://arxiv.org/abs/2610.17175",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "Ujjawal-K-Panchal/FunDM",
-     "url": "https://github.com/Ujjawal-K-Panchal/FunDM",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
     }
    ]
   },
@@ -822,41 +747,6 @@
    ]
   },
   {
-   "id": "lavoir",
-   "name": "LAVOIR",
-   "category": "encoder",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A bidirectional Laya-derived encoder that reads option markers and a second block of missing-information slot markers; an option scorer returns choice probabilities while a small value-of-information head reads every slot in the same forward pass",
-   "description": "LAVOIR (Laya with Value-Of-Information Routing) is a typed decision encoder for deciding whether, and what, to ask when a state lacks information. It adds slot markers after the candidate options in a shared input sequence. The encoder scores the options and a separate head predicts the expected improvement in the probability of the correct decision from asking each slot; a Gini-impurity cap bounds that predicted value. When the best value exceeds the declared question cost, the system asks the slot's template question; otherwise it decides or hands off. The paper trains the value head from rule-defined profiles and evaluates both the single-pass decisions and the resulting question policy.",
-   "notes": "Paper results are the authors' controlled schemas and real ABCD/SGD conversations: on the reported seen schemas its question-policy AUC is 0.799 versus 0.797 for the greedy oracle, and at at most 0.5 questions per conversation it reports a 14.1-point gain over never asking. The paper describes a 31 ms median decision on a GH200. The code repository is linked in the paper; the final fitted model is on Hugging Face under CC BY-NC 4.0, while the general single-turn mixture is not redistributed. The paper reports that its controlled model collapsed on its yes/no benchmarks, so this card lists only the documented choice behavior.",
-   "variants": [],
-   "source_date": "2026-09-25",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "LAVOIR: Teaching a Single-Pass Decision Encoder When and What to Ask with Amortized Value of Information",
-     "url": "https://arxiv.org/abs/2609.30706",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "moganai/lavoir",
-     "url": "https://github.com/moganai/lavoir",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    }
-   ]
-  },
-  {
    "id": "laya",
    "name": "Laya",
    "category": "encoder",
@@ -889,41 +779,6 @@
      "url": "https://huggingface.co/convaiinnovations/laya",
      "reviewed_on": "2026-10-21",
      "review_level": "model-card"
-    }
-   ]
-  },
-  {
-   "id": "ldm",
-   "name": "Large Decision Models",
-   "category": "lm-logit",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A LoRA-adapted decoder performs one prefill, projects the final input hidden state through its existing LM head, selects the caller's option logits and softmaxes them",
-   "description": "Large Decision Models (LDMs) adapt language models to answer run-time label-set decisions with explicit probabilities in one prefill pass. The paper combines diverse decision supervision with self-posed reasoning distillation, then optionally routes low-margin cases to a generative rollout; the LDM readout itself does not generate. It evaluates the trained family on the DecisionVista schema-transfer suite and links its code repository.",
-   "notes": "The paper evaluates three base-model families and reports a 182x latency reduction relative to reasoning rollout for Gemma-4-31B. Its confidence router is a separate selective-reasoning deployment path; the LDM's primary readout is the LM-head option-logit softmax. The paper links JianhuiWei7/LDM.",
-   "variants": [],
-   "source_date": "2026-10-11",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "Large Decision Models: Repurposing Large Language Models as Single-Pass Decision Makers",
-     "url": "https://arxiv.org/abs/2610.15501",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "JianhuiWei7/LDM",
-     "url": "https://github.com/JianhuiWei7/LDM",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
     }
    ]
   },
@@ -963,41 +818,6 @@
      "kind": "repository",
      "title": "Abhinavexists/lev README",
      "url": "https://github.com/Abhinavexists/lev",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
-    }
-   ]
-  },
-  {
-   "id": "looped-lev",
-   "name": "LEV (Looped)",
-   "category": "decoder-head",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A natively looped decoder reruns its shared layer stack over one packed decision request, with a shared pointer head reading option and decide positions after every loop step and a learned stopper selecting depth",
-   "description": "LEV is a looped decision-model family that adds compute by rerunning layers instead of generating reasoning tokens. It trains all loop depths jointly so the same checkpoint can return a choice distribution after any step, while a lightweight stopper chooses an on-demand depth using agreement with the deepest readout. The paper releases code and model collection links and evaluates three looped backbones on JevBench and held-out panels.",
-   "notes": "The paper reports that a 2.6B LEV rises from 63.2% at depth one to 76.2% at depth four on JevBench, and that on-demand stopping saves 15–24% computation for under one accuracy point. The paper links the OpenLAIR/lev repository and a Hugging Face model collection.",
-   "variants": [],
-   "source_date": "2026-10-14",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "LEV: Thinking Fast and Deep with Looped Decision Models",
-     "url": "https://arxiv.org/abs/2610.20951",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "OpenLAIR/lev",
-     "url": "https://github.com/OpenLAIR/lev",
      "reviewed_on": "2026-10-21",
      "review_level": "readme"
     }
@@ -1044,50 +864,6 @@
      "url": "https://huggingface.co/Maincode/matilda-jev-v1.5",
      "reviewed_on": "2026-10-21",
      "review_level": "model-card"
-    }
-   ]
-  },
-  {
-   "id": "metaencoder",
-   "name": "MetaEncoder",
-   "category": "encoder",
-   "inputs": [
-    "T",
-    "I",
-    "V"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Muse-Glimmer 30B multimodal causal decoder repurposed as a bi-encoder: normalized final-token representations independently encode a request and each candidate, and cosine similarities divided by a temperature are softmaxed across the candidate set",
-   "description": "MetaEncoder is a general-purpose multimodal instruction-following bi-encoder for closed-set decisions and open-set retrieval. A request written in natural language may contain text, images or video, while candidates are separately encoded by the same network; their normalized embeddings are compared by cosine similarity to produce a probability distribution. For small closed sets, the options can additionally be listed in the request. The paper evaluates it on 11 benchmark suites spanning 190 multimodal decision, understanding and retrieval tasks.",
-   "notes": "The paper fine-tunes Muse-Glimmer 30B with unidirectional contrastive learning. Request and candidate embeddings can be cached independently; candidates scale from small closed sets to indexed open sets. Its paper links both the Hugging Face model and the evaluation repository.",
-   "variants": [],
-   "source_date": "2026-10-08",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "MetaEncoder: Exploring the Limit of Bi-Encoders for Multimodal System One Decision Making with Natural Language Interface",
-     "url": "https://arxiv.org/abs/2610.11316",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "model-card",
-     "title": "facebook/meta-encoder model card",
-     "url": "https://huggingface.co/facebook/meta-encoder",
-     "reviewed_on": "2026-10-21",
-     "review_level": "model-card"
-    },
-    {
-     "kind": "repository",
-     "title": "facebook/meta-encoder-eval",
-     "url": "https://github.com/facebook/meta-encoder-eval",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
     }
    ]
   },
@@ -1165,43 +941,6 @@
      "url": "https://github.com/yuting-ai/minicpm5-2b-jev",
      "reviewed_on": "2026-10-21",
      "review_level": "readme"
-    }
-   ]
-  },
-  {
-   "id": "mjev-spatial",
-   "name": "MJev-Spatial",
-   "category": "decoder-head",
-   "inputs": [
-    "T",
-    "I"
-   ],
-   "outputs": [
-    "choice",
-    "score"
-   ],
-   "interaction": "custom",
-   "architecture": "A Qwen3.5-4B vision-language decoder that scores each contextual candidate through the backbone's reused final-layer query/key projections, with shared candidate classification at every option, numeric-bin, and image-region refinement stage",
-   "description": "MJev-Spatial is a multimodal System One model for direct spatial decisions. It treats supplied answer options as candidates and converts numerical values and image locations to coarse-to-fine candidate bins or regions. The final-layer query and key projections of a Qwen3.5-4B backbone score the contextual candidate content without an added parameterized decision head. Each classification stage returns a distribution in one forward pass; a deterministic controller constructs later refinement candidates from earlier selections. The paper jointly trains the stages across 12.3 million spatial question-answer pairs and evaluates option selection, numerical estimation, and pointing on twelve benchmarks.",
-   "notes": "The paper reports an authors' overall score of 65.64% across its twelve benchmarks, first place on seven, and a 160.6 ms mean batch-one query latency under its timing protocol. It links the author code repository. The classifier's numeric bins and image regions are recorded as score and choice outputs; it does not document a Noul interface.",
-   "variants": [],
-   "source_date": "2026-10-15",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "MJev-Spatial: System One Spatial Intelligence via Native Attention Matching",
-     "url": "https://arxiv.org/abs/2610.22276",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "Fr0zenCrane/MJev-Spatial",
-     "url": "https://github.com/Fr0zenCrane/MJev-Spatial",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
     }
    ]
   },
@@ -1511,34 +1250,6 @@
    ]
   },
   {
-   "id": "prism-1",
-   "name": "Prism-1",
-   "category": "decoder-head",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "A LoRA-tuned causal decoder reads each option in a same-position block that can attend only to shared context and itself, then softmaxes a learned last-token score across option blocks",
-   "description": "Prism-1 is a single-pass decision readout designed to satisfy order invariance and Luce's choice axiom by construction. It packs the shared context once and isolates same-position option blocks, so an option score cannot depend on sibling options; a softmax over the block scores produces the choice distribution. The paper trains and evaluates the readout on Qwen3-8B and Gemma 4 12B across five decision benchmarks.",
-   "notes": "The score is log P(yes | context, option) minus log P(no | context, option), read at each option block's last token. The paper reports no answer changes under shuffling and no probability movement among original options after an irrelevant option is added. No author-linked repository or released Prism-1 checkpoint was identified in the paper.",
-   "variants": [],
-   "source_date": "2026-10-15",
-   "source_date_kind": "paper",
-   "github_status": "not-found",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "Prism-1: Position- and Rival-Independent Scoring for System One Models",
-     "url": "https://arxiv.org/abs/2610.22066",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    }
-   ]
-  },
-  {
    "id": "qwen-audio-jev",
    "name": "Qwen-Audio-Jev",
    "category": "decoder-head",
@@ -1564,37 +1275,6 @@
      "kind": "paper",
      "title": "Qwen-Audio-Jev: A Unified Interface for Audio Decisions",
      "url": "https://arxiv.org/abs/2610.21614",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    }
-   ]
-  },
-  {
-   "id": "sansi",
-   "name": "SanSi",
-   "category": "lm-logit",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Frozen Ouro looped decoder with shared rank-64 LoRA adapters and a rank-16 correction to the option-letter LM-head rows; the same transformer stack is applied repeatedly and emits a temperature-scaled option softmax after every loop",
-   "description": "SanSi is a family of looped typed decision models built on Ouro. Rather than generate a rationale, it repeatedly applies the same pretrained transformer stack and reads an option distribution after each loop, allowing a caller to choose a one- through eight-loop compute budget from the same trained model. The paper trains all loop readouts with cross-entropy plus Brier score and evaluates the resulting models on 10,027 decisions from 59 sources, including depth-controlled reasoning tests.",
-   "notes": "The paper documents declared-option probabilities, not separate noul or score request types. Its 1.4B and 2.6B variants keep the backbone frozen and train shared LoRA adapters plus per-loop readouts.",
-   "variants": [
-    "SanSi (Ouro-1.4B)",
-    "SanSi-2.6B (Ouro-2.6B)"
-   ],
-   "source_date": "2026-10-06",
-   "source_date_kind": "paper",
-   "github_status": "not-found",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "SanSi: A Looped Typed Decision Model for System 1.5 Thinking",
-     "url": "https://arxiv.org/abs/2610.07730",
      "reviewed_on": "2026-10-21",
      "review_level": "paper"
     }
@@ -1716,45 +1396,6 @@
    ]
   },
   {
-   "id": "system-x",
-   "name": "System X",
-   "category": "lm-logit",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Qwen3 causal decoder with a mergeable LoRA adapter whose unchanged LM head scores each bracketed option suffix from copies of one prompt KV cache; when a reply option wins or confidence is low, greedy text decoding continues from that same cache",
-   "description": "System X is an open decision layer that makes a categorical decision from an LLM prompt without generating an answer token, then can produce a short customer-facing reply without rereading the state. It scores the tokenized numeric suffix of every supplied option from a single Qwen3 prompt prefill and normalizes those scores. A REPLY_WITH_TEXT option and a confidence threshold select continuation from the preserved cache; otherwise it returns the highest-probability action. The paper evaluates the decision and reply procedure with adapted Qwen3 checkpoints and releases code and models.",
-   "notes": "Paper v1 uses Qwen3 with a LoRA adapter and no added layers or output head. Option suffixes may contain multiple tokens; the implementation scores them teacher-forced from copies of the prompt cache and batches up to 32 suffixes. Text is generated only after the decision selects REPLY_WITH_TEXT or falls below the configured threshold, so it is not a typed text-output readout.",
-   "variants": [
-    "System X (repository v2, Qwen3-0.6B)",
-    "System X+ (repository v3, Qwen3-0.6B)",
-    "System X v4 (Qwen3-1.7B)"
-   ],
-   "source_date": "2026-10-18",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "System X: An LLM Decision Model That Replies from Its Own KV Cache",
-     "url": "https://arxiv.org/abs/2610.25456",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "Turinglogicuk/system-x",
-     "url": "https://github.com/Turinglogicuk/system-x",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
-    }
-   ]
-  },
-  {
    "id": "ufakzeka-karar",
    "name": "ufakzeka-karar",
    "category": "decoder-head",
@@ -1792,46 +1433,6 @@
    ]
   },
   {
-   "id": "unijev",
-   "name": "UniJev",
-   "category": "decoder-head",
-   "inputs": [
-    "T",
-    "I",
-    "V"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Qwen3.5 multimodal backbone with a shared candidate-scoring decision head: projected candidate-end and decision-marker states are scored by scaled inner product and softmaxed in one pass",
-   "description": "UniJev is a trimodal System One decision model for text, image, and video requests. It scores the supplied candidates with one shared head over a Qwen3.5 multimodal backbone, then applies CORA, a supervised confidence-alignment stage that moves prediction confidence toward the empirical accuracy of its confidence bin. The paper evaluates 2B and 9B models across all three modalities and releases the code.",
-   "notes": "The paper documents candidate-choice probabilities; it does not establish a typed noul or score interface. Candidate and decision states are linearly projected to a shared dimension before scoring. CORA follows joint supervised training and is not an inference-time histogram map.",
-   "variants": [
-    "UniJev 2B",
-    "UniJev 9B"
-   ],
-   "source_date": "2026-10-19",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "UniJev: Separating Accuracy from Calibration in Trimodal System One Decision Models",
-     "url": "https://arxiv.org/abs/2610.25784",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "wjnwjnwj/UniJev",
-     "url": "https://github.com/wjnwjnwj/UniJev",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
-    }
-   ]
-  },
-  {
    "id": "verdict",
    "name": "Verdict",
    "category": "encoder",
@@ -1861,78 +1462,6 @@
      "url": "https://arxiv.org/abs/2610.20778",
      "reviewed_on": "2026-10-21",
      "review_level": "paper"
-    }
-   ]
-  },
-  {
-   "id": "videojev",
-   "name": "VideoJev",
-   "category": "decoder-head",
-   "inputs": [
-    "T",
-    "V"
-   ],
-   "outputs": [
-    "noul",
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Pretrained causal video-language model with its final MLP bypassed and its output head replaced by normalized query and candidate projections; <|option_end|> and <|decide|> readout states yield candidate similarity scores in one pass",
-   "description": "VideoJev is a video System One model family for multiple-choice video QA and temporal grounding. Video tokens are prefixed once, while text options or timestamp intervals are represented as candidates; a shared scorer turns the candidate and decision readouts into softmax option probabilities or sigmoid interval-membership scores. The paper trains 4B and 35B-A3B versions and evaluates accuracy, calibration, temporal grounding, and reuse of the video prefix across queries.",
-   "notes": "Text options use a softmax over candidate scores. For temporal grounding, timestamp candidates receive sigmoid membership scores and the model decodes a contiguous span. Cached inference reuses the video prefix; joint inference places multiple queries after one prefix.",
-   "variants": [
-    "VideoJev-4B",
-    "VideoJev-35B-A3B"
-   ],
-   "source_date": "2026-10-13",
-   "source_date_kind": "paper",
-   "github_status": "not-found",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "VideoJev: System One Model for Video Understanding and Interaction",
-     "url": "https://arxiv.org/abs/2610.18615",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    }
-   ]
-  },
-  {
-   "id": "visual-jev",
-   "name": "Visual Jev",
-   "category": "lm-logit",
-   "inputs": [
-    "T",
-    "I"
-   ],
-   "outputs": [
-    "choice"
-   ],
-   "interaction": "custom",
-   "architecture": "Qwen3-VL decoder that encodes an image and shared public context into one cached prefix, executes isolated question-and-option suffixes in a batch, and normalizes the backbone LM-head candidate-token logits over valid options",
-   "description": "Visual Jev is a visual typed-decision system for efficiently answering many independent forced-choice questions about one image. It caches the image and shared-context prefix, runs each question suffix against that prefix in a batch, and reads candidate probabilities from the existing language-model head. The paper separates the effects of answer-supervised post-training, LM-head versus typed-head readout, and shared/batched execution, then evaluates the chosen design on four visual benchmarks.",
-   "notes": "The reported system uses LM-head candidate-token logits rather than the paper's matched typed-head control. Question suffixes are isolated from one another; the paper notes that cache/batching paths can introduce small mixed-precision numerical differences. The paper front page links the project website and GitHub repository.",
-   "variants": [
-    "Qwen3-VL-4B backbone",
-    "Qwen3-VL-8B backbone"
-   ],
-   "source_date": "2026-09-22",
-   "source_date_kind": "paper",
-   "github_status": "author-linked",
-   "sources": [
-    {
-     "kind": "paper",
-     "title": "Visual Jev: Accurate and Efficient Decisions from Shared Visual Context",
-     "url": "https://arxiv.org/abs/2609.25845",
-     "reviewed_on": "2026-10-21",
-     "review_level": "paper"
-    },
-    {
-     "kind": "repository",
-     "title": "guanxuyu-sv/Visual-Jev",
-     "url": "https://github.com/guanxuyu-sv/Visual-Jev",
-     "reviewed_on": "2026-10-21",
-     "review_level": "readme"
     }
    ]
   },

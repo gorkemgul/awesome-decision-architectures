@@ -6,13 +6,13 @@ This is a curated research snapshot of System One decision models: models that t
 
 ## Inclusion and grouping
 
-Each entry is a named family or a distinct unnamed architecture that answers typed questions about a state with probabilities, has its readout mechanism described in a primary source (paper, model card, official README or documentation) and reports its own evaluation. The following are outside this catalog:
+Each entry is a Jev-like model: a named family or a distinct unnamed architecture whose requests carry a state and typed questions with declared options, whose primary sources document at least yes/no (`noul`) and multiple-choice (`choice`) questions, and whose default answer is a probability per option read out in a single forward pass (optional thinking or fallback modes are allowed). It answers typed questions about a state with probabilities, has its readout mechanism described in a primary source (paper, model card, official README or documentation) and reports its own evaluation. The following are outside this catalog:
 
 - quantizations and format conversions (GGUF, ONNX, MLX, CoreML)
 - task fine-tunes of another family
 - smoke tests and empty cards
 - fixed-label classifiers, rerankers, reward models and LLM-as-judge setups
-- general text-generating LLMs
+- general text-generating LLMs, general embedding or retrieval models, and decision systems that only support multiple choice
 
 Papers are screened systematically through the [arXiv collection](decision-arxiv-daily.md). Releases without a paper are selected: an open-weight family without a paper or technical report enters when its main repository has at least 10 likes on Hugging Face on the review date, and undisclosed commercial interfaces are added editorially. The like count is a dated, reproducible proxy for community adoption, not a quality judgment. Sizes and quantizations of a family are variants. An open-weight model whose readout is not described in any primary source stays out until a source describes it. An undisclosed commercial interface goes under API.
 

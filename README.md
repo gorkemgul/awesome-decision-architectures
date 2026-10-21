@@ -6,7 +6,7 @@ A visual catalog of System One decision models: models that answer typed questio
 
 > Built on the structure of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), itself adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).
 
-**48 models and families · Reviewed 2026-10-21**
+**35 models and families · Reviewed 2026-10-21**
 
 [Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/decision-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)
 
@@ -15,9 +15,9 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 | Collection | Models |
 | --- | ---: |
 | [Label-as-input precursors](models/precursors.md) | 0 |
-| [Decoder backbones with decision heads](models/decoder-head.md) | 21 |
-| [Language-model logit readout](models/lm-logit.md) | 13 |
-| [Encoder and cross-encoder decision models](models/encoder.md) | 12 |
+| [Decoder backbones with decision heads](models/decoder-head.md) | 14 |
+| [Language-model logit readout](models/lm-logit.md) | 9 |
+| [Encoder and cross-encoder decision models](models/encoder.md) | 10 |
 | [Compact and on-device decision models](models/compact.md) | 1 |
 | [Commercial decision interfaces](models/api.md) | 1 |
 
@@ -26,7 +26,7 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice · score. [Scope and labels](docs/methodology.md#inputs-outputs-and-interaction).
 
 <details>
-<summary>Alphabetical model list · 48 entries</summary>
+<summary>Alphabetical model list · 35 entries</summary>
 
 | Model | Group | Input → output |
 | --- | --- | --- |
@@ -38,10 +38,8 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [Bekko System One v0](#bekko-system-one) | Compact | T → noul, choice, score |
 | [Bongard](#bongard) | Encoder | T, I → noul, choice, score |
 | [Chinese-Jev](#chinese-jev) | Encoder | T → noul, choice, score |
-| [CI-Decision](#ci-decision) | Decoder head | T → choice |
 | [d1-omni-600M](#d1-omni) | Encoder | T, I, A → noul, choice, score |
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | Encoder | T → noul, choice, score |
-| [FunDM](#fundm) | Decoder head | T → choice |
 | [GEV-26B-Decide](#gev-26b-decide) | Decoder head | T, I → noul, choice, score |
 | [Intern-Decision](#intern-decision) | LM logit | T, I → noul, choice, score |
 | [Jev](#jev) | API | T, I → noul, choice, score |
@@ -49,34 +47,23 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [Jeva](#jeva) | Decoder head | T → noul, choice, score |
 | [JevK5](#jevk5) | LM logit | T → noul, choice, score |
 | [Kev](#kev) | Decoder head | T → noul, choice, score |
-| [Large Decision Models](#ldm) | LM logit | T → choice |
-| [LAVOIR](#lavoir) | Encoder | T → choice |
 | [Laya](#laya) | Encoder | T → noul, choice, score |
 | [lev](#lev) | LM logit | T → noul, choice, score |
-| [LEV (Looped)](#looped-lev) | Decoder head | T → choice |
 | [Matilda-Jev](#matilda-jev) | LM logit | T, I → noul, choice, score |
-| [MetaEncoder](#metaencoder) | Encoder | T, I, V → choice |
 | [mini-Jev](#mini-jev) | Decoder head | T → noul, choice, score |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | LM logit | T → noul, choice, score |
-| [MJev-Spatial](#mjev-spatial) | Decoder head | T, I → choice, score |
 | [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | Encoder | T → noul, choice, score |
 | [Narrow Decision Models](#ndm) | Encoder | T → noul, choice, score |
 | [NeoHorse-Jev](#neohorse-jev) | Decoder head | T, I → noul, choice, score |
 | [Open-Jev](#open-jev) | Decoder head | T → noul, choice, score |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | Encoder | T → noul, choice, score |
 | [OpenThai-SystemOne](#openthai-systemone) | Decoder head | T → noul, choice, score |
-| [Prism-1](#prism-1) | Decoder head | T → choice |
 | [Qwen-Audio-Jev](#qwen-audio-jev) | Decoder head | T, A → noul, choice, score |
-| [SanSi](#sansi) | LM logit | T → choice |
 | [SII-Decision](#sii-decision) | LM logit | T → noul, choice, score |
 | [StartLux-Decision](#startlux-decision) | LM logit | T, I → noul, choice, score |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | Decoder head | T → noul, choice, score |
-| [System X](#system-x) | LM logit | T → choice |
 | [ufakzeka-karar](#ufakzeka-karar) | Decoder head | T → noul, choice, score |
-| [UniJev](#unijev) | Decoder head | T, I, V → choice |
 | [Verdict](#verdict) | Encoder | T → noul, choice, score |
-| [VideoJev](#videojev) | Decoder head | T, V → noul, choice |
-| [Visual Jev](#visual-jev) | LM logit | T, I → choice |
 | [W1-JEV](#w1-jev) | LM logit | T → noul, choice, score |
 
 </details>
@@ -183,18 +170,6 @@ Chinese-Jev is a Chinese-language System One family trained first on a general 1
 
 *Figure 4 (PDF p. 7) · [Source](https://arxiv.org/abs/2609.36965)*
 
-<a id="ci-decision"></a>
-
-### CI-Decision
-
-CI-Decision is the candidate-independent block-causal decision architecture studied across Gemma 3 and Qwen3 backbones. Its mask preserves causal computation within the prefix and each candidate but blocks cross-candidate attention, while equal candidate positions remove serialization-order features. The paper links code and a released Qwen3-4B CI decision checkpoint.
-
-[Paper](https://arxiv.org/abs/2610.01601) · [GitHub](https://github.com/guyAmit/ci-decision-models) · [Details](models/decoder-head.md#ci-decision)
-
-![CI-Decision — Figure 1](assets/architectures/ci-decision.png)
-
-*Figure 1 · [Source](https://arxiv.org/abs/2610.01601)*
-
 <a id="d1-omni"></a>
 
 ### d1-omni-600M
@@ -218,18 +193,6 @@ EmbeddingGemma 2 typed decisions is a fine-tune of google/embeddinggemma-2 by mr
 ![EmbeddingGemma 2 typed decisions — Source-based architecture diagram](assets/architectures/embeddinggemma-2-typed-decision-architecture.svg)
 
 *Source-based architecture diagram · [Source](https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision)*
-
-<a id="fundm"></a>
-
-### FunDM
-
-FunDM is a label-free choice decision model distilled from the answer probabilities of a frozen language model. It places the question and all options in one causal prompt, stops Qwen3-8B after 24 of 36 layers, and uses learned option-key and answer-query projections to softmax over the supplied options. The primary FunDM head and the FunDM+1T head are trained with KL divergence to the frozen full model's renormalized option-letter probabilities, not correct-answer labels. The paper also trains analogous heads for selecting coding-agent runs and releases the code.
-
-[Paper](https://arxiv.org/abs/2610.17175) · [GitHub](https://github.com/Ujjawal-K-Panchal/FunDM) · [Details](models/decoder-head.md#fundm)
-
-![FunDM — Figure 1 (PDF p. 3)](assets/architectures/fundm.png)
-
-*Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.17175)*
 
 <a id="gev-26b-decide"></a>
 
@@ -315,30 +278,6 @@ Kev is Jared Palmer's family of small System One decision models that you can tr
 
 *Source-based architecture diagram · [Source](https://github.com/jaredpalmer/kev)*
 
-<a id="ldm"></a>
-
-### Large Decision Models
-
-Large Decision Models (LDMs) adapt language models to answer run-time label-set decisions with explicit probabilities in one prefill pass. The paper combines diverse decision supervision with self-posed reasoning distillation, then optionally routes low-margin cases to a generative rollout; the LDM readout itself does not generate. It evaluates the trained family on the DecisionVista schema-transfer suite and links its code repository.
-
-[Paper](https://arxiv.org/abs/2610.15501) · [GitHub](https://github.com/JianhuiWei7/LDM) · [Details](models/lm-logit.md#ldm)
-
-![Large Decision Models — Figure 1 (PDF p. 2)](assets/architectures/ldm.png)
-
-*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2610.15501)*
-
-<a id="lavoir"></a>
-
-### LAVOIR
-
-LAVOIR (Laya with Value-Of-Information Routing) is a typed decision encoder for deciding whether, and what, to ask when a state lacks information. It adds slot markers after the candidate options in a shared input sequence. The encoder scores the options and a separate head predicts the expected improvement in the probability of the correct decision from asking each slot; a Gini-impurity cap bounds that predicted value. When the best value exceeds the declared question cost, the system asks the slot's template question; otherwise it decides or hands off. The paper trains the value head from rule-defined profiles and evaluates both the single-pass decisions and the resulting question policy.
-
-[Paper](https://arxiv.org/abs/2609.30706) · [GitHub](https://github.com/moganai/lavoir) · [Details](models/encoder.md#lavoir)
-
-![LAVOIR — Figure 3 (PDF p. 4)](assets/architectures/lavoir.png)
-
-*Figure 3 (PDF p. 4) · [Source](https://arxiv.org/abs/2609.30706)*
-
 <a id="laya"></a>
 
 ### Laya
@@ -363,18 +302,6 @@ lev is an open System One decision model released by Interfaze as a LoRA adapter
 
 *assets/how-it-works.png in model card · [Source](https://huggingface.co/interfaze-ai/lev)*
 
-<a id="looped-lev"></a>
-
-### LEV (Looped)
-
-LEV is a looped decision-model family that adds compute by rerunning layers instead of generating reasoning tokens. It trains all loop depths jointly so the same checkpoint can return a choice distribution after any step, while a lightweight stopper chooses an on-demand depth using agreement with the deepest readout. The paper releases code and model collection links and evaluates three looped backbones on JevBench and held-out panels.
-
-[Paper](https://arxiv.org/abs/2610.20951) · [GitHub](https://github.com/OpenLAIR/lev) · [Details](models/decoder-head.md#looped-lev)
-
-![LEV (Looped) — Figure 3 (PDF p. 4)](assets/architectures/looped-lev.png)
-
-*Figure 3 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.20951)*
-
 <a id="matilda-jev"></a>
 
 ### Matilda-Jev
@@ -386,18 +313,6 @@ Matilda-Jev is Maincode's one-pass decision model, a decision checkpoint rather 
 ![Matilda-Jev — Source-based architecture diagram](assets/architectures/matilda-jev-architecture.svg)
 
 *Source-based architecture diagram · [Source](https://huggingface.co/Maincode/matilda-jev-v1)*
-
-<a id="metaencoder"></a>
-
-### MetaEncoder
-
-MetaEncoder is a general-purpose multimodal instruction-following bi-encoder for closed-set decisions and open-set retrieval. A request written in natural language may contain text, images or video, while candidates are separately encoded by the same network; their normalized embeddings are compared by cosine similarity to produce a probability distribution. For small closed sets, the options can additionally be listed in the request. The paper evaluates it on 11 benchmark suites spanning 190 multimodal decision, understanding and retrieval tasks.
-
-[Paper](https://arxiv.org/abs/2610.11316) · [Model card](https://huggingface.co/facebook/meta-encoder) · [GitHub](https://github.com/facebook/meta-encoder-eval) · [Details](models/encoder.md#metaencoder)
-
-![MetaEncoder — Editorial input/output diagram](assets/architectures/metaencoder.svg)
-
-*Editorial input/output diagram · [Source](https://arxiv.org/abs/2610.11316)*
 
 <a id="mini-jev"></a>
 
@@ -422,18 +337,6 @@ MiniCPM5-2B-Jev is a System One decision model released by ytbai on top of OpenB
 ![MiniCPM5-2B-Jev — Source-based architecture diagram](assets/architectures/minicpm5-2b-jev-architecture.svg)
 
 *Source-based architecture diagram · [Source](https://huggingface.co/ytbai/MiniCPM5-2B-Jev)*
-
-<a id="mjev-spatial"></a>
-
-### MJev-Spatial
-
-MJev-Spatial is a multimodal System One model for direct spatial decisions. It treats supplied answer options as candidates and converts numerical values and image locations to coarse-to-fine candidate bins or regions. The final-layer query and key projections of a Qwen3.5-4B backbone score the contextual candidate content without an added parameterized decision head. Each classification stage returns a distribution in one forward pass; a deterministic controller constructs later refinement candidates from earlier selections. The paper jointly trains the stages across 12.3 million spatial question-answer pairs and evaluates option selection, numerical estimation, and pointing on twelve benchmarks.
-
-[Paper](https://arxiv.org/abs/2610.22276) · [GitHub](https://github.com/Fr0zenCrane/MJev-Spatial) · [Details](models/decoder-head.md#mjev-spatial)
-
-![MJev-Spatial — Figure 3](assets/architectures/mjev-spatial.png)
-
-*Figure 3 · [Source](https://arxiv.org/abs/2610.22276)*
 
 <a id="modernbert-ja-310m-jev"></a>
 
@@ -507,18 +410,6 @@ OpenThai-SystemOne is an open Thai and English System One decision model from iA
 
 *Source-based architecture diagram · [Source](https://huggingface.co/iapp/OpenThai-SystemOne)*
 
-<a id="prism-1"></a>
-
-### Prism-1
-
-Prism-1 is a single-pass decision readout designed to satisfy order invariance and Luce's choice axiom by construction. It packs the shared context once and isolates same-position option blocks, so an option score cannot depend on sibling options; a softmax over the block scores produces the choice distribution. The paper trains and evaluates the readout on Qwen3-8B and Gemma 4 12B across five decision benchmarks.
-
-[Paper](https://arxiv.org/abs/2610.22066) · GitHub: no author-linked repository found · [Details](models/decoder-head.md#prism-1)
-
-![Prism-1 — Figure 2 (PDF p. 4)](assets/architectures/prism-1.png)
-
-*Figure 2 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.22066)*
-
 <a id="qwen-audio-jev"></a>
 
 ### Qwen-Audio-Jev
@@ -530,18 +421,6 @@ Qwen-Audio-Jev is a question-conditioned audio decision model that turns an audi
 ![Qwen-Audio-Jev — Figure 1 (PDF p. 4)](assets/architectures/qwen-audio-jev.png)
 
 *Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.21614)*
-
-<a id="sansi"></a>
-
-### SanSi
-
-SanSi is a family of looped typed decision models built on Ouro. Rather than generate a rationale, it repeatedly applies the same pretrained transformer stack and reads an option distribution after each loop, allowing a caller to choose a one- through eight-loop compute budget from the same trained model. The paper trains all loop readouts with cross-entropy plus Brier score and evaluates the resulting models on 10,027 decisions from 59 sources, including depth-controlled reasoning tests.
-
-[Paper](https://arxiv.org/abs/2610.07730) · GitHub: no author-linked repository found · [Details](models/lm-logit.md#sansi)
-
-![SanSi — Figure 2 (PDF p. 3)](assets/architectures/sansi.png)
-
-*Figure 2 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.07730)*
 
 <a id="sii-decision"></a>
 
@@ -579,18 +458,6 @@ This is an open System One style scorer by the Hugging Face user pngwn, shaped a
 
 *Source-based architecture diagram · [Source](https://huggingface.co/pngwn/system-one-qwen3.5-4b-scorer)*
 
-<a id="system-x"></a>
-
-### System X
-
-System X is an open decision layer that makes a categorical decision from an LLM prompt without generating an answer token, then can produce a short customer-facing reply without rereading the state. It scores the tokenized numeric suffix of every supplied option from a single Qwen3 prompt prefill and normalizes those scores. A REPLY_WITH_TEXT option and a confidence threshold select continuation from the preserved cache; otherwise it returns the highest-probability action. The paper evaluates the decision and reply procedure with adapted Qwen3 checkpoints and releases code and models.
-
-[Paper](https://arxiv.org/abs/2610.25456) · [GitHub](https://github.com/Turinglogicuk/system-x) · [Details](models/lm-logit.md#system-x)
-
-![System X — Figure 1 (PDF p. 4)](assets/architectures/system-x.png)
-
-*Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.25456)*
-
 <a id="ufakzeka-karar"></a>
 
 ### ufakzeka-karar
@@ -603,18 +470,6 @@ ufakzeka-karar is ufak AI's open Turkish typed-decision model. It accepts Turkis
 
 *Editorial input/output diagram · [Source](https://github.com/ufakai/ufakzeka-karar)*
 
-<a id="unijev"></a>
-
-### UniJev
-
-UniJev is a trimodal System One decision model for text, image, and video requests. It scores the supplied candidates with one shared head over a Qwen3.5 multimodal backbone, then applies CORA, a supervised confidence-alignment stage that moves prediction confidence toward the empirical accuracy of its confidence bin. The paper evaluates 2B and 9B models across all three modalities and releases the code.
-
-[Paper](https://arxiv.org/abs/2610.25784) · [GitHub](https://github.com/wjnwjnwj/UniJev) · [Details](models/decoder-head.md#unijev)
-
-![UniJev — Figure 2](assets/architectures/unijev.png)
-
-*Figure 2 · [Source](https://arxiv.org/abs/2610.25784)*
-
 <a id="verdict"></a>
 
 ### Verdict
@@ -626,30 +481,6 @@ Verdict-MQ is an open typed-decision encoder designed to answer several independ
 ![Verdict — Figure 1 (PDF p. 3)](assets/architectures/verdict.png)
 
 *Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.20778)*
-
-<a id="videojev"></a>
-
-### VideoJev
-
-VideoJev is a video System One model family for multiple-choice video QA and temporal grounding. Video tokens are prefixed once, while text options or timestamp intervals are represented as candidates; a shared scorer turns the candidate and decision readouts into softmax option probabilities or sigmoid interval-membership scores. The paper trains 4B and 35B-A3B versions and evaluates accuracy, calibration, temporal grounding, and reuse of the video prefix across queries.
-
-[Paper](https://arxiv.org/abs/2610.18615) · GitHub: no author-linked repository found · [Details](models/decoder-head.md#videojev)
-
-![VideoJev — Figure 2](assets/architectures/videojev.png)
-
-*Figure 2 · [Source](https://arxiv.org/abs/2610.18615)*
-
-<a id="visual-jev"></a>
-
-### Visual Jev
-
-Visual Jev is a visual typed-decision system for efficiently answering many independent forced-choice questions about one image. It caches the image and shared-context prefix, runs each question suffix against that prefix in a batch, and reads candidate probabilities from the existing language-model head. The paper separates the effects of answer-supervised post-training, LM-head versus typed-head readout, and shared/batched execution, then evaluates the chosen design on four visual benchmarks.
-
-[Paper](https://arxiv.org/abs/2609.25845) · [GitHub](https://github.com/guanxuyu-sv/Visual-Jev) · [Details](models/lm-logit.md#visual-jev)
-
-![Visual Jev — Figure 1 (PDF p. 2)](assets/architectures/visual-jev.png)
-
-*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2609.25845)*
 
 <a id="w1-jev"></a>
 

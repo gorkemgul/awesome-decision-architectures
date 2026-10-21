@@ -4,13 +4,13 @@
 
 [← Complete catalog](../README.md#models)
 
-**24 model families · 24 papers · 24 new catalog entries · Reviewed 2026-10-21**
+**11 model families · 11 papers · 11 new catalog entries · Reviewed 2026-10-21**
 
 Screens all **230 papers** returned by the pinned arXiv API query `(abs:"Jev" OR abs:"System One" OR abs:"typed decision" OR abs:"decision model" OR ti:"calibrated decision" OR abs:"systemone") AND submittedDate:[202609150000 TO 202610212359]`, retrieved on 2026-10-21 (snapshot SHA-256 `964103c2d445…`). Inclusion requires a decision model, distinct readout architecture or named decision system whose paper was first submitted on or after **September 15, 2026**. A later revision of an earlier paper does not qualify. Releases without an arXiv paper are covered by the complete catalog.
 
 Datasets, benchmarks and evaluations, calibration or distillation methods applied to existing models, dual-process (System 1/System 2) reasoning studies and applications are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.
 
-Every family below has a description, a local image and paper links. **16** have author-linked GitHub sources; **8** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **22** images come from primary sources; **0** are source-based architecture diagrams; **2** are labeled editorial input/output diagrams.
+Every family below has a description, a local image and paper links. **6** have author-linked GitHub sources; **5** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **10** images come from primary sources; **0** are source-based architecture diagrams; **1** are labeled editorial input/output diagrams.
 
 Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/decision-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,73 +19,32 @@ Dates are first paper submission dates, not verified software release dates. Wit
 
 | Decision | Papers |
 | --- | ---: |
-| Included | 24 |
+| Included | 11 |
 | Calibration, distillation, prompting or training method applied to existing models | 33 |
 | Dataset, benchmark, evaluation or analysis without a distinct decision system | 100 |
 | No distinct decision system identified in the reviewed source | 4 |
-| Dual-process reasoning, general language models or applications outside the decision-model scope | 69 |
+| Dual-process reasoning, general language models, applications, or decision systems without a typed yes/no and multiple-choice interface | 82 |
 
 </details>
 
 <details>
 <summary>Model index</summary>
 
-- [UniJev](#unijev)
-- [System X](#system-x)
 - [Narrow Decision Models](#ndm)
 - [Qwen-Audio-Jev](#qwen-audio-jev)
-- [Prism-1](#prism-1)
-- [MJev-Spatial](#mjev-spatial)
 - [Intern-Decision](#intern-decision)
 - [Verdict](#verdict)
-- [LEV (Looped)](#looped-lev)
 - [ASOM](#asom)
-- [VideoJev](#videojev)
 - [Jeva](#jeva)
 - [StartLux-Decision](#startlux-decision)
-- [FunDM](#fundm)
-- [Large Decision Models](#ldm)
-- [MetaEncoder](#metaencoder)
-- [SanSi](#sansi)
 - [ufakzeka-karar](#ufakzeka-karar)
 - [SII-Decision](#sii-decision)
-- [CI-Decision](#ci-decision)
 - [Bongard](#bongard)
 - [Chinese-Jev](#chinese-jev)
-- [LAVOIR](#lavoir)
-- [Visual Jev](#visual-jev)
 
 </details>
 
 ## Models
-
-<a id="unijev"></a>
-
-### UniJev
-
-**First paper submission:** 2026-10-19 · [Architecture card](../models/decoder-head.md#unijev)
-
-UniJev is a trimodal System One decision model for text, image, and video requests. It scores the supplied candidates with one shared head over a Qwen3.5 multimodal backbone, then applies CORA, a supervised confidence-alignment stage that moves prediction confidence toward the empirical accuracy of its confidence bin. The paper evaluates 2B and 9B models across all three modalities and releases the code.
-
-[Paper](https://arxiv.org/abs/2610.25784) · [GitHub](https://github.com/wjnwjnwj/UniJev)
-
-![UniJev — Figure 2](../assets/architectures/unijev.png)
-
-*Figure 2 · [Image source](https://arxiv.org/abs/2610.25784)*
-
-<a id="system-x"></a>
-
-### System X
-
-**First paper submission:** 2026-10-18 · [Architecture card](../models/lm-logit.md#system-x)
-
-System X is an open decision layer that makes a categorical decision from an LLM prompt without generating an answer token, then can produce a short customer-facing reply without rereading the state. It scores the tokenized numeric suffix of every supplied option from a single Qwen3 prompt prefill and normalizes those scores. A REPLY_WITH_TEXT option and a confidence threshold select continuation from the preserved cache; otherwise it returns the highest-probability action. The paper evaluates the decision and reply procedure with adapted Qwen3 checkpoints and releases code and models.
-
-[Paper](https://arxiv.org/abs/2610.25456) · [GitHub](https://github.com/Turinglogicuk/system-x)
-
-![System X — Figure 1 (PDF p. 4)](../assets/architectures/system-x.png)
-
-*Figure 1 (PDF p. 4) · [Image source](https://arxiv.org/abs/2610.25456)*
 
 <a id="ndm"></a>
 
@@ -115,34 +74,6 @@ Qwen-Audio-Jev is a question-conditioned audio decision model that turns an audi
 
 *Figure 1 (PDF p. 4) · [Image source](https://arxiv.org/abs/2610.21614)*
 
-<a id="prism-1"></a>
-
-### Prism-1
-
-**First paper submission:** 2026-10-15 · [Architecture card](../models/decoder-head.md#prism-1)
-
-Prism-1 is a single-pass decision readout designed to satisfy order invariance and Luce's choice axiom by construction. It packs the shared context once and isolates same-position option blocks, so an option score cannot depend on sibling options; a softmax over the block scores produces the choice distribution. The paper trains and evaluates the readout on Qwen3-8B and Gemma 4 12B across five decision benchmarks.
-
-[Paper](https://arxiv.org/abs/2610.22066) · GitHub: no author-linked repository found
-
-![Prism-1 — Figure 2 (PDF p. 4)](../assets/architectures/prism-1.png)
-
-*Figure 2 (PDF p. 4) · [Image source](https://arxiv.org/abs/2610.22066)*
-
-<a id="mjev-spatial"></a>
-
-### MJev-Spatial
-
-**First paper submission:** 2026-10-15 · [Architecture card](../models/decoder-head.md#mjev-spatial)
-
-MJev-Spatial is a multimodal System One model for direct spatial decisions. It treats supplied answer options as candidates and converts numerical values and image locations to coarse-to-fine candidate bins or regions. The final-layer query and key projections of a Qwen3.5-4B backbone score the contextual candidate content without an added parameterized decision head. Each classification stage returns a distribution in one forward pass; a deterministic controller constructs later refinement candidates from earlier selections. The paper jointly trains the stages across 12.3 million spatial question-answer pairs and evaluates option selection, numerical estimation, and pointing on twelve benchmarks.
-
-[Paper](https://arxiv.org/abs/2610.22276) · [GitHub](https://github.com/Fr0zenCrane/MJev-Spatial)
-
-![MJev-Spatial — Figure 3](../assets/architectures/mjev-spatial.png)
-
-*Figure 3 · [Image source](https://arxiv.org/abs/2610.22276)*
-
 <a id="intern-decision"></a>
 
 ### Intern-Decision
@@ -171,20 +102,6 @@ Verdict-MQ is an open typed-decision encoder designed to answer several independ
 
 *Figure 1 (PDF p. 3) · [Image source](https://arxiv.org/abs/2610.20778)*
 
-<a id="looped-lev"></a>
-
-### LEV (Looped)
-
-**First paper submission:** 2026-10-14 · [Architecture card](../models/decoder-head.md#looped-lev)
-
-LEV is a looped decision-model family that adds compute by rerunning layers instead of generating reasoning tokens. It trains all loop depths jointly so the same checkpoint can return a choice distribution after any step, while a lightweight stopper chooses an on-demand depth using agreement with the deepest readout. The paper releases code and model collection links and evaluates three looped backbones on JevBench and held-out panels.
-
-[Paper](https://arxiv.org/abs/2610.20951) · [GitHub](https://github.com/OpenLAIR/lev)
-
-![LEV (Looped) — Figure 3 (PDF p. 4)](../assets/architectures/looped-lev.png)
-
-*Figure 3 (PDF p. 4) · [Image source](https://arxiv.org/abs/2610.20951)*
-
 <a id="asom"></a>
 
 ### ASOM
@@ -198,20 +115,6 @@ ASOM (Audio System One Model) is a speech decision model whose option texts beco
 ![ASOM — Figure 2 (PDF p. 2)](../assets/architectures/asom.png)
 
 *Figure 2 (PDF p. 2) · [Image source](https://arxiv.org/abs/2610.22401)*
-
-<a id="videojev"></a>
-
-### VideoJev
-
-**First paper submission:** 2026-10-13 · [Architecture card](../models/decoder-head.md#videojev)
-
-VideoJev is a video System One model family for multiple-choice video QA and temporal grounding. Video tokens are prefixed once, while text options or timestamp intervals are represented as candidates; a shared scorer turns the candidate and decision readouts into softmax option probabilities or sigmoid interval-membership scores. The paper trains 4B and 35B-A3B versions and evaluates accuracy, calibration, temporal grounding, and reuse of the video prefix across queries.
-
-[Paper](https://arxiv.org/abs/2610.18615) · GitHub: no author-linked repository found
-
-![VideoJev — Figure 2](../assets/architectures/videojev.png)
-
-*Figure 2 · [Image source](https://arxiv.org/abs/2610.18615)*
 
 <a id="jeva"></a>
 
@@ -241,62 +144,6 @@ StartLux-Decision is a family of open decision models from StartLux Labs describ
 
 *Figure 2 (PDF p. 6) · [Image source](https://arxiv.org/abs/2610.17309)*
 
-<a id="fundm"></a>
-
-### FunDM
-
-**First paper submission:** 2026-10-12 · [Architecture card](../models/decoder-head.md#fundm)
-
-FunDM is a label-free choice decision model distilled from the answer probabilities of a frozen language model. It places the question and all options in one causal prompt, stops Qwen3-8B after 24 of 36 layers, and uses learned option-key and answer-query projections to softmax over the supplied options. The primary FunDM head and the FunDM+1T head are trained with KL divergence to the frozen full model's renormalized option-letter probabilities, not correct-answer labels. The paper also trains analogous heads for selecting coding-agent runs and releases the code.
-
-[Paper](https://arxiv.org/abs/2610.17175) · [GitHub](https://github.com/Ujjawal-K-Panchal/FunDM)
-
-![FunDM — Figure 1 (PDF p. 3)](../assets/architectures/fundm.png)
-
-*Figure 1 (PDF p. 3) · [Image source](https://arxiv.org/abs/2610.17175)*
-
-<a id="ldm"></a>
-
-### Large Decision Models
-
-**First paper submission:** 2026-10-11 · [Architecture card](../models/lm-logit.md#ldm)
-
-Large Decision Models (LDMs) adapt language models to answer run-time label-set decisions with explicit probabilities in one prefill pass. The paper combines diverse decision supervision with self-posed reasoning distillation, then optionally routes low-margin cases to a generative rollout; the LDM readout itself does not generate. It evaluates the trained family on the DecisionVista schema-transfer suite and links its code repository.
-
-[Paper](https://arxiv.org/abs/2610.15501) · [GitHub](https://github.com/JianhuiWei7/LDM)
-
-![Large Decision Models — Figure 1 (PDF p. 2)](../assets/architectures/ldm.png)
-
-*Figure 1 (PDF p. 2) · [Image source](https://arxiv.org/abs/2610.15501)*
-
-<a id="metaencoder"></a>
-
-### MetaEncoder
-
-**First paper submission:** 2026-10-08 · [Architecture card](../models/encoder.md#metaencoder)
-
-MetaEncoder is a general-purpose multimodal instruction-following bi-encoder for closed-set decisions and open-set retrieval. A request written in natural language may contain text, images or video, while candidates are separately encoded by the same network; their normalized embeddings are compared by cosine similarity to produce a probability distribution. For small closed sets, the options can additionally be listed in the request. The paper evaluates it on 11 benchmark suites spanning 190 multimodal decision, understanding and retrieval tasks.
-
-[Paper](https://arxiv.org/abs/2610.11316) · [Model card](https://huggingface.co/facebook/meta-encoder) · [GitHub](https://github.com/facebook/meta-encoder-eval)
-
-![MetaEncoder — Editorial input/output diagram](../assets/architectures/metaencoder.svg)
-
-*Editorial input/output diagram · [Image source](https://arxiv.org/abs/2610.11316)*
-
-<a id="sansi"></a>
-
-### SanSi
-
-**First paper submission:** 2026-10-06 · [Architecture card](../models/lm-logit.md#sansi)
-
-SanSi is a family of looped typed decision models built on Ouro. Rather than generate a rationale, it repeatedly applies the same pretrained transformer stack and reads an option distribution after each loop, allowing a caller to choose a one- through eight-loop compute budget from the same trained model. The paper trains all loop readouts with cross-entropy plus Brier score and evaluates the resulting models on 10,027 decisions from 59 sources, including depth-controlled reasoning tests.
-
-[Paper](https://arxiv.org/abs/2610.07730) · GitHub: no author-linked repository found
-
-![SanSi — Figure 2 (PDF p. 3)](../assets/architectures/sansi.png)
-
-*Figure 2 (PDF p. 3) · [Image source](https://arxiv.org/abs/2610.07730)*
-
 <a id="ufakzeka-karar"></a>
 
 ### ufakzeka-karar
@@ -325,20 +172,6 @@ SII-Decision is a general decision-model family introduced alongside the JEVal b
 
 *Figure 9 (PDF p. 15) · [Image source](https://arxiv.org/abs/2610.03935)*
 
-<a id="ci-decision"></a>
-
-### CI-Decision
-
-**First paper submission:** 2026-10-01 · [Architecture card](../models/decoder-head.md#ci-decision)
-
-CI-Decision is the candidate-independent block-causal decision architecture studied across Gemma 3 and Qwen3 backbones. Its mask preserves causal computation within the prefix and each candidate but blocks cross-candidate attention, while equal candidate positions remove serialization-order features. The paper links code and a released Qwen3-4B CI decision checkpoint.
-
-[Paper](https://arxiv.org/abs/2610.01601) · [GitHub](https://github.com/guyAmit/ci-decision-models)
-
-![CI-Decision — Figure 1](../assets/architectures/ci-decision.png)
-
-*Figure 1 · [Image source](https://arxiv.org/abs/2610.01601)*
-
 <a id="bongard"></a>
 
 ### Bongard
@@ -366,31 +199,3 @@ Chinese-Jev is a Chinese-language System One family trained first on a general 1
 ![Chinese-Jev — Figure 4 (PDF p. 7)](../assets/architectures/chinese-jev.png)
 
 *Figure 4 (PDF p. 7) · [Image source](https://arxiv.org/abs/2609.36965)*
-
-<a id="lavoir"></a>
-
-### LAVOIR
-
-**First paper submission:** 2026-09-25 · [Architecture card](../models/encoder.md#lavoir)
-
-LAVOIR (Laya with Value-Of-Information Routing) is a typed decision encoder for deciding whether, and what, to ask when a state lacks information. It adds slot markers after the candidate options in a shared input sequence. The encoder scores the options and a separate head predicts the expected improvement in the probability of the correct decision from asking each slot; a Gini-impurity cap bounds that predicted value. When the best value exceeds the declared question cost, the system asks the slot's template question; otherwise it decides or hands off. The paper trains the value head from rule-defined profiles and evaluates both the single-pass decisions and the resulting question policy.
-
-[Paper](https://arxiv.org/abs/2609.30706) · [GitHub](https://github.com/moganai/lavoir)
-
-![LAVOIR — Figure 3 (PDF p. 4)](../assets/architectures/lavoir.png)
-
-*Figure 3 (PDF p. 4) · [Image source](https://arxiv.org/abs/2609.30706)*
-
-<a id="visual-jev"></a>
-
-### Visual Jev
-
-**First paper submission:** 2026-09-22 · [Architecture card](../models/lm-logit.md#visual-jev)
-
-Visual Jev is a visual typed-decision system for efficiently answering many independent forced-choice questions about one image. It caches the image and shared-context prefix, runs each question suffix against that prefix in a batch, and reads candidate probabilities from the existing language-model head. The paper separates the effects of answer-supervised post-training, LM-head versus typed-head readout, and shared/batched execution, then evaluates the chosen design on four visual benchmarks.
-
-[Paper](https://arxiv.org/abs/2609.25845) · [GitHub](https://github.com/guanxuyu-sv/Visual-Jev)
-
-![Visual Jev — Figure 1 (PDF p. 2)](../assets/architectures/visual-jev.png)
-
-*Figure 1 (PDF p. 2) · [Image source](https://arxiv.org/abs/2609.25845)*

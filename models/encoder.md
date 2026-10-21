@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**12 models · Reviewed 2026-10-21**
+**10 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -22,9 +22,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [Chinese-Jev](#chinese-jev) | 2026-09-29 | T → noul, choice, score | custom |
 | [d1-omni-600M](#d1-omni) | 2026-10-07 | T, I, A → noul, choice, score | custom |
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | — | T → noul, choice, score | custom |
-| [LAVOIR](#lavoir) | 2026-09-25 | T → choice | custom |
 | [Laya](#laya) | — | T → noul, choice, score | systemone |
-| [MetaEncoder](#metaencoder) | 2026-10-08 | T, I, V → choice | custom |
 | [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | — | T → noul, choice, score | systemone |
 | [Narrow Decision Models](#ndm) | 2026-10-18 | T → noul, choice, score | custom |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | — | T → noul, choice, score | custom |
@@ -159,29 +157,6 @@ EmbeddingGemma 2 typed decisions is a fine-tune of google/embeddinggemma-2 by mr
 
 </details>
 
-<a id="lavoir"></a>
-
-### LAVOIR
-
-A bidirectional Laya-derived encoder that reads option markers and a second block of missing-information slot markers; an option scorer returns choice probabilities while a small value-of-information head reads every slot in the same forward pass.
-
-LAVOIR (Laya with Value-Of-Information Routing) is a typed decision encoder for deciding whether, and what, to ask when a state lacks information. It adds slot markers after the candidate options in a shared input sequence. The encoder scores the options and a separate head predicts the expected improvement in the probability of the correct decision from asking each slot; a Gini-impurity cap bounds that predicted value. When the best value exceeds the declared question cost, the system asks the slot's template question; otherwise it decides or hands off. The paper trains the value head from rule-defined profiles and evaluates both the single-pass decisions and the resulting question policy.
-
-[Paper](https://arxiv.org/abs/2609.30706) · [GitHub](https://github.com/moganai/lavoir)
-
-![LAVOIR — Figure 3 (PDF p. 4)](../assets/architectures/lavoir.png)
-
-*Figure 3 (PDF p. 4) · [Source](https://arxiv.org/abs/2609.30706)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T → choice · **Interaction:** custom
-
-Paper results are the authors' controlled schemas and real ABCD/SGD conversations: on the reported seen schemas its question-policy AUC is 0.799 versus 0.797 for the greedy oracle, and at at most 0.5 questions per conversation it reports a 14.1-point gain over never asking. The paper describes a 31 ms median decision on a GH200. The code repository is linked in the paper; the final fitted model is on Hugging Face under CC BY-NC 4.0, while the general single-turn mixture is not redistributed. The paper reports that its controlled model collapsed on its yes/no benchmarks, so this card lists only the documented choice behavior.
-
-</details>
-
 <a id="laya"></a>
 
 ### Laya
@@ -206,31 +181,6 @@ Card limits: the root checkpoint reads 512 tokens (head budget 192), and options
 **License:** weights: apache-2.0.
 
 **Variants:** laya-multilingual (mmBERT-base encoder, 100+ languages, 1,024-token default context, up to 8,192 with max_len); laya-typed-decisions (ModernBERT-large, fine-tuned on the typed-decisions workflows, 1,024-token context).
-
-</details>
-
-<a id="metaencoder"></a>
-
-### MetaEncoder
-
-Muse-Glimmer 30B multimodal causal decoder repurposed as a bi-encoder: normalized final-token representations independently encode a request and each candidate, and cosine similarities divided by a temperature are softmaxed across the candidate set.
-
-MetaEncoder is a general-purpose multimodal instruction-following bi-encoder for closed-set decisions and open-set retrieval. A request written in natural language may contain text, images or video, while candidates are separately encoded by the same network; their normalized embeddings are compared by cosine similarity to produce a probability distribution. For small closed sets, the options can additionally be listed in the request. The paper evaluates it on 11 benchmark suites spanning 190 multimodal decision, understanding and retrieval tasks.
-
-[Paper](https://arxiv.org/abs/2610.11316) · [Model card](https://huggingface.co/facebook/meta-encoder) · [GitHub](https://github.com/facebook/meta-encoder-eval)
-
-![MetaEncoder — Input/output diagram](../assets/architectures/metaencoder.svg)
-
-*Input/output diagram · [Source](https://arxiv.org/abs/2610.11316)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T, I, V → choice · **Interaction:** custom
-
-The paper fine-tunes Muse-Glimmer 30B with unidirectional contrastive learning. Request and candidate embeddings can be cached independently; candidates scale from small closed sets to indexed open sets. Its paper links both the Hugging Face model and the evaluation repository.
-
-Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 </details>
 

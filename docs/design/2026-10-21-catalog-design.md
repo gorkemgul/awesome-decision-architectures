@@ -81,7 +81,7 @@ Precursors may remain empty in the first stages. Precursor cards require their o
 
 ## Scope
 
-Included: named families, and distinct unnamed architectures, that answer typed questions about a state with probabilities, have their readout mechanism described in a primary source (paper, model card, official README or documentation) and report their own evaluation.
+Included: Jev-like named families and distinct unnamed architectures (added 2026-10-21): a request carries a state and typed questions with declared options, sources document at least `noul` and `choice`, and the default answer is a per-option probability from one forward pass. They answer typed questions about a state with probabilities, have their readout mechanism described in a primary source (paper, model card, official README or documentation) and report their own evaluation.
 
 Excluded:
 

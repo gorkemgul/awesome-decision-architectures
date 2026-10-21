@@ -16,7 +16,7 @@ REASONS = {
     "distinct-decision-system": "Decision model, readout architecture or named decision system",
     "data-or-evaluation": "Dataset, benchmark, evaluation or analysis without a distinct decision system",
     "component-or-training-method": "Calibration, distillation, prompting or training method applied to existing models",
-    "outside-scope": "Dual-process reasoning, general language models or applications outside the decision-model scope",
+    "outside-scope": "Dual-process reasoning, general language models, applications, or decision systems without a typed yes/no and multiple-choice interface",
     "no-distinct-decision-system": "No distinct decision system identified in the reviewed source",
     "before-jev": "First paper submission predates September 15, 2026",
 }
