@@ -1,6 +1,6 @@
 """Figure provenance, local asset checks and reproducible interface diagrams.
 
-Adapted from kadirnar/awesome-tts-architectures (Apache-2.0); modified for text-to-image models.
+Adapted from kadirnar/awesome-tts-architectures (Apache-2.0) via gorkemgul/awesome-text-to-image-architectures; modified for decision models.
 """
 
 from collections import Counter
@@ -12,7 +12,9 @@ import struct
 import textwrap
 from urllib.parse import urlsplit
 
-MODALITY_NAMES = {"T": "Text", "I": "Images", "V": "Video", "A": "Audio"}
+INPUT_NAMES = {"T": "Text / JSON state", "I": "Image state", "A": "Audio state", "V": "Video state"}
+OUTPUT_NAMES = {"noul": "noul · P(yes)", "choice": "choice · P(option)", "score": "score · level probabilities"}
+SIDES = {"inputs": ("STATE INPUTS", INPUT_NAMES), "outputs": ("QUESTION TYPES", OUTPUT_NAMES)}
 
 
 def validate_figures(catalog, manifest, root):
@@ -81,7 +83,7 @@ def render_interface(model):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">',
         f"<title id=\"title\">{name}: documented inputs and outputs</title>",
-        "<desc id=\"desc\">Editorial interface diagram. Internal architecture and per-task modality combinations are not shown. See the model notes and primary sources.</desc>",
+        "<desc id=\"desc\">Editorial interface diagram. A text question is asked about the state; internal architecture and per-variant limits are not shown. See the model notes and primary sources.</desc>",
         '<rect width="1120" height="100%" rx="18" fill="#f8fafc"/>',
         '<g font-family="Arial, Helvetica, sans-serif">',
         '<text x="42" y="33" font-size="13" font-weight="700" letter-spacing="2" fill="#64748b">DOCUMENTED INTERFACE · EDITORIAL DIAGRAM</text>',
@@ -98,13 +100,14 @@ def render_interface(model):
     parts.append(f'<text x="560" y="{center + 67}" text-anchor="middle" font-size="14" fill="#64748b">{escape(model["interaction"])}</text>')
     for side, x, color in [("inputs", 42, "#0369a1"), ("outputs", 842, "#047857")]:
         values = model[side]
-        parts.append(f'<text x="{x}" y="{top + 10}" font-size="13" font-weight="700" letter-spacing="2" fill="{color}">{side.upper()}</text>')
+        heading, names = SIDES[side]
+        parts.append(f'<text x="{x}" y="{top + 10}" font-size="13" font-weight="700" letter-spacing="2" fill="{color}">{heading}</text>')
         first = center - (len(values) * 46 - 10) / 2
-        for index, modality in enumerate(values):
+        for index, value in enumerate(values):
             y = first + index * 46
             parts += [
                 f'<rect x="{x}" y="{y}" width="236" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>',
-                f'<text x="{x + 14}" y="{y + 24}" font-size="17" fill="{color}">{MODALITY_NAMES[modality]}</text>',
+                f'<text x="{x + 14}" y="{y + 24}" font-size="17" fill="{color}">{escape(names[value])}</text>',
             ]
     parts += [
         f'<path d="M292 {center} H346 M337 {center - 7} L347 {center} L337 {center + 7}" fill="none" stroke="#0369a1" stroke-width="2.5"/>',
@@ -137,7 +140,8 @@ def render_credits(models, manifest):
 DIAGRAM_COLORS = {
     'input': ('#e0f2fe', '#0284c7'), 'encoder': ('#ede9fe', '#7c3aed'),
     'model': ('#dbeafe', '#2563eb'), 'latent': ('#fef3c7', '#d97706'),
-    'decoder': ('#ccfbf1', '#0d9488'), 'output': ('#dcfce7', '#16a34a'),
+    'decoder': ('#ccfbf1', '#0d9488'), 'head': ('#fce7f3', '#db2777'),
+    'calibration': ('#f1f5f9', '#475569'), 'output': ('#dcfce7', '#16a34a'),
 }
 
 
