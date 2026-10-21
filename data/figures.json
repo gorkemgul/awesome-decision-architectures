@@ -1,0 +1,306 @@
+{
+ "schema_version": 1,
+ "models": {
+  "jev": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/jev.svg",
+   "source_url": "https://docs.typesafe.ai/introduction",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "laya": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/laya-architecture.svg",
+   "source_url": "https://huggingface.co/convaiinnovations/laya",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "convaiinnovations/laya model card, sections Architecture and Training (ModernBERT-large backbone, decision head with 2 transformer layers, option-marker scorer and act/escalate head, one [MASK] per option, softmax over each question's options)",
+    "width": 1500,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext, email, ticket\nor JSON",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed questions\nnoul / choice / score\n+ options",
+      "x": 30,
+      "y": 300,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "seq",
+      "label": "Input sequence with\none [MASK] marker\nper option",
+      "x": 270,
+      "y": 210,
+      "w": 210,
+      "h": 140,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "enc",
+      "label": "ModernBERT-large\nbidirectional encoder\nfully fine-tuned",
+      "x": 530,
+      "y": 200,
+      "w": 230,
+      "h": 160,
+      "kind": "encoder",
+      "visual": "encoder",
+      "font_size": 14
+     },
+     {
+      "id": "dh",
+      "label": "Decision head\n(trained from scratch)\n2 transformer layers",
+      "x": 810,
+      "y": 200,
+      "w": 210,
+      "h": 160,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "os",
+      "label": "Option-marker scorer\nsoftmax over each\nquestion's options",
+      "x": 1070,
+      "y": 120,
+      "w": 210,
+      "h": 120,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "ae",
+      "label": "Act / escalate head",
+      "x": 1070,
+      "y": 330,
+      "w": 210,
+      "h": 90,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1330,
+      "y": 230,
+      "w": 140,
+      "h": 110,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "seq"
+     },
+     {
+      "from": "q",
+      "to": "seq"
+     },
+     {
+      "from": "seq",
+      "to": "enc"
+     },
+     {
+      "from": "enc",
+      "to": "dh"
+     },
+     {
+      "from": "dh",
+      "to": "os"
+     },
+     {
+      "from": "dh",
+      "to": "ae"
+     },
+     {
+      "from": "os",
+      "to": "out"
+     },
+     {
+      "from": "ae",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "tau-4b": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/tau-4b-architecture.svg",
+   "source_url": "https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "cisimcik/tau-4b model card README_en.md, section Architecture and training (trunk, control tokens, serialization, readout, heads); config.json layer_types (24 linear-attention and 8 full-attention layers)",
+    "width": 1700,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nnoul / choice / score\n+ options",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ser",
+      "label": "Serialized sequence\nstate, question,\nanswer + option\ncontrol tokens",
+      "x": 270,
+      "y": 190,
+      "w": 200,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "trunk",
+      "label": "Qwen3.5-4B trunk\ncausal, 32 layers",
+      "x": 520,
+      "y": 150,
+      "w": 260,
+      "h": 260,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "24 Gated DeltaNet layers",
+       "8 full-attention layers"
+      ]
+     },
+     {
+      "id": "slots",
+      "label": "Slot hidden states\nat answer token and\neach option token",
+      "x": 830,
+      "y": 200,
+      "w": 190,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ro",
+      "label": "Readout\n2-layer bidirectional\ntransformer, 8 heads",
+      "x": 1070,
+      "y": 190,
+      "w": 210,
+      "h": 150,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "nh",
+      "label": "Noul head\nlinear + learned\ntemperature",
+      "x": 1330,
+      "y": 110,
+      "w": 190,
+      "h": 110,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "ph",
+      "label": "Choice / Score\npointer heads",
+      "x": 1330,
+      "y": 320,
+      "w": 190,
+      "h": 110,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Probabilities over\ndeclared options",
+      "x": 1560,
+      "y": 215,
+      "w": 120,
+      "h": 120,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "ser"
+     },
+     {
+      "from": "q",
+      "to": "ser"
+     },
+     {
+      "from": "ser",
+      "to": "trunk"
+     },
+     {
+      "from": "trunk",
+      "to": "slots"
+     },
+     {
+      "from": "slots",
+      "to": "ro"
+     },
+     {
+      "from": "ro",
+      "to": "nh"
+     },
+     {
+      "from": "ro",
+      "to": "ph"
+     },
+     {
+      "from": "nh",
+      "to": "out"
+     },
+     {
+      "from": "ph",
+      "to": "out"
+     }
+    ]
+   }
+  }
+ }
+}

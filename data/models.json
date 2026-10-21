@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-10-21",
+ "models": [
+  {
+   "id": "jev",
+   "name": "Jev",
+   "category": "api",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "Closed System One model trained with RLCD and a parallel sampler; internals undisclosed",
+   "description": "Jev is TypeSafe AI's first System One model, announced on 2026-09-15 and offered through an API in early access. A request to POST /v1/systemone carries a state (a string, a JSON object or an array of text values) and any mix of named typed questions: noul (probability that a statement is true), choice (one option from a defined set, with a probability per option and a confidence) and score (a rubric level, with level probabilities and a confidence). Every question is evaluated in isolation against the same state in one call, and the model returns typed values and probabilities instead of generated text. TypeSafe describes it as a function call for decisions inside software, such as routing, classifying, scoring and verifying. Images in the state, instructions or criteria and a box question type are offered as experimental features behind a request header.",
+   "notes": "Reviewed pages are TypeSafe's own announcement and documentation; architecture, parameter count and training data are not disclosed beyond the announcement's statement of a new model architecture, a parallel sampler and RLCD training. Models page lists jev-1.13.0 and jev-1.14.0 (available from 2026-10-14), each with 64k tokens per request and 32k per question by default and 262k with a long-context header; price is $0.042 per million input tokens and output tokens are free. Aliases jev-latest and jev-preview move between versions. The models page lists text as the input; the images page documents image inputs for Jev 1.13 and 1.14 as an experimental feature enabled by the TypeSafe-Danger-Zone-Images header, which also enables a box question type (a bounding box, Jev 1.14 only) that is outside the noul/choice/score output set. TypeSafe states that Jev is not fine-tuned on customer data.",
+   "variants": [
+    "jev-1.13.0",
+    "jev-1.14.0 (available from 2026-10-14)"
+   ],
+   "source_date": "2026-09-15",
+   "source_date_kind": "announcement",
+   "sources": [
+    {
+     "kind": "announcement",
+     "title": "Introducing System One Models & Jev",
+     "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+     "reviewed_on": "2026-10-21",
+     "review_level": "announcement"
+    },
+    {
+     "kind": "announcement",
+     "title": "Jev: For the builders AND dreamers",
+     "url": "https://typesafe.ai/blog/jev-1-14",
+     "reviewed_on": "2026-10-21",
+     "review_level": "announcement"
+    },
+    {
+     "kind": "documentation",
+     "title": "TypeSafe documentation: Introduction",
+     "url": "https://docs.typesafe.ai/introduction",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "TypeSafe documentation: Models",
+     "url": "https://docs.typesafe.ai/models",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "TypeSafe API reference: System One",
+     "url": "https://docs.typesafe.ai/api/system-one",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "TypeSafe documentation: Images",
+     "url": "https://docs.typesafe.ai/images",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
+    },
+    {
+     "kind": "documentation",
+     "title": "TypeSafe documentation: AI primer",
+     "url": "https://docs.typesafe.ai/introduction/machine-learning-primer",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
+    }
+   ]
+  },
+  {
+   "id": "laya",
+   "name": "Laya",
+   "category": "encoder",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "ModernBERT-large bidirectional encoder with a decision head trained from scratch (2 transformer layers, an option-marker scorer and an act/escalate head) that scores every option at its own [MASK] token and applies a softmax over each question's options",
+   "description": "Laya is a multilingual, non-autoregressive System One decision model from Convai Innovations, trained with reinforcement learning against strictly proper scoring rules (RLCD). A state (text, email, ticket or JSON) and typed questions of the kinds noul, choice and score go into one forward pass; every option is scored at its own [MASK] token, so the answer space is defined at request time and new schemas need no retraining. The root checkpoint of the Hugging Face repository is the English model, with sibling checkpoints for 100+ languages and for typed-decisions workflows bundled as subfolders, and a Router in the laya package picks a checkpoint from the detected script and language. The laya-serve server exposes the same POST /v1/systemone request shape as TypeSafe's Jev. The card itself states that the base checkpoints are near chance on its typed-decisions benchmark zero-shot and are meant to be fine-tuned and temperature-calibrated on domain data.",
+   "notes": "Card limits: the root checkpoint reads 512 tokens (head budget 192), and options share a fixed head token budget, so accuracy falls on high-cardinality choice questions (77 options on Banking77: 0.425). Ordinal score is the weakest question type, noul can follow its false/true option labels instead of the state, and the act probability carries no usable signal. Checkpoints ship over-confident, and the card reports that per-question-type and option-count temperatures fitted on own data lower ECE. Comparisons with Jev on the card use third-party published Jev figures and are not reproduced here. The package is installed with pip install laya.",
+   "variants": [
+    "laya-multilingual (mmBERT-base encoder, 100+ languages, 1,024-token default context, up to 8,192 with max_len)",
+    "laya-typed-decisions (ModernBERT-large, fine-tuned on the typed-decisions workflows, 1,024-token context)"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": null,
+    "weights": "apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "convaiinnovations/laya model card",
+     "url": "https://huggingface.co/convaiinnovations/laya",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    }
+   ]
+  },
+  {
+   "id": "tau-4b",
+   "name": "tau-4b",
+   "category": "decoder-head",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "Qwen3.5-4B hybrid trunk (Gated DeltaNet and full attention, causal) whose hidden states at an answer token and at one token per option feed a small 2-layer bidirectional readout and typed Noul, Choice and Score heads; no LM head is used",
+   "description": "tau-4b is a Turkish-first, also English, System One decision model published on Hugging Face by cisimcik under Apache 2.0. A state (text or JSON) and typed questions are serialized into one sequence with learned control tokens; the hidden states at the answer token and at each option token pass through a 2-layer bidirectional transformer, and a linear Noul head or pointer heads for Choice and Score turn them into probabilities over the declared options in one forward pass. Choice and Score accept 2 to 255 options or levels, and state plus question can use 32,768 tokens. The card states that the request and response shape matches TypeSafe's POST /v1/systemone endpoint, so the model can stand in for it locally. It is intended for classification, routing and scoring of Turkish and English text.",
+   "notes": "Card states a base of Qwen/Qwen3.5-4B-Base, continued pre-training on mostly Turkish text (released separately as cisimcik/cisimcik-base), then joint decision tuning and calibration on typed questions built from labelled Turkish and English classification data plus long states. Control tokens are separate learned embeddings, and user text is tokenized with special tokens disabled. Loaded with trust_remote_code through transformers. Benchmarks on the card are self-reported and compare against Jev and Laya; tested up to 64k tokens. The card's file list names ordinary model weights and custom code, no separate variants.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "apache-2.0",
+    "weights": "apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "cisimcik/tau-4b model card (Turkish)",
+     "url": "https://huggingface.co/cisimcik/tau-4b",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "model-card",
+     "title": "cisimcik/tau-4b model card (English README)",
+     "url": "https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    }
+   ]
+  }
+ ]
+}
