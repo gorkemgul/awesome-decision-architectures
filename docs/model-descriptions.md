@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**49 model families and releases · Reviewed 2026-10-21**
+**48 model families and releases · Reviewed 2026-10-21**
 
 Short explanations of the catalog's described models: readout mechanism, question types, conditioning and intended use. Each entry includes an image and links to primary sources. Editorial input/output diagrams are labeled. Verified source dates are listed in the [timeline](timeline.md); undated records remain undated.
 
@@ -53,7 +53,6 @@ Short explanations of the catalog's described models: readout mechanism, questio
 - [StartLux-Decision](#startlux-decision)
 - [System One scorer (pngwn)](#pngwn-system-one-scorer)
 - [System X](#system-x)
-- [tau-4b](#tau-4b)
 - [ufakzeka-karar](#ufakzeka-karar)
 - [UniJev](#unijev)
 - [Verdict](#verdict)
@@ -568,18 +567,6 @@ System X is an open decision layer that makes a categorical decision from an LLM
 ![System X — Figure 1 (PDF p. 4)](../assets/architectures/system-x.png)
 
 *Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.25456)*
-
-<a id="tau-4b"></a>
-
-### tau-4b
-
-tau-4b is a Turkish-first, also English, System One decision model published on Hugging Face by cisimcik under Apache 2.0. A state (text or JSON) and typed questions are serialized into one sequence with learned control tokens; the hidden states at the answer token and at each option token pass through a 2-layer bidirectional transformer, and a linear Noul head or pointer heads for Choice and Score turn them into probabilities over the declared options in one forward pass. Choice and Score accept 2 to 255 options or levels, and state plus question can use 32,768 tokens. The card states that the request and response shape matches TypeSafe's POST /v1/systemone endpoint, so the model can stand in for it locally. It is intended for classification, routing and scoring of Turkish and English text.
-
-[Architecture and figure](../models/decoder-head.md#tau-4b) · [Model card 1](https://huggingface.co/cisimcik/tau-4b) · [Model card 2](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md)
-
-![tau-4b — Source-based architecture diagram](../assets/architectures/tau-4b-architecture.svg)
-
-*Source-based architecture diagram · [Source](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md)*
 
 <a id="ufakzeka-karar"></a>
 

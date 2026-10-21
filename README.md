@@ -6,7 +6,7 @@ A visual catalog of System One decision models: models that answer typed questio
 
 > Built on the structure of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), itself adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).
 
-**49 models and families · Reviewed 2026-10-21**
+**48 models and families · Reviewed 2026-10-21**
 
 [Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/decision-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)
 
@@ -15,7 +15,7 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 | Collection | Models |
 | --- | ---: |
 | [Label-as-input precursors](models/precursors.md) | 0 |
-| [Decoder backbones with decision heads](models/decoder-head.md) | 22 |
+| [Decoder backbones with decision heads](models/decoder-head.md) | 21 |
 | [Language-model logit readout](models/lm-logit.md) | 13 |
 | [Encoder and cross-encoder decision models](models/encoder.md) | 12 |
 | [Compact and on-device decision models](models/compact.md) | 1 |
@@ -26,7 +26,7 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice · score. [Scope and labels](docs/methodology.md#inputs-outputs-and-interaction).
 
 <details>
-<summary>Alphabetical model list · 49 entries</summary>
+<summary>Alphabetical model list · 48 entries</summary>
 
 | Model | Group | Input → output |
 | --- | --- | --- |
@@ -72,7 +72,6 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [StartLux-Decision](#startlux-decision) | LM logit | T, I → noul, choice, score |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | Decoder head | T → noul, choice, score |
 | [System X](#system-x) | LM logit | T → choice |
-| [tau-4b](#tau-4b) | Decoder head | T → noul, choice, score |
 | [ufakzeka-karar](#ufakzeka-karar) | Decoder head | T → noul, choice, score |
 | [UniJev](#unijev) | Decoder head | T, I, V → choice |
 | [Verdict](#verdict) | Encoder | T → noul, choice, score |
@@ -591,18 +590,6 @@ System X is an open decision layer that makes a categorical decision from an LLM
 ![System X — Figure 1 (PDF p. 4)](assets/architectures/system-x.png)
 
 *Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.25456)*
-
-<a id="tau-4b"></a>
-
-### tau-4b
-
-tau-4b is a Turkish-first, also English, System One decision model published on Hugging Face by cisimcik under Apache 2.0. A state (text or JSON) and typed questions are serialized into one sequence with learned control tokens; the hidden states at the answer token and at each option token pass through a 2-layer bidirectional transformer, and a linear Noul head or pointer heads for Choice and Score turn them into probabilities over the declared options in one forward pass. Choice and Score accept 2 to 255 options or levels, and state plus question can use 32,768 tokens. The card states that the request and response shape matches TypeSafe's POST /v1/systemone endpoint, so the model can stand in for it locally. It is intended for classification, routing and scoring of Turkish and English text.
-
-[Model card 1](https://huggingface.co/cisimcik/tau-4b) · [Model card 2](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md) · [Details](models/decoder-head.md#tau-4b)
-
-![tau-4b — Source-based architecture diagram](assets/architectures/tau-4b-architecture.svg)
-
-*Source-based architecture diagram · [Source](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md)*
 
 <a id="ufakzeka-karar"></a>
 

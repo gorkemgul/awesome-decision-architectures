@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**22 models · Reviewed 2026-10-21**
+**21 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -35,7 +35,6 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [Prism-1](#prism-1) | 2026-10-15 | T → choice | custom |
 | [Qwen-Audio-Jev](#qwen-audio-jev) | 2026-10-15 | T, A → noul, choice, score | custom |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | — | T → noul, choice, score | custom |
-| [tau-4b](#tau-4b) | — | T → noul, choice, score | systemone |
 | [ufakzeka-karar](#ufakzeka-karar) | 2026-10-05 | T → noul, choice, score | custom |
 | [UniJev](#unijev) | 2026-10-19 | T, I, V → choice | custom |
 | [VideoJev](#videojev) | 2026-10-13 | T, V → noul, choice | custom |
@@ -501,31 +500,6 @@ This is an open System One style scorer by the Hugging Face user pngwn, shaped a
 **License:** weights: cc-by-nc-4.0.
 
 **Variants:** system-one-qwen3.5-4b-scorer (first version, 9 task families); system-one-qwen3.5-4b-scorer-v2b (second version trained on 45,932 questions).
-
-</details>
-
-<a id="tau-4b"></a>
-
-### tau-4b
-
-Qwen3.5-4B hybrid trunk (Gated DeltaNet and full attention, causal) whose hidden states at an answer token and at one token per option feed a small 2-layer bidirectional readout and typed Noul, Choice and Score heads; no LM head is used.
-
-tau-4b is a Turkish-first, also English, System One decision model published on Hugging Face by cisimcik under Apache 2.0. A state (text or JSON) and typed questions are serialized into one sequence with learned control tokens; the hidden states at the answer token and at each option token pass through a 2-layer bidirectional transformer, and a linear Noul head or pointer heads for Choice and Score turn them into probabilities over the declared options in one forward pass. Choice and Score accept 2 to 255 options or levels, and state plus question can use 32,768 tokens. The card states that the request and response shape matches TypeSafe's POST /v1/systemone endpoint, so the model can stand in for it locally. It is intended for classification, routing and scoring of Turkish and English text.
-
-[Model card 1](https://huggingface.co/cisimcik/tau-4b) · [Model card 2](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md)
-
-![tau-4b — Source-based architecture diagram](../assets/architectures/tau-4b-architecture.svg)
-
-*Source-based architecture diagram · [Source](https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md)*
-
-<details>
-<summary>Details</summary>
-
-**Input → output:** T → noul, choice, score · **Interaction:** systemone
-
-Card states a base of Qwen/Qwen3.5-4B-Base, continued pre-training on mostly Turkish text (released separately as cisimcik/cisimcik-base), then joint decision tuning and calibration on typed questions built from labelled Turkish and English classification data plus long states. Control tokens are separate learned embeddings, and user text is tokenized with special tokens disabled. Loaded with trust_remote_code through transformers. Benchmarks on the card are self-reported and compare against Jev and Laya; tested up to 64k tokens. The card's file list names ordinary model weights and custom code, no separate variants.
-
-**License:** code: apache-2.0; weights: apache-2.0.
 
 </details>
 

@@ -4,7 +4,7 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-10-21**. 28 entries have a verified source date; 21 are undated in this catalog.
+Reviewed as of **2026-10-21**. 28 entries have a verified source date; 20 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
@@ -62,5 +62,4 @@ These entries remain searchable without assigning a guessed publication or relea
 - [Open-Jev](../models/decoder-head.md#open-jev)
 - [open-jev-deberta-v3-large](../models/encoder.md#open-jev-deberta)
 - [System One scorer (pngwn)](../models/decoder-head.md#pngwn-system-one-scorer)
-- [tau-4b](../models/decoder-head.md#tau-4b)
 - [W1-JEV](../models/lm-logit.md#w1-jev)

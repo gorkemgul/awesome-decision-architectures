@@ -1755,46 +1755,6 @@
    ]
   },
   {
-   "id": "tau-4b",
-   "name": "tau-4b",
-   "category": "decoder-head",
-   "inputs": [
-    "T"
-   ],
-   "outputs": [
-    "noul",
-    "choice",
-    "score"
-   ],
-   "interaction": "systemone",
-   "architecture": "Qwen3.5-4B hybrid trunk (Gated DeltaNet and full attention, causal) whose hidden states at an answer token and at one token per option feed a small 2-layer bidirectional readout and typed Noul, Choice and Score heads; no LM head is used",
-   "description": "tau-4b is a Turkish-first, also English, System One decision model published on Hugging Face by cisimcik under Apache 2.0. A state (text or JSON) and typed questions are serialized into one sequence with learned control tokens; the hidden states at the answer token and at each option token pass through a 2-layer bidirectional transformer, and a linear Noul head or pointer heads for Choice and Score turn them into probabilities over the declared options in one forward pass. Choice and Score accept 2 to 255 options or levels, and state plus question can use 32,768 tokens. The card states that the request and response shape matches TypeSafe's POST /v1/systemone endpoint, so the model can stand in for it locally. It is intended for classification, routing and scoring of Turkish and English text.",
-   "notes": "Card states a base of Qwen/Qwen3.5-4B-Base, continued pre-training on mostly Turkish text (released separately as cisimcik/cisimcik-base), then joint decision tuning and calibration on typed questions built from labelled Turkish and English classification data plus long states. Control tokens are separate learned embeddings, and user text is tokenized with special tokens disabled. Loaded with trust_remote_code through transformers. Benchmarks on the card are self-reported and compare against Jev and Laya; tested up to 64k tokens. The card's file list names ordinary model weights and custom code, no separate variants.",
-   "variants": [],
-   "source_date": null,
-   "source_date_kind": null,
-   "license": {
-    "code": "apache-2.0",
-    "weights": "apache-2.0"
-   },
-   "sources": [
-    {
-     "kind": "model-card",
-     "title": "cisimcik/tau-4b model card (Turkish)",
-     "url": "https://huggingface.co/cisimcik/tau-4b",
-     "reviewed_on": "2026-10-21",
-     "review_level": "model-card"
-    },
-    {
-     "kind": "model-card",
-     "title": "cisimcik/tau-4b model card (English README)",
-     "url": "https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md",
-     "reviewed_on": "2026-10-21",
-     "review_level": "model-card"
-    }
-   ]
-  },
-  {
    "id": "ufakzeka-karar",
    "name": "ufakzeka-karar",
    "category": "decoder-head",
