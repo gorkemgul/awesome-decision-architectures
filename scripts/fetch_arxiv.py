@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the pinned arXiv text-to-image snapshot (abstract mentions "text-to-image", or title mentions image generation/synthesis) into data/t2i-arxiv-daily.json.
+"""Fetch the pinned arXiv decision-model snapshot into data/decision-arxiv-daily.json.
 
 New papers are added as `pending` rows; existing screening decisions are kept. Rows that no
 longer appear in the query are kept too, so a refresh never silently drops reviewed papers.
@@ -16,18 +16,18 @@ import time
 from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
 
-from daily import API, snapshot_digest
+from daily import API, MIN_DATE, snapshot_digest
 from net import get
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "data" / "t2i-arxiv-daily.json"
+LEDGER = ROOT / "data" / "decision-arxiv-daily.json"
 ATOM = {"a": "http://www.w3.org/2005/Atom", "os": "http://a9.com/-/spec/opensearch/1.1/"}
 PAGE = 200
+TERMS = 'abs:"Jev" OR abs:"System One" OR abs:"typed decision" OR abs:"decision model" OR ti:"calibrated decision" OR abs:"systemone"'
 
 
 def query_for(until):
-    terms = 'abs:"text-to-image" OR ti:"image generation" OR ti:"image synthesis"'
-    return f'({terms}) AND submittedDate:[202501010000 TO {until:%Y%m%d}2359]'
+    return f'({TERMS}) AND submittedDate:[{MIN_DATE:%Y%m%d}0000 TO {until:%Y%m%d}2359]'
 
 
 def fetch(search_query):
@@ -68,7 +68,7 @@ def main():
     if LEDGER.exists():
         ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     else:
-        ledger = {"schema_version": 1, "source": {}, "reviewed_on": args.until.isoformat(), "min_first_submission_date": "2025-01-01", "records": []}
+        ledger = {"schema_version": 1, "source": {}, "reviewed_on": args.until.isoformat(), "min_first_submission_date": MIN_DATE.isoformat(), "records": []}
     existing = {r["arxiv_id"]: r for r in ledger["records"]}
     added = [aid for aid in fetched if aid not in existing]
     records = list(existing.values()) + [fetched[aid] for aid in added]

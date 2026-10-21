@@ -1,7 +1,7 @@
-"""Validate and render the pinned 2025+ arXiv text-to-image screening record, offline.
+"""Validate and render the pinned arXiv decision-model screening record, offline.
 
-Adapted from kadirnar/awesome-tts-architectures (Apache-2.0). The discovery source is a pinned
-arXiv API snapshot (see scripts/fetch_arxiv.py) instead of a third-party daily list.
+Adapted from kadirnar/awesome-tts-architectures (Apache-2.0) via gorkemgul/awesome-text-to-image-architectures.
+The discovery source is a pinned arXiv API snapshot (see scripts/fetch_arxiv.py).
 """
 
 from collections import Counter, defaultdict
@@ -11,13 +11,14 @@ import re
 from urllib.parse import urlsplit
 
 
+MIN_DATE = date(2026, 9, 15)  # Jev announcement; the class of models starts here
 REASONS = {
-    "distinct-t2i-system": "Text-to-image model, generation architecture or named generation system",
-    "data-or-evaluation": "Dataset, benchmark, evaluation or analysis without a distinct text-to-image system",
-    "component-or-training-method": "Component, guidance, control, personalization, editing, safety, acceleration or training method without a distinct generation system",
-    "outside-t2i": "Image understanding, retrieval, video, 3D or application outside the text-to-image scope",
-    "no-distinct-t2i-system": "No distinct text-to-image system identified in the reviewed source",
-    "before-2025": "First paper submission predates January 1, 2025",
+    "distinct-decision-system": "Decision model, readout architecture or named decision system",
+    "data-or-evaluation": "Dataset, benchmark, evaluation or analysis without a distinct decision system",
+    "component-or-training-method": "Calibration, distillation, prompting or training method applied to existing models",
+    "outside-scope": "Dual-process reasoning, general language models or applications outside the decision-model scope",
+    "no-distinct-decision-system": "No distinct decision system identified in the reviewed source",
+    "before-jev": "First paper submission predates September 15, 2026",
 }
 API = "https://export.arxiv.org/api/query"
 
@@ -40,7 +41,7 @@ def validate_daily(ledger, catalog, figures):
     start = date.fromisoformat(ledger["min_first_submission_date"])
     retrieved = date.fromisoformat(source["retrieved_on"])
     reviewed = date.fromisoformat(ledger["reviewed_on"])
-    if start != date(2025, 1, 1) or retrieved > reviewed or reviewed > date.fromisoformat(catalog["as_of"]):
+    if start != MIN_DATE or retrieved > reviewed or reviewed > date.fromisoformat(catalog["as_of"]):
         raise ValueError("Invalid daily review dates")
     records = ledger["records"]
     if len(records) != ledger["eligible_row_count"] or len(records) != ledger["source_row_count"]:
@@ -67,12 +68,12 @@ def validate_daily(ledger, catalog, figures):
         if row["review_level"] not in {"title", "abstract", "paper"} or row["reason"] not in REASONS:
             raise ValueError(f"{aid}: unknown screening evidence or reason")
         if row["decision"] == "excluded":
-            if row["reason"] == "distinct-t2i-system" or "model_id" in row:
+            if row["reason"] == "distinct-decision-system" or "model_id" in row:
                 raise ValueError(f"{aid}: inconsistent exclusion")
-            if row["reason"] == "before-2025" and date.fromisoformat(row.get("first_submitted", "9999-12-31")) >= start:
-                raise ValueError(f"{aid}: before-2025 exclusion needs an earlier first_submitted date")
+            if row["reason"] == "before-jev" and date.fromisoformat(row.get("first_submitted", "9999-12-31")) >= start:
+                raise ValueError(f"{aid}: before-jev exclusion needs an earlier first_submitted date")
             continue
-        if row["decision"] != "included" or row["reason"] != "distinct-t2i-system":
+        if row["decision"] != "included" or row["reason"] != "distinct-decision-system":
             raise ValueError(f"{aid}: invalid screening decision")
         if row["review_level"] == "title" or row["catalog_action"] not in {"added", "existing"}:
             raise ValueError(f"{aid}: included systems need primary-source review")
@@ -86,7 +87,7 @@ def validate_daily(ledger, catalog, figures):
         if not model.get("description") or "github_status" not in model:
             raise ValueError(f"{mid}: daily models need a description and GitHub review status")
         if row["catalog_action"] == "added" and (not model["source_date"] or date.fromisoformat(model["source_date"]) < start):
-            raise ValueError(f"{mid}: new imports must be from 2025 onward")
+            raise ValueError(f"{mid}: new imports must be from the Jev announcement onward")
         paper_urls = {s["url"] for s in model["sources"] if s["kind"] == "paper"}
         if row["paper_url"] not in paper_urls:
             raise ValueError(f"{mid}: screened paper missing from model sources")
@@ -120,14 +121,14 @@ def render_daily(ledger, catalog, figures, model_link, source_links):
     included_papers = sum(len(rows) for rows in by_model.values())
     source = ledger["source"]
     lines = [
-        "# arXiv text-to-image papers · Models from 2025 onward", "",
-        "<!-- Generated by scripts/catalog.py from data/t2i-arxiv-daily.json, data/models.json and data/figures.json. -->", "",
+        "# arXiv decision-model papers · From the Jev announcement onward", "",
+        "<!-- Generated by scripts/catalog.py from data/decision-arxiv-daily.json, data/models.json and data/figures.json. -->", "",
         "[← Complete catalog](../README.md#models)", "",
         f'**{len(models)} model families · {included_papers} papers · {added} new catalog entries · Reviewed {ledger["reviewed_on"]}**', "",
-        f'Screens all **{ledger["eligible_row_count"]} papers** returned by the pinned arXiv API query `{source["search_query"]}`, retrieved on {source["retrieved_on"]} (snapshot SHA-256 `{source["snapshot_sha256"][:12]}…`). Inclusion requires a text-to-image model, distinct generation architecture or named generation system whose paper was first submitted on or after **January 1, 2025**. A later revision of a 2024 paper does not qualify. Earlier entries and releases without an arXiv paper are covered by the complete catalog.', "",
-        "Datasets, benchmarks, guidance and control methods, personalization, editing-only methods, safety and concept erasure, acceleration techniques and methods without a distinct generation system are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.", "",
+        f'Screens all **{ledger["eligible_row_count"]} papers** returned by the pinned arXiv API query `{source["search_query"]}`, retrieved on {source["retrieved_on"]} (snapshot SHA-256 `{source["snapshot_sha256"][:12]}…`). Inclusion requires a decision model, distinct readout architecture or named decision system whose paper was first submitted on or after **September 15, 2026**. A later revision of an earlier paper does not qualify. Releases without an arXiv paper are covered by the complete catalog.', "",
+        "Datasets, benchmarks and evaluations, calibration or distillation methods applied to existing models, dual-process (System 1/System 2) reasoning studies and applications are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.", "",
         f'Every family below has a description, a local image and paper links. **{github}** have author-linked GitHub sources; **{len(models) - github}** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **{primary_figures}** images come from primary sources; **{architecture_figures}** are source-based architecture diagrams; **{interface_figures}** are labeled editorial input/output diagrams.', "",
-        "Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/t2i-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).", "",
+        "Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/decision-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).", "",
         "<details>", "<summary>Screening counts</summary>", "",
         "| Decision | Papers |", "| --- | ---: |", f"| Included | {included_papers} |",
     ]
