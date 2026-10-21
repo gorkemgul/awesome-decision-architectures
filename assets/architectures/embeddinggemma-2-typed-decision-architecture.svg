@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="620" viewBox="0 0 1500 620" role="img" aria-labelledby="title desc">
+<title id="title">EmbeddingGemma 2 typed decisions architecture</title>
+<desc id="desc">Source-based reconstruction. mrm8488/embeddinggemma-2-ft-typed-decision model card section How it was built (state, question and option each embedded by EmbeddingGemma 2, field(state, question, type) head, logit_i = prior_i + sigmoid(gate) * (s * cos(field, option_i) + residual_i), per-question-type temperature, mean pooling 768-d); config.json (head_width 256, 24 encoder layers, question types choice/score/noul)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1500" height="620" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">EmbeddingGemma 2 typed decisions</text>
+<polyline points="230.0,180.0 260.0,180.0 260.0,320.0 290.0,320.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="230.0,335.0 260.0,335.0 260.0,320.0 290.0,320.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="230.0,485.0 260.0,485.0 260.0,320.0 290.0,320.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="520.0,320.0 550.0,320.0 550.0,195.0 580.0,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="520.0,320.0 550.0,320.0 550.0,485.0 580.0,485.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="790.0,195.0 820.0,195.0 820.0,350.0 850.0,350.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="790.0,485.0 820.0,485.0 820.0,350.0 850.0,350.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1080.0,350.0 1110.0,350.0 1110.0,345.0 1140.0,345.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1330.0,345.0 1350.0,345.0 1350.0,350.0 1370.0,350.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State</text>
+<text x="130.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">rendered as key: value</text>
+<text x="130.0" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">lines</text>
+<rect x="40.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="355" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Question</text>
+<text x="130.0" y="373" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">instructions + type</text>
+<rect x="40.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="470" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="470" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="450" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="505" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Option texts</text>
+<text x="130.0" y="523" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(key + description)</text>
+<polygon points="298,236 512,236 455.6,314 354.4,314" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="405.0" y="337" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">EmbeddingGemma 2</text>
+<text x="405.0" y="355" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">encoder, shared weights</text>
+<text x="405.0" y="373" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">mean pooling, 768-d</text>
+<text x="405.0" y="391" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">L2-normalized</text>
+<rect x="580" y="130" width="210" height="130" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="685.0" y="182.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">field(state, question,</text>
+<text x="685.0" y="200.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">type)</text>
+<text x="685.0" y="218.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">projected to 256-d</text>
+<rect x="647.0" y="459" width="86" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="642.0" y="454" width="86" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="637.0" y="449" width="86" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<path d="M654.2 449 v44 M637.0 457.8 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M671.4 449 v44 M637.0 466.6 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M688.6 449 v44 M637.0 475.4 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M705.8 449 v44 M637.0 484.2 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<text x="685.0" y="527" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Option embeddings</text>
+<rect x="850" y="270" width="230" height="160" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="965.0" y="328.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">logit_i = prior_i +</text>
+<text x="965.0" y="346.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">sigmoid(gate) *</text>
+<text x="965.0" y="364.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(s * cos(field, option_i)</text>
+<text x="965.0" y="382.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ residual_i)</text>
+<rect x="1140" y="280" width="190" height="130" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1235.0" y="332.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Softmax per question</text>
+<text x="1235.0" y="350.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one temperature</text>
+<text x="1235.0" y="368.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">per question type</text>
+<rect x="1370" y="300" width="110" height="100" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1425.0" y="346.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed answers</text>
+<text x="1425.0" y="364.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">with probabilities</text>
+</g></svg>

@@ -168,6 +168,64 @@
    ]
   },
   {
+   "id": "bekko-system-one",
+   "name": "Bekko System One v0",
+   "category": "compact",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "custom",
+   "architecture": "ModernBERT-compatible shared-prefix encoder initialized from Ettin rerankers (17M, 68M, 400M) in which instructions and state form a bidirectionally encoded prefix that candidates attend to but do not feed back into, with mean pooling over each candidate's tokens and Choice, Noul and Score heads, softmax over candidates within each decision",
+   "description": "Bekko System One v0 is an experimental family of ultra-small English System One decision models by Yuichi Tateno (hotchpotch) that answers Choice, Noul and Score decisions without generating text, with a 17M model small enough for in-browser inference. Instructions and application state form a shared prefix encoded bidirectionally; each candidate branch attends to that prefix and to its own tokens, but not to other candidates, so the prefix computation is reused across candidates within a microbatch, and candidate representations are mean-pooled into task-specific heads whose outputs are softmaxed within each decision. The models are full fine-tunes of Ettin rerankers on the authors' bekko-system-one-dataset-v0 (153 training subsets, 6,589,190 cases, 8,421,789 judgments converted from NLP and retrieval datasets, including synthetic ones). The cards report S1MB scores (137 typed benchmarks) of 50.60, 40.46 and 27.57 Task Avg for 400M, 68M and 17M versus 59.59 for Jev 1.13, and state that all three fall far behind Jev 1.13 on the synthetic instruction-and-context benchmarks that probe generalization (400M 54.48, Jev 96.27), partly because training shares dataset families with the evaluation.",
+   "notes": "Likes on 2026-10-21: 400M 15, 17M 14, 68M 3 (no designated main repository; the 17M and 400M repositories both pass the 10-like threshold and the family is listed as one card); no paper, the dated source is the release article on Hugging Face (2026-09-30). Placed under compact because the release article and cards center on ultra-small models that run in a browser (17M browser ONNX file about 29 MB; 68M about 196 MB; 400M about 1.43 GB), though the encoder design alone would fit encoder. Cards report an RTX 5090 single-request median for a short four-option Choice request of 1.38 ms (17M), 2.69 ms (68M) and 5.03 ms (400M) with compiled SDPA, and 9,875 questions/s for a 32-request batch on 17M; these are speed probes, not quality. Native limits: context 7,999 tokens, query cap 7,997, candidate cap 3,800 with adaptive allocation (training and browser branch limits 4,096 and 2,048). The cards also describe an optional ranking mode (kind=ranking) whose quality is not established for these checkpoints and is not counted as an output. Evaluation (S1MB, 106 subsets, 14,009 cases, snapshot 2026-09-30) shares 77 identically named subsets with training, the synthetic benchmarks' labels are author-intended by a model-written, self-reviewed set and not independently human-validated, and the cards give no confidence intervals. Calls are Python (BekkoSentenceTransformer.predict via trust_remote_code) or ONNX, not a documented HTTP endpoint. License: the Hugging Face cards state that the weights and bundled inference-code license declaration remains to be finalized and carry no license metadata, so weights are null; the code field is the MIT LICENSE of the hotchpotch/bekko-system-one GitHub repository, which the cards do not confirm for the bundled inference file.",
+   "variants": [
+    "bekko-system-one-v0-17m (cross-encoder/ettin-reranker-17m-v1, 7 layers, hidden size 256, 16.80M parameters, 3.90M active)",
+    "bekko-system-one-v0-68m (cross-encoder/ettin-reranker-68m-v1, 19 layers, hidden size 512, 68M parameters, 42M active)",
+    "bekko-system-one-v0-400m (cross-encoder/ettin-reranker-400m-v1, 28 layers, hidden size 1024, 395M parameters, 343M active)"
+   ],
+   "source_date": "2026-09-30",
+   "source_date_kind": "announcement",
+   "license": {
+    "code": "MIT",
+    "weights": null
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "hotchpotch/bekko-system-one-v0-17m model card",
+     "url": "https://huggingface.co/hotchpotch/bekko-system-one-v0-17m",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "model-card",
+     "title": "hotchpotch/bekko-system-one-v0-400m model card",
+     "url": "https://huggingface.co/hotchpotch/bekko-system-one-v0-400m",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "announcement",
+     "title": "Bekko System One: building ultra-small decision models that run in a browser",
+     "url": "https://huggingface.co/blog/hotchpotch/bekko-system-one-v0-release",
+     "reviewed_on": "2026-10-21",
+     "review_level": "announcement"
+    },
+    {
+     "kind": "repository",
+     "title": "hotchpotch/bekko-system-one repository README",
+     "url": "https://github.com/hotchpotch/bekko-system-one",
+     "reviewed_on": "2026-10-21",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
    "id": "d1-omni",
    "name": "d1-omni-600M",
    "category": "encoder",
@@ -206,6 +264,39 @@
      "url": "https://www.liquid.ai/blog/open-d1",
      "reviewed_on": "2026-10-21",
      "review_level": "announcement"
+    }
+   ]
+  },
+  {
+   "id": "embeddinggemma-2-typed-decision",
+   "name": "EmbeddingGemma 2 typed decisions",
+   "category": "encoder",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "custom",
+   "architecture": "EmbeddingGemma 2 sentence encoder (mean pooling, 768-d, L2-normalized) embeds the rendered state, each question and each option separately, and a schema-conditioned scoring head of about 0.5M parameters (zero-shot cosine prior plus a gated learned correction) scores every option, with one post-hoc temperature per question type",
+   "description": "EmbeddingGemma 2 typed decisions is a fine-tune of google/embeddinggemma-2 by mrm8488 that answers typed decisions: given the state of a workflow (an agent trace, ticket, invoice or alert) and a schema of choice, score and noul questions, it returns a typed, calibrated answer per question. The state is flattened to readable key: value lines, and the encoder embeds the state, the question and each option's text separately; the head combines state and question into a field vector and scores every option by cosine similarity to it plus a gated residual correction, so options and descriptions are plain data that can be renamed without retraining. Training was in two phases (head only on cached embeddings, then encoder and head end to end) with cross-entropy against annotators' soft labels, a Brier term and an ordinal term for score. The card reports 76.4% test accuracy on its own typed-decisions dataset (choice 71.2%, score 74.0%, noul 84.8%) and notes the hyperparameters were chosen while looking at the test split.",
+   "notes": "61 likes on 2026-10-21; no paper (the card is the only source). Training and test data are the card's dataset LocalLLaMA/typed-decisions (subset all) with annotator soft labels; the card says many rows are near-ties, so gold is close to a coin flip there, and that the head was trained on English schemas only so other languages give softer probabilities. The card's numbers are argmax accuracy against gold on that dataset, not comparable to other cards. Encoder config.json lists 24 layers, hidden size 512, a 512-token sliding window and max_seq_length 8192; the card does not describe the attention direction, so none is claimed here. Use bfloat16 or float32: the card says float16 overflows and returns NaNs without raising an error. Calls are Python (model.decide with trust_remote_code), not a documented HTTP endpoint. The state/question/option rendering lives in modeling_gemmadecision.py and is part of the model according to the card. Temperatures are one per question type, stored in the weights.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "apache-2.0",
+    "weights": "apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "mrm8488/embeddinggemma-2-ft-typed-decision model card",
+     "url": "https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
     }
    ]
   },
@@ -413,6 +504,52 @@
    ]
   },
   {
+   "id": "jevk5",
+   "name": "JevK5",
+   "category": "lm-logit",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "Qwen3.5-4B with a rank-16 LoRA on the attention projections merged into the weights, read out with SemIf's protocol as a softmax over next-token logits of answer letters divided by one calibration temperature, with a second temperature for multi-pass reads of lists of more than 16 options",
+   "description": "JevK5 is an independent open-weight alternative to TypeSafe's Jev, released by alibiserikbay with a runtime that serves a TypeSafe-style /v1/systemone endpoint. Given a state and a noul, choice or score question it returns a probability for every option in one forward pass with no generated tokens. The readout follows the SemIf protocol (TheoLeeCJ/SemIf, MIT): options are mapped to answer letters, the next-token logits of those letters are divided by a temperature (1.22 for v0.3) and softmaxed, and questions with more than 16 options are read in several passes of up to 16 and combined with a second temperature (0.93). The v0.3 checkpoint was trained for one epoch on 47,460 rows: 17,408 teacher-written questions whose labels two independent answers from a teacher model had to match, plus 30,052 human-labelled items from the train splits of 26 public datasets. The card reports held-out checks, an out-of-distribution decision mix, JevBench public items, a many-options evaluation and calibration, and states which index benchmarks' train splits overlap with its training data.",
+   "notes": "24 likes on 2026-10-21 for the main repository alibiserikbay/JevK5 (no paper); the card links the allebee/jevk5 runtime repository. Base Qwen/Qwen3.5-4B; v0.3 teachers were Qwen3.6-27B (self-hosted) and GPT-6 Luna (OpenAI API, outputs subject to OpenAI's terms per the card); the card states no Jev output or JevBench item was used for training, tuning or selection. Card results (own evaluation): index proxy 0.731 (v0.2 0.620) on 16 held-out train-split sources, held-out teacher questions accuracy 0.834 with ECE 0.035, JevBench v1.2 public items hard tier 0.784 (111 items) and easy tier 1.000, ECE 0.054 on the hard tier, latency p50 13.2 ms on an H100 with CUDA graphs. Questions with more than 16 options got worse on MASSIVE and BANKING77 and improved on CLINC150; out-of-scope recall on CLINC150 is 27%. JevBench v1.4 ranked v0.2 second of 76 systems (62.04 against 63.29 for Jev 1.13.0) while on 308 sealed decisions v0.2 answered 33.1% correctly against 36.7% for Jev; v0.3 had not been submitted. The Jev Decision Index reran v0.2 (36.31, 15th of 49 per the card). English only; needs a CUDA GPU with about 9 GB in bf16; inputs over 16,384 tokens are refused. The family also has a separate preview JevK5-Lite on a DeBERTa-v3-large encoder with 0 likes on 2026-10-21, which is not catalogued.",
+   "variants": [
+    "JevK5 v0.3 (Qwen3.5-4B; v0.2 stays under the Hub tag v0.2)",
+    "JevK5-9B (Qwen3.5-9B; v0.3 recipe, v0.3.3 retrained for 1.5 epochs; 3 likes)",
+    "JevK5-2B (Qwen3.5-2B; v0.2 recipe, not retrained for v0.3; 1 like)",
+    "JevK5-GGUF (Q8_0, Q5_K_M, Q4_K_M; format conversion)"
+   ],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "apache-2.0",
+    "weights": "apache-2.0"
+   },
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "alibiserikbay/JevK5 model card",
+     "url": "https://huggingface.co/alibiserikbay/JevK5",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "repository",
+     "title": "allebee/jevk5 README",
+     "url": "https://github.com/allebee/jevk5",
+     "reviewed_on": "2026-10-21",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
    "id": "kev",
    "name": "Kev",
    "category": "decoder-head",
@@ -491,6 +628,47 @@
      "url": "https://huggingface.co/convaiinnovations/laya",
      "reviewed_on": "2026-10-21",
      "review_level": "model-card"
+    }
+   ]
+  },
+  {
+   "id": "lev",
+   "name": "lev",
+   "category": "lm-logit",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "Qwen3.5-4B with a LoRA adapter (r=32) that reads answers from next-token logits over single-token option codes, calibrated by one temperature per question type, readout mode and option-count band, with a learned candidate-path head for very long option lists",
+   "description": "lev is an open System One decision model released by Interfaze as a LoRA adapter on Qwen3.5-4B, with a Python harness and a Jev-compatible HTTP server. A request carries a state (text, a ticket, an email or JSON) and typed questions: noul (probability of yes), choice (probabilities over named options with optional descriptions) and score (2 to 10 ordered levels, returned as probabilities plus an expected level). All questions of a request are answered in one batched forward pass with zero output tokens. For choice and score questions each option gets a short code and the answer is the softmax over the next-token logits of those codes (codes that would split into two tokens are skipped, choices are read in two option orders and averaged to cancel position bias); a separate small candidate-path head that matches the state against each option's text removes the fixed option ceiling. Temperatures fitted after training are applied at load time. The card reports 74.3% macro accuracy on the 13 S1Bench subsets against 76.1% for Jev through the same harness, a held-out split of its 29 training sources, and latency measured on one H100.",
+   "notes": "127 likes on 2026-10-21 (no paper; the card links the Abhinavexists/lev repository and an Interfaze blog post). Base model Qwen/Qwen3.5-4B (the card gives 9.3 GB of base weights plus about 205 MB for the adapter, Mode B head and tokenizer). Training: 200,000 examples from 29 sources built on 26 public datasets, LoRA r=32 alpha=64 on attention and MLP projections, 3 epochs and 18,750 steps on one H100 in 7.8 hours; the data build refuses any source that resolves to one of the 13 S1Bench subsets. Card results (own evaluation, same harness for lev and Jev on 3,880 S1Bench items): macro 0.743 for lev against 0.761 for Jev; adapter scale chosen by leave-one-family-out and estimated at 0.728 on held-out families; mean ECE 0.097 against 0.091; held-out split weighted accuracy 0.807 and ECE 0.061 (0.180 before calibration), banking77 0.980 and clinc_oos 0.968 after the serving update. The card states that per-subset leads inside 5 to 9 points are noise, that minimal-edit pairs and five-level ratings are weak, that questions in a request are answered independently, that it is English only, and that real-time use needs a GPU (about 69 ms engine compute for a short request on an H100; a CPU takes seconds). Some training datasets carry non-commercial terms. The card states it is not affiliated with TypeSafe AI.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "apache-2.0",
+    "weights": "apache-2.0"
+   },
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "interfaze-ai/lev model card",
+     "url": "https://huggingface.co/interfaze-ai/lev",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "repository",
+     "title": "Abhinavexists/lev README",
+     "url": "https://github.com/Abhinavexists/lev",
+     "reviewed_on": "2026-10-21",
+     "review_level": "readme"
     }
    ]
   },
@@ -616,6 +794,39 @@
    ]
   },
   {
+   "id": "modernbert-ja-310m-jev",
+   "name": "modernbert-ja-310m-jev",
+   "category": "encoder",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "sbintuitions/modernbert-ja-310m fine-tuned as a cross-encoder (ModernBertForSequenceClassification, one logit, CLS pooling) that reads a rendered question-and-state context paired with one candidate at a time, with a softmax over each question's candidate scores and a listwise cross-entropy loss",
+   "description": "modernbert-ja-310m-jev is an unofficial, Japanese-first typed-decision model by argos1111 for the Jev Local project, not TypeSafe's Jev. Each candidate is scored in its own pass: the context '質問: ... 状況: ...' (question, then state) is paired with the candidate rendered as 'label - description', the cross-encoder emits one score, and a softmax over a question's candidates gives the probabilities of Choice, Score (graded levels) and Noul (true/false candidates). It was trained for 2 epochs on 94,384 questions (about 345,000 pairs) converted from public Japanese datasets (JGLUE JNLI, JCommonsenseQA and JSTS, JCoLA, JCommonsenseMorality and MASSIVE ja-JP) with a listwise cross-entropy per question. The card reports 92.62% on JGLUE JNLI test and 92.40% on JCommonsenseQA test through the Jev Local HTTP API and, on tasks outside training, scores close to or below a zero-shot LFM2.5-1.2B, which it states plainly.",
+   "notes": "15 likes on 2026-10-21; no paper. The card says it is unrelated to TypeSafe's Jev and does not reproduce its training or accuracy. Served by the Jev Local project (github.com/Argos1111/jev_local, a /v1/systemone-compatible API whose ModernBERT backend shares the rendering with this model via modernbert-jev/1 in jev_modernbert.json); loading directly through transformers works with the card's rendering, which must match training. Context 512 tokens with only the state truncated. Card limits: precision is not guaranteed for question types outside the training mix (NLI, intent classification, graded similarity, commonsense QA, true/false); instructions and candidate descriptions are read as text but with no LLM-style instruction following; no business-domain data in training; wrong answers can carry high probability (mean maximum probability 0.66 on wrong JMMLU answers) and confidence is concentration, not calibrated accuracy; images unsupported; only Japanese and English are covered. Reported evaluations: JGLUE test (JNLI 92.62%, JCommonsenseQA 92.40%, versus 17.15% and 68.87% for LFM2.5-1.2B zero-shot, with the card noting the unequal conditions); validation split of 3,000 questions with 89.97% overall accuracy; out-of-training tasks livedoor news 35.6% (majority 14.2%) and JMMLU 34.8% (majority 28.8%), both below LFM2.5-1.2B zero-shot; and 15 of 16 hand-made customer-support examples (the card says 16 examples are indicative only). Because candidates are scored in separate passes, state and question are re-encoded per candidate.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": null,
+    "weights": "cc-by-sa-4.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "argos1111/modernbert-ja-310m-jev model card (Japanese)",
+     "url": "https://huggingface.co/argos1111/modernbert-ja-310m-jev",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    }
+   ]
+  },
+  {
    "id": "neohorse-jev",
    "name": "NeoHorse-Jev",
    "category": "decoder-head",
@@ -731,6 +942,46 @@
    ]
   },
   {
+   "id": "open-jev-deberta",
+   "name": "open-jev-deberta-v3-large",
+   "category": "encoder",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "custom",
+   "architecture": "DeBERTa-v3-large bidirectional encoder reads the state and all typed questions in one sequence with added [STATE], [Q] and [OPT] marker tokens, and a trained 3-layer scoring head scores each option from the mean of its question tokens, the mean of its option tokens and their product, with a softmax within each question's option group",
+   "description": "open-jev-deberta-v3-large is an independent, open reproduction of the shape of TypeSafe's Jev by Kotoba Labs (published under the Mithril name): one program state and any number of typed questions of the kinds choice (up to 255 options), score (2 to 10 ordered levels) and noul (yes/no) go in, and a calibrated probability distribution per question comes back from one forward pass without generating text. The state and all questions are packed into one sequence and read by the encoder; each option is scored by the head from pooled question and option spans, so the option set is plain request data. It is trained on public gold labels only (Banking77, SST-5 and BoolQ converted into typed questions, 18,000 train states and 42,000 questions, one epoch, about USD 0.25 on one H100) with gold-preserving question augmentation, and the card reports 0.854 in-domain and 0.690 out-of-domain accuracy on its own held-out questions. The card states that it is not affiliated with TypeSafe and that its numbers are not comparable to Jev's.",
+   "notes": "74 likes on 2026-10-21; no paper (the card points to the kotoba-lang/typed-decisions GitHub repository and ADRs, which were not read in full). Context is 512 tokens with the state cut to 256 tokens, English only, three public domains (banking support, movie reviews, Wikipedia yes/no). Score is the expected level index and noul is the probability of yes. Card measurements: Brier 0.213 and ECE 0.022 in-domain, Brier 0.399 and ECE 0.035 on out-of-domain questions; three seeds give 0.847 +/- 0.005 in-domain and 0.678 +/- 0.012 out-of-domain; unseen ordered scales are the weakest. A post-hoc temperature (1.05 in open_jev_config.json) is fitted on a validation split. The card states a fresh marker-token head does not learn and the span head does, and that the repository README compares against ModernBERT and a LoRA-tuned LLaDA-MoE-7B-A1B; those comparisons were not reviewed here. Calls are Python (OpenJev.decide) from the typed_decisions package shipped in the repository, not a documented HTTP endpoint. The card reports 28 ms for 10 questions on an H100 and 1.8 s for 4 questions on CPU.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "Apache License, Version 2.0",
+    "weights": "apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "com-kotobalabs/open-jev-deberta-v3-large model card",
+     "url": "https://huggingface.co/com-kotobalabs/open-jev-deberta-v3-large",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "repository",
+     "title": "kotoba-lang/typed-decisions repository README",
+     "url": "https://github.com/kotoba-lang/typed-decisions",
+     "reviewed_on": "2026-10-21",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
    "id": "openthai-systemone",
    "name": "OpenThai-SystemOne",
    "category": "decoder-head",
@@ -818,6 +1069,74 @@
    ]
   },
   {
+   "id": "startlux-decision",
+   "name": "StartLux-Decision",
+   "category": "lm-logit",
+   "inputs": [
+    "T",
+    "I"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "systemone",
+   "architecture": "Fully fine-tuned Qwen3.5 or Qwen3.8 decoders (0.8B to 27B) that read option-letter logits at the last prompt position through the existing LM head with per-question-type temperatures; Instant models use bidirectional attention over the prompt in the full-attention layers, AutoThink models answer from a causal read and invoke a reasoning trace plus a second readout when the top probability is below a gate",
+   "description": "StartLux-Decision is a family of open decision models from StartLux Labs described in the technical report arXiv 2610.17309. A request carries a state (text or JSON, optionally with images) and typed questions (noul, choice, and a 2 to 10 level score) and returns a probability for every option. Every size shares one option-letter readout: each question becomes its own prompt with options labeled A to Z, and the logits of the letters at the final prompt position are divided by a temperature and normalised, without an added prediction head; lists longer than 26 options are read in groups of at most 25 with the top three of each group advancing to a final round. The Instant models answer in one forward pass and enable bidirectional attention in their full-attention layers (one in four layers at 4B and 9B, linear-attention layers stay causal), trained with that mask rather than applied only at inference. The AutoThink models keep causal attention, take an initial readout p0 and, when its maximum is below a confidence gate, generate a reasoning trace of up to 4,096 tokens, read the letters again (p1) and combine the two as 0.25 p0 plus 0.75 p1. Training has three stages: full-parameter SFT on typed-decision data, an adapter stage on a second mixture merged into the weights (the Instant weights are averages of three or four seeds), and for AutoThink reasoning supervision followed by RLCD2, a reinforcement learning stage that rewards the proper-score improvement from reasoning and penalises overlong traces. The paper reports Decision Index 0.3 public-subset scores from 53.75 (0.8B Instant) to 73.37 (27B AutoThink) and introduces the DecisionPivot contrast-pair benchmark.",
+   "notes": "Paper arXiv 2610.17309 (v1 submitted 2026-10-12, v2 2026-10-20; technical report, 38 pages); the card of 27B Instant has 12 likes and v1-4B has 15 on 2026-10-21, not needed for selection. Base models listed in the paper's Figure 2 as Qwen3.5 and Qwen3.8; the vLLM, llama.cpp and MLX runtimes need the StartLux package's own plugin or non-causal flag for the Instant models, and a runtime that reads the prompt causally serves a different model. Paper results (own runs of the public Decision Index 0.3 kit on the public subset, used to compare training recipes, so not independent): Instant 0.8B 53.75, 2B 59.14, 4B 67.88, 9B 69.96, 27B 72.83; AutoThink 4B 68.21, 9B 70.45, 27B 73.37; DecisionPivot pair accuracy 27B Instant 75.4%, 27B AutoThink 86.9% at gate 0.9. RLCD2 raised the share of 9B traces that terminate within 4,096 tokens from 45.9% to 93.9% and cut mean 9B trace length from 2,494 to 868 tokens. The paper uses a gate of 0.9 for its results while the cards and repository default to 0.6. Median single-readout latency on one H200 in BF16 is 24 to 52 ms for 256-token prompts and 31 to 98 ms for 1,024 tokens (paper Table 5); the card reports MLX readouts on an Apple M5 Pro in the seconds range for the 27B model. Context length 262,144 tokens, up to 8 images per request in the v1.1 cards. Weights are CC BY-NC 4.0 (commercial use needs a separate license from StartLux Labs); the inference package is Apache-2.0. The weights are described in the NOTICE file as a modified version of an Apache-2.0 model from Alibaba Cloud. The StartLux package also provides the vLLM plugin that the AutoTrust-JEV-27B v1.1 card cites as the 'StartLux plugin'; this card does not edit that record.",
+   "variants": [
+    "StartLux-Decision-v1.1 Instant 0.8B, 2B, 4B, 9B and 27B (bidirectional prompt attention, single pass)",
+    "StartLux-Decision-v1.1 AutoThink 4B, 9B and 27B (confidence-gated reasoning, RLCD2; no 0.8B or 2B)",
+    "StartLux-Decision-v1 0.8B, 2B, 4B, 9B, 27B and 35B-A3B (first release; Decision Index 0.2.1 and JevBench public results on its cards)",
+    "GGUF (Q8_0, Q4_K_M, BF16) and MLX 8-bit and 4-bit builds of the above (format conversions)"
+   ],
+   "source_date": "2026-10-12",
+   "source_date_kind": "paper",
+   "license": {
+    "code": "Apache-2.0",
+    "weights": "cc-by-nc-4.0"
+   },
+   "github_status": "author-linked",
+   "sources": [
+    {
+     "kind": "paper",
+     "title": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions (arXiv 2610.17309)",
+     "url": "https://arxiv.org/abs/2610.17309",
+     "reviewed_on": "2026-10-21",
+     "review_level": "paper"
+    },
+    {
+     "kind": "model-card",
+     "title": "startlux-models/StartLux-Decision-v1.1-27B-Instant model card",
+     "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "model-card",
+     "title": "startlux-models/StartLux-Decision-v1.1-4B-AutoThink model card",
+     "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "model-card",
+     "title": "startlux-models/StartLux-Decision-v1-4B model card",
+     "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1-4B",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "repository",
+     "title": "StartLuxLabs/StartLux-Decision README",
+     "url": "https://github.com/StartLuxLabs/StartLux-Decision",
+     "reviewed_on": "2026-10-21",
+     "review_level": "readme"
+    }
+   ]
+  },
+  {
    "id": "tau-4b",
    "name": "tau-4b",
    "category": "decoder-head",
@@ -854,6 +1173,46 @@
      "url": "https://huggingface.co/cisimcik/tau-4b/blob/main/README_en.md",
      "reviewed_on": "2026-10-21",
      "review_level": "model-card"
+    }
+   ]
+  },
+  {
+   "id": "w1-jev",
+   "name": "W1-JEV",
+   "category": "lm-logit",
+   "inputs": [
+    "T"
+   ],
+   "outputs": [
+    "noul",
+    "choice",
+    "score"
+   ],
+   "interaction": "custom",
+   "architecture": "Custom 3.74B-parameter LangDiT language diffusion transformer (48 blocks, bidirectional attention, timestep conditioning with adaptive layer normalization) that reads answer-slot logits restricted to each question's label tokens, softmaxed into option probabilities, in one forward pass",
+   "description": "W1-JEV is a decision model from WhaletechAI built on its W1 diffusion language model and post-trained to reproduce Jev-style structured decisions. The checkpoint is a pure-PyTorch LangDiT transformer with bidirectional attention and no causal mask, run once per batch at a fixed timestep; the runtime fills answer slots in a template adapted from the djev project and reads the logits at those positions, so an option label is chosen without autoregressive generation. In the shipped server the slot logits restricted to a question's label token ids are softmaxed, and each answer returns a label, a confidence and a probability per option, with an expected level for score questions. The local HTTP service takes chat-style requests whose system message carries a JSON schema of typed questions. The card reports 184 of 231 matching public adaptation questions correct (79.65%) against 200 of 231 for Jev 1.13.0's public record, and latency and cost measured on one RTX 5090.",
+   "notes": "10 likes on 2026-10-21 (no paper; exactly the selection threshold). The repository's LICENSE file is Apache-2.0 and there is no license field in the card metadata; LICENSE.djev covers helper code taken from mmastrac/djev. Per the NOTICE file, model.py and the tokenizer originate from WhaletechAI/W1-4B-dLLM-Base and the djev schema and template helpers are reused; the card says output-format post-training was applied to the W1 base model. Publisher-reported results: 184/231 correct (79.65%) on the 231 matching public adaptation questions, 48/48 on the easy subset, 16 fewer correct than the Jev 1.13.0 public record (200/231); 33.13 ms p50 and 374.02 ms p95 request latency, 21.32 requests per second, 100% strict output-format validity, 7.45 GiB peak allocated VRAM, with 2 concurrent clients and batch size 2 on one RTX 5090 at a stated GPU rate of 0.435 dollars per hour (0.00567 dollars per 1,000 requests, GPU occupancy only). Runtime input limit 4,096 tokens (configurable); the README and usage page demonstrate choice questions only, while structured_server.py also builds noul and score answers from the same slot probabilities. Requires Linux, Python 3.12 and a CUDA GPU with BF16; the FP32 checkpoint is about 14.96 GB. The encoder group is chosen for the bidirectional attention and per-slot readout; the model is a diffusion transformer rather than a classic encoder.",
+   "variants": [],
+   "source_date": null,
+   "source_date_kind": null,
+   "license": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "sources": [
+    {
+     "kind": "model-card",
+     "title": "WhaletechAI/W1-JEV model card",
+     "url": "https://huggingface.co/WhaletechAI/W1-JEV",
+     "reviewed_on": "2026-10-21",
+     "review_level": "model-card"
+    },
+    {
+     "kind": "documentation",
+     "title": "W1-JEV usage page",
+     "url": "https://huggingface.co/WhaletechAI/W1-JEV/blob/main/usage.md",
+     "reviewed_on": "2026-10-21",
+     "review_level": "documentation"
     }
    ]
   }

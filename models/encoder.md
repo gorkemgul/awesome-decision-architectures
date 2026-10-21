@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**2 models · Reviewed 2026-10-21**
+**5 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -18,7 +18,10 @@ Dates refer to papers or announcements, not necessarily model releases.
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
 | [d1-omni-600M](#d1-omni) | 2026-10-07 | T, I, A → noul, choice, score | custom |
+| [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | — | T → noul, choice, score | custom |
 | [Laya](#laya) | — | T → noul, choice, score | systemone |
+| [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | — | T → noul, choice, score | systemone |
+| [open-jev-deberta-v3-large](#open-jev-deberta) | — | T → noul, choice, score | custom |
 
 </details>
 
@@ -49,6 +52,31 @@ d1-omni-600M is Liquid AI's first experimental open checkpoint of its d1 decisio
 
 </details>
 
+<a id="embeddinggemma-2-typed-decision"></a>
+
+### EmbeddingGemma 2 typed decisions
+
+EmbeddingGemma 2 sentence encoder (mean pooling, 768-d, L2-normalized) embeds the rendered state, each question and each option separately, and a schema-conditioned scoring head of about 0.5M parameters (zero-shot cosine prior plus a gated learned correction) scores every option, with one post-hoc temperature per question type.
+
+EmbeddingGemma 2 typed decisions is a fine-tune of google/embeddinggemma-2 by mrm8488 that answers typed decisions: given the state of a workflow (an agent trace, ticket, invoice or alert) and a schema of choice, score and noul questions, it returns a typed, calibrated answer per question. The state is flattened to readable key: value lines, and the encoder embeds the state, the question and each option's text separately; the head combines state and question into a field vector and scores every option by cosine similarity to it plus a gated residual correction, so options and descriptions are plain data that can be renamed without retraining. Training was in two phases (head only on cached embeddings, then encoder and head end to end) with cross-entropy against annotators' soft labels, a Brier term and an ordinal term for score. The card reports 76.4% test accuracy on its own typed-decisions dataset (choice 71.2%, score 74.0%, noul 84.8%) and notes the hyperparameters were chosen while looking at the test split.
+
+[Model card](https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision)
+
+![EmbeddingGemma 2 typed decisions — Source-based architecture diagram](../assets/architectures/embeddinggemma-2-typed-decision-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/mrm8488/embeddinggemma-2-ft-typed-decision)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+61 likes on 2026-10-21; no paper (the card is the only source). Training and test data are the card's dataset LocalLLaMA/typed-decisions (subset all) with annotator soft labels; the card says many rows are near-ties, so gold is close to a coin flip there, and that the head was trained on English schemas only so other languages give softer probabilities. The card's numbers are argmax accuracy against gold on that dataset, not comparable to other cards. Encoder config.json lists 24 layers, hidden size 512, a 512-token sliding window and max_seq_length 8192; the card does not describe the attention direction, so none is claimed here. Use bfloat16 or float32: the card says float16 overflows and returns NaNs without raising an error. Calls are Python (model.decide with trust_remote_code), not a documented HTTP endpoint. The state/question/option rendering lives in modeling_gemmadecision.py and is part of the model according to the card. Temperatures are one per question type, stored in the weights.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
 <a id="laya"></a>
 
 ### Laya
@@ -73,5 +101,55 @@ Card limits: the root checkpoint reads 512 tokens (head budget 192), and options
 **License:** weights: apache-2.0.
 
 **Variants:** laya-multilingual (mmBERT-base encoder, 100+ languages, 1,024-token default context, up to 8,192 with max_len); laya-typed-decisions (ModernBERT-large, fine-tuned on the typed-decisions workflows, 1,024-token context).
+
+</details>
+
+<a id="modernbert-ja-310m-jev"></a>
+
+### modernbert-ja-310m-jev
+
+sbintuitions/modernbert-ja-310m fine-tuned as a cross-encoder (ModernBertForSequenceClassification, one logit, CLS pooling) that reads a rendered question-and-state context paired with one candidate at a time, with a softmax over each question's candidate scores and a listwise cross-entropy loss.
+
+modernbert-ja-310m-jev is an unofficial, Japanese-first typed-decision model by argos1111 for the Jev Local project, not TypeSafe's Jev. Each candidate is scored in its own pass: the context '質問: ... 状況: ...' (question, then state) is paired with the candidate rendered as 'label - description', the cross-encoder emits one score, and a softmax over a question's candidates gives the probabilities of Choice, Score (graded levels) and Noul (true/false candidates). It was trained for 2 epochs on 94,384 questions (about 345,000 pairs) converted from public Japanese datasets (JGLUE JNLI, JCommonsenseQA and JSTS, JCoLA, JCommonsenseMorality and MASSIVE ja-JP) with a listwise cross-entropy per question. The card reports 92.62% on JGLUE JNLI test and 92.40% on JCommonsenseQA test through the Jev Local HTTP API and, on tasks outside training, scores close to or below a zero-shot LFM2.5-1.2B, which it states plainly.
+
+[Model card](https://huggingface.co/argos1111/modernbert-ja-310m-jev)
+
+![modernbert-ja-310m-jev — Source-based architecture diagram](../assets/architectures/modernbert-ja-310m-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/argos1111/modernbert-ja-310m-jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+15 likes on 2026-10-21; no paper. The card says it is unrelated to TypeSafe's Jev and does not reproduce its training or accuracy. Served by the Jev Local project (github.com/Argos1111/jev_local, a /v1/systemone-compatible API whose ModernBERT backend shares the rendering with this model via modernbert-jev/1 in jev_modernbert.json); loading directly through transformers works with the card's rendering, which must match training. Context 512 tokens with only the state truncated. Card limits: precision is not guaranteed for question types outside the training mix (NLI, intent classification, graded similarity, commonsense QA, true/false); instructions and candidate descriptions are read as text but with no LLM-style instruction following; no business-domain data in training; wrong answers can carry high probability (mean maximum probability 0.66 on wrong JMMLU answers) and confidence is concentration, not calibrated accuracy; images unsupported; only Japanese and English are covered. Reported evaluations: JGLUE test (JNLI 92.62%, JCommonsenseQA 92.40%, versus 17.15% and 68.87% for LFM2.5-1.2B zero-shot, with the card noting the unequal conditions); validation split of 3,000 questions with 89.97% overall accuracy; out-of-training tasks livedoor news 35.6% (majority 14.2%) and JMMLU 34.8% (majority 28.8%), both below LFM2.5-1.2B zero-shot; and 15 of 16 hand-made customer-support examples (the card says 16 examples are indicative only). Because candidates are scored in separate passes, state and question are re-encoded per candidate.
+
+**License:** weights: cc-by-sa-4.0.
+
+</details>
+
+<a id="open-jev-deberta"></a>
+
+### open-jev-deberta-v3-large
+
+DeBERTa-v3-large bidirectional encoder reads the state and all typed questions in one sequence with added [STATE], [Q] and [OPT] marker tokens, and a trained 3-layer scoring head scores each option from the mean of its question tokens, the mean of its option tokens and their product, with a softmax within each question's option group.
+
+open-jev-deberta-v3-large is an independent, open reproduction of the shape of TypeSafe's Jev by Kotoba Labs (published under the Mithril name): one program state and any number of typed questions of the kinds choice (up to 255 options), score (2 to 10 ordered levels) and noul (yes/no) go in, and a calibrated probability distribution per question comes back from one forward pass without generating text. The state and all questions are packed into one sequence and read by the encoder; each option is scored by the head from pooled question and option spans, so the option set is plain request data. It is trained on public gold labels only (Banking77, SST-5 and BoolQ converted into typed questions, 18,000 train states and 42,000 questions, one epoch, about USD 0.25 on one H100) with gold-preserving question augmentation, and the card reports 0.854 in-domain and 0.690 out-of-domain accuracy on its own held-out questions. The card states that it is not affiliated with TypeSafe and that its numbers are not comparable to Jev's.
+
+[Model card](https://huggingface.co/com-kotobalabs/open-jev-deberta-v3-large) · [GitHub](https://github.com/kotoba-lang/typed-decisions)
+
+![open-jev-deberta-v3-large — Source-based architecture diagram](../assets/architectures/open-jev-deberta-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/com-kotobalabs/open-jev-deberta-v3-large)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+74 likes on 2026-10-21; no paper (the card points to the kotoba-lang/typed-decisions GitHub repository and ADRs, which were not read in full). Context is 512 tokens with the state cut to 256 tokens, English only, three public domains (banking support, movie reviews, Wikipedia yes/no). Score is the expected level index and noul is the probability of yes. Card measurements: Brier 0.213 and ECE 0.022 in-domain, Brier 0.399 and ECE 0.035 on out-of-domain questions; three seeds give 0.847 +/- 0.005 in-domain and 0.678 +/- 0.012 out-of-domain; unseen ordered scales are the weakest. A post-hoc temperature (1.05 in open_jev_config.json) is fitted on a validation split. The card states a fresh marker-token head does not learn and the span head does, and that the repository README compares against ModernBERT and a LoRA-tuned LLaDA-MoE-7B-A1B; those comparisons were not reviewed here. Calls are Python (OpenJev.decide) from the typed_decisions package shipped in the repository, not a documented HTTP endpoint. The card reports 28 ms for 10 questions on an H100 and 1.8 s for 4 questions on CPU.
+
+**License:** code: Apache License, Version 2.0; weights: apache-2.0.
 
 </details>

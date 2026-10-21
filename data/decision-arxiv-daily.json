@@ -625,8 +625,12 @@
    "title": "StartLux-Decision: AutoThink Decision Models with Reinforcement Learning for Calibrated Deliberative Decisions",
    "listed_on": "2026-10-12",
    "paper_url": "https://arxiv.org/abs/2610.17309",
-   "review_level": "title",
-   "decision": "pending"
+   "review_level": "paper",
+   "decision": "included",
+   "reason": "distinct-decision-system",
+   "first_submitted": "2026-10-12",
+   "model_id": "startlux-decision",
+   "catalog_action": "added"
   },
   {
    "arxiv_id": "2610.17205",

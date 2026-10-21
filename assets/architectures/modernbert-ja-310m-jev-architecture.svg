@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="560" viewBox="0 0 1510 560" role="img" aria-labelledby="title desc">
+<title id="title">modernbert-ja-310m-jev architecture</title>
+<desc id="desc">Source-based reconstruction. argos1111/modernbert-ja-310m-jev model card sections Usage (context &#x27;質問: ...\n状況: ...&#x27; paired with each candidate, one logit per pair, softmax over candidates, true/false candidates for noul) and Training (ModernBertForSequenceClassification num_labels=1, CLS pooling, listwise cross-entropy over each question&#x27;s K candidates, 512 tokens with only the state truncated); config.json (classifier_pooling cls, hidden size 768)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1510" height="560" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">modernbert-ja-310m-jev</text>
+<polyline points="230.0,180.0 260.0,180.0 260.0,275.0 290.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="230.0,355.0 260.0,355.0 260.0,275.0 290.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="520.0,275.0 550.0,275.0 550.0,275.0 580.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800.0,275.0 830.0,275.0 830.0,275.0 860.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1060.0,275.0 1085.0,275.0 1085.0,275.0 1110.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1310.0,275.0 1335.0,275.0 1335.0,275.0 1360.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State</text>
+<text x="130.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Japanese or English text</text>
+<text x="130.0" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">or JSON string</text>
+<rect x="40.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="300" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="355" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Question +</text>
+<text x="130.0" y="373" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidates</text>
+<text x="130.0" y="391" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">label — description</text>
+<text x="130.0" y="409" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(noul: true / false)</text>
+<rect x="300.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="336.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="372.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="387.0" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="408.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="423.0" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="444.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="480.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="405.0" y="265" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">One pair per candidate</text>
+<text x="405.0" y="283" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">質問: ... 状況: ...</text>
+<text x="405.0" y="301" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">[SEP] candidate</text>
+<text x="405.0" y="319" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(512 tokens)</text>
+<polygon points="588,196 792,196 738.4,282 641.6,282" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="690.0" y="305" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">ModernBERT-ja-310m</text>
+<text x="690.0" y="323" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">cross-encoder</text>
+<text x="690.0" y="341" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">bidirectional</text>
+<rect x="860" y="200" width="200" height="150" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="960.0" y="262.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">CLS pooling</text>
+<text x="960.0" y="280.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">classifier head</text>
+<text x="960.0" y="298.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one logit per pair</text>
+<rect x="1110" y="200" width="200" height="150" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1210.0" y="262.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Softmax over a</text>
+<text x="1210.0" y="280.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">question&#x27;s candidate</text>
+<text x="1210.0" y="298.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">scores (listwise CE)</text>
+<rect x="1360" y="215" width="140" height="120" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1430.0" y="272.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">Choice / Score /</text>
+<text x="1430.0" y="288.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">Noul probabilities</text>
+</g></svg>

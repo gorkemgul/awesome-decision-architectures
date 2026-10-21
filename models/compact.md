@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-10-21**
+**1 model · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,35 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
+| [Bekko System One v0](#bekko-system-one) | 2026-09-30 | T → noul, choice, score | custom |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="bekko-system-one"></a>
+
+### Bekko System One v0
+
+ModernBERT-compatible shared-prefix encoder initialized from Ettin rerankers (17M, 68M, 400M) in which instructions and state form a bidirectionally encoded prefix that candidates attend to but do not feed back into, with mean pooling over each candidate's tokens and Choice, Noul and Score heads, softmax over candidates within each decision.
+
+Bekko System One v0 is an experimental family of ultra-small English System One decision models by Yuichi Tateno (hotchpotch) that answers Choice, Noul and Score decisions without generating text, with a 17M model small enough for in-browser inference. Instructions and application state form a shared prefix encoded bidirectionally; each candidate branch attends to that prefix and to its own tokens, but not to other candidates, so the prefix computation is reused across candidates within a microbatch, and candidate representations are mean-pooled into task-specific heads whose outputs are softmaxed within each decision. The models are full fine-tunes of Ettin rerankers on the authors' bekko-system-one-dataset-v0 (153 training subsets, 6,589,190 cases, 8,421,789 judgments converted from NLP and retrieval datasets, including synthetic ones). The cards report S1MB scores (137 typed benchmarks) of 50.60, 40.46 and 27.57 Task Avg for 400M, 68M and 17M versus 59.59 for Jev 1.13, and state that all three fall far behind Jev 1.13 on the synthetic instruction-and-context benchmarks that probe generalization (400M 54.48, Jev 96.27), partly because training shares dataset families with the evaluation.
+
+[Model card 1](https://huggingface.co/hotchpotch/bekko-system-one-v0-17m) · [Model card 2](https://huggingface.co/hotchpotch/bekko-system-one-v0-400m) · [Announcement](https://huggingface.co/blog/hotchpotch/bekko-system-one-v0-release) · [GitHub](https://github.com/hotchpotch/bekko-system-one)
+
+![Bekko System One v0 — Source-based architecture diagram](../assets/architectures/bekko-system-one-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/hotchpotch/bekko-system-one-v0-17m)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+Likes on 2026-10-21: 400M 15, 17M 14, 68M 3 (no designated main repository; the 17M and 400M repositories both pass the 10-like threshold and the family is listed as one card); no paper, the dated source is the release article on Hugging Face (2026-09-30). Placed under compact because the release article and cards center on ultra-small models that run in a browser (17M browser ONNX file about 29 MB; 68M about 196 MB; 400M about 1.43 GB), though the encoder design alone would fit encoder. Cards report an RTX 5090 single-request median for a short four-option Choice request of 1.38 ms (17M), 2.69 ms (68M) and 5.03 ms (400M) with compiled SDPA, and 9,875 questions/s for a 32-request batch on 17M; these are speed probes, not quality. Native limits: context 7,999 tokens, query cap 7,997, candidate cap 3,800 with adaptive allocation (training and browser branch limits 4,096 and 2,048). The cards also describe an optional ranking mode (kind=ranking) whose quality is not established for these checkpoints and is not counted as an output. Evaluation (S1MB, 106 subsets, 14,009 cases, snapshot 2026-09-30) shares 77 identically named subsets with training, the synthetic benchmarks' labels are author-intended by a model-written, self-reviewed set and not independently human-validated, and the cards give no confidence intervals. Calls are Python (BekkoSentenceTransformer.predict via trust_remote_code) or ONNX, not a documented HTTP endpoint. License: the Hugging Face cards state that the weights and bundled inference-code license declaration remains to be finalized and carry no license metadata, so weights are null; the code field is the MIT LICENSE of the hotchpotch/bekko-system-one GitHub repository, which the cards do not confirm for the bundled inference file.
+
+**License:** code: MIT.
+
+**Variants:** bekko-system-one-v0-17m (cross-encoder/ettin-reranker-17m-v1, 7 layers, hidden size 256, 16.80M parameters, 3.90M active); bekko-system-one-v0-68m (cross-encoder/ettin-reranker-68m-v1, 19 layers, hidden size 512, 68M parameters, 42M active); bekko-system-one-v0-400m (cross-encoder/ettin-reranker-400m-v1, 28 layers, hidden size 1024, 395M parameters, 343M active).
+
+</details>

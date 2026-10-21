@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="600" viewBox="0 0 1680 600" role="img" aria-labelledby="title desc">
+<title id="title">Bekko System One v0 architecture</title>
+<desc id="desc">Source-based reconstruction. hotchpotch/bekko-system-one-v0-17m model card section Architecture and input limits (prefix of instructions and state encoded bidirectionally, candidates attend to the prefix and their own tokens only, prefix does not attend to candidates, mean pooling over candidate branch tokens, Choice/Noul/Score heads, softmax over candidates within each decision); 0_BekkoInference/backbone_config.json (ModernBERT, 7/19/28 layers for 17M/68M/400M)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1680" height="600" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Bekko System One v0</text>
+<polyline points="230.0,180.0 260.0,180.0 260.0,200.0 290.0,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="230.0,365.0 260.0,365.0 260.0,200.0 290.0,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="230.0,365.0 260.0,365.0 260.0,405.0 290.0,405.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="510.0,200.0 540.0,200.0 540.0,300.0 570.0,300.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="510.0,405.0 540.0,405.0 540.0,300.0 570.0,300.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="810.0,300.0 840.0,300.0 840.0,295.0 870.0,295.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1060.0,295.0 1085.0,295.0 1085.0,295.0 1110.0,295.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1300.0,295.0 1315.0,295.0 1315.0,295.0 1330.0,295.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1500.0,295.0 1515.0,295.0 1515.0,295.0 1530.0,295.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="140" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Application state</text>
+<text x="130.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">JSON or text</text>
+<rect x="40.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="71.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="102.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="114.5" y="330" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="133.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="145.5" y="330" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="164.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="195.0" y="310" width="25.0" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="130.0" y="365" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Instructions +</text>
+<text x="130.0" y="383" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidate definitions</text>
+<text x="130.0" y="401" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Choice / Noul / Score</text>
+<rect x="300.0" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="334.3333333333333" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="368.66666666666663" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="382.8333333333333" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="403.0" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="417.1666666666667" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="437.3333333333333" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="471.66666666666663" y="140" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="400.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Shared prefix</text>
+<text x="400.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">instructions + state</text>
+<text x="400.0" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">encoded once per</text>
+<text x="400.0" y="249" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">unique prefix</text>
+<rect x="300.0" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="334.3333333333333" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="368.66666666666663" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="382.8333333333333" y="360" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="403.0" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="417.1666666666667" y="360" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="437.3333333333333" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="471.66666666666663" y="340" width="28.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="400.0" y="395" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Candidate branches</text>
+<text x="400.0" y="413" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one per candidate</text>
+<text x="400.0" y="431" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">attend to prefix and</text>
+<text x="400.0" y="449" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">their own tokens only</text>
+<polygon points="578,206 802,206 742.8,286 637.2,286" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="690.0" y="309" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">ModernBERT-compatible</text>
+<text x="690.0" y="327" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Ettin-initialized encoder</text>
+<text x="690.0" y="345" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">17M / 68M / 400M</text>
+<text x="690.0" y="363" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">prefix does not attend</text>
+<text x="690.0" y="381" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">to candidates</text>
+<rect x="927.0" y="249" width="86" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="922.0" y="244" width="86" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="917.0" y="239" width="86" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<path d="M934.2 239 v48 M917.0 248.6 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M951.4 239 v48 M917.0 258.2 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M968.6 239 v48 M917.0 267.8 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M985.8 239 v48 M917.0 277.4 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<text x="965.0" y="321" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Mean pooling over</text>
+<text x="965.0" y="339" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">each candidate&#x27;s</text>
+<text x="965.0" y="357" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">branch tokens</text>
+<rect x="1110" y="230" width="190" height="130" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1205.0" y="291.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Task heads</text>
+<text x="1205.0" y="309.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Choice, Noul, Score</text>
+<rect x="1330" y="230" width="170" height="130" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1415.0" y="282.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Softmax over</text>
+<text x="1415.0" y="300.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidates within</text>
+<text x="1415.0" y="318.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">each decision</text>
+<rect x="1530" y="250" width="140" height="90" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1600.0" y="284.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">Selected id,</text>
+<text x="1600.0" y="300.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">probabilities,</text>
+<text x="1600.0" y="316.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">score</text>
+</g></svg>

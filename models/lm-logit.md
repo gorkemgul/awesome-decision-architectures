@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**3 models · Reviewed 2026-10-21**
+**7 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -18,8 +18,12 @@ Dates refer to papers or announcements, not necessarily model releases.
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
 | [AutoTrust-JEV-27B v1.1](#autotrust-jev-27b-v1-1) | — | T → noul, choice | custom |
+| [JevK5](#jevk5) | — | T → noul, choice, score | systemone |
+| [lev](#lev) | — | T → noul, choice, score | systemone |
 | [Matilda-Jev](#matilda-jev) | — | T, I → noul, choice, score | systemone |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | — | T → noul, choice, score | systemone |
+| [StartLux-Decision](#startlux-decision) | 2026-10-12 | T, I → noul, choice, score | systemone |
+| [W1-JEV](#w1-jev) | — | T → noul, choice, score | custom |
 
 </details>
 
@@ -47,6 +51,58 @@ AutoTrust-JEV-27B v1.1 is a text decision model from AutoTrust that assigns prob
 85 likes on 2026-10-21; the repository links no paper. This is a separate card from the AutoTrust JEV family because the card and code describe a different readout (restricted option-code tokens read from lm_head rows, prefix-bidirectional attention, StartLux plugin and a pinned StartLux-Decision package) rather than the 24-slot head. The NOTICE.base file of the repository reads d3 (Decision 3.0), copyright 2026 vLLM Semantic Router Team, built on Qwen/Qwen3.8-27B; the card does not state training data, parameter counts or the relationship to d3 beyond saying upstream attribution notices are retained, so whether this release is a derivative of that model is not established here. Self-reported results: public index 67.31 (raw index 75.62; no private or Full score); median latency 64.8 ms, p95 800.5 ms on one B300 with 16 concurrent clients; text only. The card itself notes the evaluation does not establish calibration or suitability for high-stakes use. Requires vLLM 0.31.0 with prefix caching and chunked prefill off and processed log-probabilities (up to 255).
 
 **License:** weights: apache-2.0.
+
+</details>
+
+<a id="jevk5"></a>
+
+### JevK5
+
+Qwen3.5-4B with a rank-16 LoRA on the attention projections merged into the weights, read out with SemIf's protocol as a softmax over next-token logits of answer letters divided by one calibration temperature, with a second temperature for multi-pass reads of lists of more than 16 options.
+
+JevK5 is an independent open-weight alternative to TypeSafe's Jev, released by alibiserikbay with a runtime that serves a TypeSafe-style /v1/systemone endpoint. Given a state and a noul, choice or score question it returns a probability for every option in one forward pass with no generated tokens. The readout follows the SemIf protocol (TheoLeeCJ/SemIf, MIT): options are mapped to answer letters, the next-token logits of those letters are divided by a temperature (1.22 for v0.3) and softmaxed, and questions with more than 16 options are read in several passes of up to 16 and combined with a second temperature (0.93). The v0.3 checkpoint was trained for one epoch on 47,460 rows: 17,408 teacher-written questions whose labels two independent answers from a teacher model had to match, plus 30,052 human-labelled items from the train splits of 26 public datasets. The card reports held-out checks, an out-of-distribution decision mix, JevBench public items, a many-options evaluation and calibration, and states which index benchmarks' train splits overlap with its training data.
+
+[Model card](https://huggingface.co/alibiserikbay/JevK5) · [GitHub](https://github.com/allebee/jevk5)
+
+![JevK5 — Source-based architecture diagram](../assets/architectures/jevk5-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/alibiserikbay/JevK5)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+24 likes on 2026-10-21 for the main repository alibiserikbay/JevK5 (no paper); the card links the allebee/jevk5 runtime repository. Base Qwen/Qwen3.5-4B; v0.3 teachers were Qwen3.6-27B (self-hosted) and GPT-6 Luna (OpenAI API, outputs subject to OpenAI's terms per the card); the card states no Jev output or JevBench item was used for training, tuning or selection. Card results (own evaluation): index proxy 0.731 (v0.2 0.620) on 16 held-out train-split sources, held-out teacher questions accuracy 0.834 with ECE 0.035, JevBench v1.2 public items hard tier 0.784 (111 items) and easy tier 1.000, ECE 0.054 on the hard tier, latency p50 13.2 ms on an H100 with CUDA graphs. Questions with more than 16 options got worse on MASSIVE and BANKING77 and improved on CLINC150; out-of-scope recall on CLINC150 is 27%. JevBench v1.4 ranked v0.2 second of 76 systems (62.04 against 63.29 for Jev 1.13.0) while on 308 sealed decisions v0.2 answered 33.1% correctly against 36.7% for Jev; v0.3 had not been submitted. The Jev Decision Index reran v0.2 (36.31, 15th of 49 per the card). English only; needs a CUDA GPU with about 9 GB in bf16; inputs over 16,384 tokens are refused. The family also has a separate preview JevK5-Lite on a DeBERTa-v3-large encoder with 0 likes on 2026-10-21, which is not catalogued.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** JevK5 v0.3 (Qwen3.5-4B; v0.2 stays under the Hub tag v0.2); JevK5-9B (Qwen3.5-9B; v0.3 recipe, v0.3.3 retrained for 1.5 epochs; 3 likes); JevK5-2B (Qwen3.5-2B; v0.2 recipe, not retrained for v0.3; 1 like); JevK5-GGUF (Q8_0, Q5_K_M, Q4_K_M; format conversion).
+
+</details>
+
+<a id="lev"></a>
+
+### lev
+
+Qwen3.5-4B with a LoRA adapter (r=32) that reads answers from next-token logits over single-token option codes, calibrated by one temperature per question type, readout mode and option-count band, with a learned candidate-path head for very long option lists.
+
+lev is an open System One decision model released by Interfaze as a LoRA adapter on Qwen3.5-4B, with a Python harness and a Jev-compatible HTTP server. A request carries a state (text, a ticket, an email or JSON) and typed questions: noul (probability of yes), choice (probabilities over named options with optional descriptions) and score (2 to 10 ordered levels, returned as probabilities plus an expected level). All questions of a request are answered in one batched forward pass with zero output tokens. For choice and score questions each option gets a short code and the answer is the softmax over the next-token logits of those codes (codes that would split into two tokens are skipped, choices are read in two option orders and averaged to cancel position bias); a separate small candidate-path head that matches the state against each option's text removes the fixed option ceiling. Temperatures fitted after training are applied at load time. The card reports 74.3% macro accuracy on the 13 S1Bench subsets against 76.1% for Jev through the same harness, a held-out split of its 29 training sources, and latency measured on one H100.
+
+[Model card](https://huggingface.co/interfaze-ai/lev) · [GitHub](https://github.com/Abhinavexists/lev)
+
+![lev — assets/how-it-works.png in model card](../assets/architectures/lev.png)
+
+*assets/how-it-works.png in model card · [Source](https://huggingface.co/interfaze-ai/lev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+127 likes on 2026-10-21 (no paper; the card links the Abhinavexists/lev repository and an Interfaze blog post). Base model Qwen/Qwen3.5-4B (the card gives 9.3 GB of base weights plus about 205 MB for the adapter, Mode B head and tokenizer). Training: 200,000 examples from 29 sources built on 26 public datasets, LoRA r=32 alpha=64 on attention and MLP projections, 3 epochs and 18,750 steps on one H100 in 7.8 hours; the data build refuses any source that resolves to one of the 13 S1Bench subsets. Card results (own evaluation, same harness for lev and Jev on 3,880 S1Bench items): macro 0.743 for lev against 0.761 for Jev; adapter scale chosen by leave-one-family-out and estimated at 0.728 on held-out families; mean ECE 0.097 against 0.091; held-out split weighted accuracy 0.807 and ECE 0.061 (0.180 before calibration), banking77 0.980 and clinc_oos 0.968 after the serving update. The card states that per-subset leads inside 5 to 9 points are noise, that minimal-edit pairs and five-level ratings are weak, that questions in a request are answered independently, that it is English only, and that real-time use needs a GPU (about 69 ms engine compute for a short request on an H100; a CPU takes seconds). Some training datasets carry non-commercial terms. The card states it is not affiliated with TypeSafe AI.
+
+**License:** code: apache-2.0; weights: apache-2.0.
 
 </details>
 
@@ -99,5 +155,57 @@ MiniCPM5-2B-Jev is a System One decision model released by ytbai on top of OpenB
 12 likes on 2026-10-21 (no paper). Base openbmb/MiniCPM5-2B (subject to its upstream license terms), LoRA r=16 on all 42 layers with about 25.3M trainable parameters, readout matrix of shape 255 by 2304 initialized from lm_head.weight and trained jointly with the adapter, per-type temperatures from the card (choice 1.1314, noul 1.2338, score 0.4213), trained on a 18,604-record System 1 dataset (jev_s1_clean_v2) with a KL plus Brier plus ordinal-distance loss. Card results (own evaluation, compared with peer scores the card copies from published leaderboards): 78.79% overall on the 231-decision public JevBench suite (Hard tier 60.36%, ECE 0.0699), 86.41% accuracy and ECE 0.0307 on a 10-source decision-v7 evaluation (noul 94.97%, choice 87.10%, score 67.11%), 60.41% on a held-out-template compositional set, and 44.71% on DecisionBench Hard. The card's superlative claims about ranking among small models are not reproduced here. A deterministic date_facts preprocessor can append day-count differences to the state. Interface is the card's /v1/systemone server (serve.py, default port 8013).
 
 **License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
+<a id="startlux-decision"></a>
+
+### StartLux-Decision
+
+Fully fine-tuned Qwen3.5 or Qwen3.8 decoders (0.8B to 27B) that read option-letter logits at the last prompt position through the existing LM head with per-question-type temperatures; Instant models use bidirectional attention over the prompt in the full-attention layers, AutoThink models answer from a causal read and invoke a reasoning trace plus a second readout when the top probability is below a gate.
+
+StartLux-Decision is a family of open decision models from StartLux Labs described in the technical report arXiv 2610.17309. A request carries a state (text or JSON, optionally with images) and typed questions (noul, choice, and a 2 to 10 level score) and returns a probability for every option. Every size shares one option-letter readout: each question becomes its own prompt with options labeled A to Z, and the logits of the letters at the final prompt position are divided by a temperature and normalised, without an added prediction head; lists longer than 26 options are read in groups of at most 25 with the top three of each group advancing to a final round. The Instant models answer in one forward pass and enable bidirectional attention in their full-attention layers (one in four layers at 4B and 9B, linear-attention layers stay causal), trained with that mask rather than applied only at inference. The AutoThink models keep causal attention, take an initial readout p0 and, when its maximum is below a confidence gate, generate a reasoning trace of up to 4,096 tokens, read the letters again (p1) and combine the two as 0.25 p0 plus 0.75 p1. Training has three stages: full-parameter SFT on typed-decision data, an adapter stage on a second mixture merged into the weights (the Instant weights are averages of three or four seeds), and for AutoThink reasoning supervision followed by RLCD2, a reinforcement learning stage that rewards the proper-score improvement from reasoning and penalises overlong traces. The paper reports Decision Index 0.3 public-subset scores from 53.75 (0.8B Instant) to 73.37 (27B AutoThink) and introduces the DecisionPivot contrast-pair benchmark.
+
+[Paper](https://arxiv.org/abs/2610.17309) · [Model card 1](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant) · [Model card 2](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink) · [Model card 3](https://huggingface.co/startlux-models/StartLux-Decision-v1-4B) · [GitHub](https://github.com/StartLuxLabs/StartLux-Decision)
+
+![StartLux-Decision — Figure 2 (PDF p. 6)](../assets/architectures/startlux-decision.png)
+
+*Figure 2 (PDF p. 6) · [Source](https://arxiv.org/abs/2610.17309)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+Paper arXiv 2610.17309 (v1 submitted 2026-10-12, v2 2026-10-20; technical report, 38 pages); the card of 27B Instant has 12 likes and v1-4B has 15 on 2026-10-21, not needed for selection. Base models listed in the paper's Figure 2 as Qwen3.5 and Qwen3.8; the vLLM, llama.cpp and MLX runtimes need the StartLux package's own plugin or non-causal flag for the Instant models, and a runtime that reads the prompt causally serves a different model. Paper results (own runs of the public Decision Index 0.3 kit on the public subset, used to compare training recipes, so not independent): Instant 0.8B 53.75, 2B 59.14, 4B 67.88, 9B 69.96, 27B 72.83; AutoThink 4B 68.21, 9B 70.45, 27B 73.37; DecisionPivot pair accuracy 27B Instant 75.4%, 27B AutoThink 86.9% at gate 0.9. RLCD2 raised the share of 9B traces that terminate within 4,096 tokens from 45.9% to 93.9% and cut mean 9B trace length from 2,494 to 868 tokens. The paper uses a gate of 0.9 for its results while the cards and repository default to 0.6. Median single-readout latency on one H200 in BF16 is 24 to 52 ms for 256-token prompts and 31 to 98 ms for 1,024 tokens (paper Table 5); the card reports MLX readouts on an Apple M5 Pro in the seconds range for the 27B model. Context length 262,144 tokens, up to 8 images per request in the v1.1 cards. Weights are CC BY-NC 4.0 (commercial use needs a separate license from StartLux Labs); the inference package is Apache-2.0. The weights are described in the NOTICE file as a modified version of an Apache-2.0 model from Alibaba Cloud. The StartLux package also provides the vLLM plugin that the AutoTrust-JEV-27B v1.1 card cites as the 'StartLux plugin'; this card does not edit that record.
+
+**License:** code: Apache-2.0; weights: cc-by-nc-4.0.
+
+**Variants:** StartLux-Decision-v1.1 Instant 0.8B, 2B, 4B, 9B and 27B (bidirectional prompt attention, single pass); StartLux-Decision-v1.1 AutoThink 4B, 9B and 27B (confidence-gated reasoning, RLCD2; no 0.8B or 2B); StartLux-Decision-v1 0.8B, 2B, 4B, 9B, 27B and 35B-A3B (first release; Decision Index 0.2.1 and JevBench public results on its cards); GGUF (Q8_0, Q4_K_M, BF16) and MLX 8-bit and 4-bit builds of the above (format conversions).
+
+</details>
+
+<a id="w1-jev"></a>
+
+### W1-JEV
+
+Custom 3.74B-parameter LangDiT language diffusion transformer (48 blocks, bidirectional attention, timestep conditioning with adaptive layer normalization) that reads answer-slot logits restricted to each question's label tokens, softmaxed into option probabilities, in one forward pass.
+
+W1-JEV is a decision model from WhaletechAI built on its W1 diffusion language model and post-trained to reproduce Jev-style structured decisions. The checkpoint is a pure-PyTorch LangDiT transformer with bidirectional attention and no causal mask, run once per batch at a fixed timestep; the runtime fills answer slots in a template adapted from the djev project and reads the logits at those positions, so an option label is chosen without autoregressive generation. In the shipped server the slot logits restricted to a question's label token ids are softmaxed, and each answer returns a label, a confidence and a probability per option, with an expected level for score questions. The local HTTP service takes chat-style requests whose system message carries a JSON schema of typed questions. The card reports 184 of 231 matching public adaptation questions correct (79.65%) against 200 of 231 for Jev 1.13.0's public record, and latency and cost measured on one RTX 5090.
+
+[Model card](https://huggingface.co/WhaletechAI/W1-JEV) · [Docs](https://huggingface.co/WhaletechAI/W1-JEV/blob/main/usage.md)
+
+![W1-JEV — Source-based architecture diagram](../assets/architectures/w1-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/WhaletechAI/W1-JEV)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+10 likes on 2026-10-21 (no paper; exactly the selection threshold). The repository's LICENSE file is Apache-2.0 and there is no license field in the card metadata; LICENSE.djev covers helper code taken from mmastrac/djev. Per the NOTICE file, model.py and the tokenizer originate from WhaletechAI/W1-4B-dLLM-Base and the djev schema and template helpers are reused; the card says output-format post-training was applied to the W1 base model. Publisher-reported results: 184/231 correct (79.65%) on the 231 matching public adaptation questions, 48/48 on the easy subset, 16 fewer correct than the Jev 1.13.0 public record (200/231); 33.13 ms p50 and 374.02 ms p95 request latency, 21.32 requests per second, 100% strict output-format validity, 7.45 GiB peak allocated VRAM, with 2 concurrent clients and batch size 2 on one RTX 5090 at a stated GPU rate of 0.435 dollars per hour (0.00567 dollars per 1,000 requests, GPU occupancy only). Runtime input limit 4,096 tokens (configurable); the README and usage page demonstrate choice questions only, while structured_server.py also builds noul and score answers from the same slot probabilities. Requires Linux, Python 3.12 and a CUDA GPU with BF16; the FP32 checkpoint is about 14.96 GB. The encoder group is chosen for the bidirectional attention and per-slot readout; the model is a diffusion transformer rather than a classic encoder.
+
+**License:** code: Apache-2.0; weights: Apache-2.0.
 
 </details>

@@ -4,13 +4,13 @@
 
 [← Complete catalog](../README.md#models)
 
-**1 model families · 1 papers · 1 new catalog entries · Reviewed 2026-10-21**
+**2 model families · 2 papers · 2 new catalog entries · Reviewed 2026-10-21**
 
 Screens all **230 papers** returned by the pinned arXiv API query `(abs:"Jev" OR abs:"System One" OR abs:"typed decision" OR abs:"decision model" OR ti:"calibrated decision" OR abs:"systemone") AND submittedDate:[202609150000 TO 202610212359]`, retrieved on 2026-10-21 (snapshot SHA-256 `964103c2d445…`). Inclusion requires a decision model, distinct readout architecture or named decision system whose paper was first submitted on or after **September 15, 2026**. A later revision of an earlier paper does not qualify. Releases without an arXiv paper are covered by the complete catalog.
 
 Datasets, benchmarks and evaluations, calibration or distillation methods applied to existing models, dual-process (System 1/System 2) reasoning studies and applications are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.
 
-Every family below has a description, a local image and paper links. **1** have author-linked GitHub sources; **0** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **1** images come from primary sources; **0** are source-based architecture diagrams; **0** are labeled editorial input/output diagrams.
+Every family below has a description, a local image and paper links. **2** have author-linked GitHub sources; **0** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **2** images come from primary sources; **0** are source-based architecture diagrams; **0** are labeled editorial input/output diagrams.
 
 Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/decision-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,8 +19,8 @@ Dates are first paper submission dates, not verified software release dates. Wit
 
 | Decision | Papers |
 | --- | ---: |
-| Included | 1 |
-| Not yet screened | 229 |
+| Included | 2 |
+| Not yet screened | 228 |
 
 </details>
 
@@ -28,6 +28,7 @@ Dates are first paper submission dates, not verified software release dates. Wit
 <summary>Model index</summary>
 
 - [Jeva](#jeva)
+- [StartLux-Decision](#startlux-decision)
 
 </details>
 
@@ -46,3 +47,17 @@ Jeva (Qi Li and Xinchao Wang, National University of Singapore) is a decision-na
 ![Jeva — Figure 1 (PDF p. 1)](../assets/architectures/jeva.png)
 
 *Figure 1 (PDF p. 1) · [Image source](https://arxiv.org/abs/2610.18773)*
+
+<a id="startlux-decision"></a>
+
+### StartLux-Decision
+
+**First paper submission:** 2026-10-12 · [Architecture card](../models/lm-logit.md#startlux-decision)
+
+StartLux-Decision is a family of open decision models from StartLux Labs described in the technical report arXiv 2610.17309. A request carries a state (text or JSON, optionally with images) and typed questions (noul, choice, and a 2 to 10 level score) and returns a probability for every option. Every size shares one option-letter readout: each question becomes its own prompt with options labeled A to Z, and the logits of the letters at the final prompt position are divided by a temperature and normalised, without an added prediction head; lists longer than 26 options are read in groups of at most 25 with the top three of each group advancing to a final round. The Instant models answer in one forward pass and enable bidirectional attention in their full-attention layers (one in four layers at 4B and 9B, linear-attention layers stay causal), trained with that mask rather than applied only at inference. The AutoThink models keep causal attention, take an initial readout p0 and, when its maximum is below a confidence gate, generate a reasoning trace of up to 4,096 tokens, read the letters again (p1) and combine the two as 0.25 p0 plus 0.75 p1. Training has three stages: full-parameter SFT on typed-decision data, an adapter stage on a second mixture merged into the weights (the Instant weights are averages of three or four seeds), and for AutoThink reasoning supervision followed by RLCD2, a reinforcement learning stage that rewards the proper-score improvement from reasoning and penalises overlong traces. The paper reports Decision Index 0.3 public-subset scores from 53.75 (0.8B Instant) to 73.37 (27B AutoThink) and introduces the DecisionPivot contrast-pair benchmark.
+
+[Paper](https://arxiv.org/abs/2610.17309) · [Model card 1](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant) · [Model card 2](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink) · [Model card 3](https://huggingface.co/startlux-models/StartLux-Decision-v1-4B) · [GitHub](https://github.com/StartLuxLabs/StartLux-Decision)
+
+![StartLux-Decision — Figure 2 (PDF p. 6)](../assets/architectures/startlux-decision.png)
+
+*Figure 2 (PDF p. 6) · [Image source](https://arxiv.org/abs/2610.17309)*

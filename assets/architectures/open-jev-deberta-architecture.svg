@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="560" viewBox="0 0 1690 560" role="img" aria-labelledby="title desc">
+<title id="title">open-jev-deberta-v3-large architecture</title>
+<desc id="desc">Source-based reconstruction. com-kotobalabs/open-jev-deberta-v3-large model card sections How it works and Use (one sequence [CLS] [STATE] state [Q] instructions [OPT] option ... [SEP], DeBERTa-v3-large encoder, 3-layer scoring head on [mean(question tokens); mean(option tokens); product], softmax within each question&#x27;s option group, post-hoc temperature in open_jev_config.json); open_jev_config.json (span pooling, hidden 1024, max_len 512)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1690" height="560" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">open-jev-deberta-v3-large</text>
+<polyline points="220.0,175.0 245.0,175.0 245.0,275.0 270.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="220.0,345.0 245.0,345.0 245.0,275.0 270.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="500.0,275.0 525.0,275.0 525.0,275.0 550.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770.0,275.0 795.0,275.0 795.0,275.0 820.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1030.0,275.0 1055.0,275.0 1055.0,275.0 1080.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1270.0,275.0 1295.0,275.0 1295.0,265.0 1320.0,265.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1510.0,265.0 1525.0,265.0 1525.0,265.0 1540.0,265.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State</text>
+<text x="125.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">text</text>
+<rect x="40.0" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="320" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="300" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="355" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed questions</text>
+<text x="125.0" y="373" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">choice / score / noul</text>
+<text x="125.0" y="391" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ option texts</text>
+<rect x="280.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="316.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="352.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="367.0" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="388.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="403.0" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="424.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="460.0" y="210" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="385.0" y="265" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">[CLS] [STATE] state</text>
+<text x="385.0" y="283" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">[Q] instructions</text>
+<text x="385.0" y="301" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">[OPT] option_1 [OPT] ...</text>
+<text x="385.0" y="319" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">[SEP] (512 tokens)</text>
+<polygon points="558,196 762,196 708.4,282 611.6,282" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="660.0" y="305" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">DeBERTa-v3-large</text>
+<text x="660.0" y="323" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">bidirectional encoder</text>
+<text x="660.0" y="341" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">fine-tuned</text>
+<rect x="887.0" y="219" width="86" height="50" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="882.0" y="214" width="86" height="50" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<rect x="877.0" y="209" width="86" height="50" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+<path d="M894.2 209 v50 M877.0 219.0 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M911.4 209 v50 M877.0 229.0 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M928.6 209 v50 M877.0 239.0 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<path d="M945.8 209 v50 M877.0 249.0 h86" stroke="#d97706" stroke-width="0.55" opacity="0.55"/>
+<text x="925.0" y="293" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Per option</text>
+<text x="925.0" y="311" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">mean(question tokens)</text>
+<text x="925.0" y="329" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">mean(option tokens)</text>
+<text x="925.0" y="347" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">and their product</text>
+<rect x="1080" y="200" width="190" height="150" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1175.0" y="262.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Scoring head</text>
+<text x="1175.0" y="280.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">3 layers (trained)</text>
+<text x="1175.0" y="298.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one score per option</text>
+<rect x="1320" y="190" width="190" height="150" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1415.0" y="252.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Softmax within each</text>
+<text x="1415.0" y="270.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">question&#x27;s option group</text>
+<text x="1415.0" y="288.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">post-hoc temperature</text>
+<rect x="1540" y="215" width="140" height="100" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1610.0" y="262.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">Distribution</text>
+<text x="1610.0" y="278.0" text-anchor="middle" font-size="12" font-weight="500" fill="#111827">per question</text>
+</g></svg>
