@@ -6,7 +6,7 @@ import subprocess
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-UA = "Mozilla/5.0 (awesome-text-to-image-architectures helper)"
+UA = "Mozilla/5.0 (awesome-decision-architectures helper)"
 
 
 def get(url):

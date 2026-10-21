@@ -4,7 +4,7 @@
   List candidate figures in an arXiv HTML paper:
     python3 scripts/add_figure.py list 2310.00426
   Download a figure, convert it to PNG and print its figures.json record:
-    python3 scripts/add_figure.py fetch pixart-alpha --origin-url URL --source-url URL --locator "Figure 2"
+    python3 scripts/add_figure.py fetch laya --origin-url URL --source-url URL --locator "Figure 2"
   Register a PNG you prepared yourself (PDF crop, assembled panels):
     python3 scripts/add_figure.py fetch ID --file crop.png --origin-url URL [--origin-url URL2 ...] ...
   Register a generated input/output diagram:

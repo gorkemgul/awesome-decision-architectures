@@ -4,14 +4,14 @@
 A fragment lets parallel contributors work without editing the shared files:
 
   {
-    "owner": "dit",                      # category key (optionally "category:part"), or "arxiv-<batch>"
+    "owner": "decoder-head",             # category key (optionally "category:part"), or "arxiv-<batch>"
     "models": [ {model record}, ... ],   # new or replacement records (matched by id)
     "figures": { "<id>": {figure record}, ... },
     "daily": [ {ledger row}, ... ]       # screened rows replacing pending rows (matched by arxiv_id)
   }
 
-  python3 scripts/merge.py --check work/dit.json   # validate a fragment against the current catalog
-  python3 scripts/merge.py work/*.json             # merge, then run scripts/catalog.py
+  python3 scripts/merge.py --check work/decoder-head.json   # validate a fragment against the current catalog
+  python3 scripts/merge.py work/decoder-head.json             # merge, then run scripts/catalog.py
 """
 
 import argparse

@@ -48,6 +48,16 @@ class SchemaTest(unittest.TestCase):
     def test_ledger_path(self):
         self.assertEqual(catalog.DAILY.name, "decision-arxiv-daily.json")
 
+    def test_readme_credits(self):
+        cat = make()
+        figs = {"demo": {"kind": "io-diagram", "path": "assets/architectures/demo.svg", "source_url": "https://huggingface.co/demo/demo", "origin_url": None, "locator": "Input/output diagram", "sha256": None}}
+        out = catalog.render_readme(cat, figs, {"eligible_row_count": 0})
+        self.assertTrue(out.startswith("# Awesome Decision Architectures"))
+        self.assertIn("https://github.com/kadirnar/awesome-tts-architectures", out)
+        self.assertIn("https://github.com/gorkemgul/awesome-text-to-image-architectures", out)
+        self.assertIn("docs/decision-arxiv-daily.md", out)
+        self.assertNotIn("text-to-image models", out.split("## Acknowledgements")[0])
+
 
 if __name__ == "__main__":
     unittest.main()
