@@ -31,8 +31,8 @@ data/decision-arxiv-daily.json   authored (screening ledger)
 scripts/catalog.py merge.py daily.py fetch_arxiv.py figures.py add_figure.py net.py
 README.md, models/*.md, docs/timeline.md, docs/model-descriptions.md,
 docs/decision-arxiv-daily.md, assets/architectures/CREDITS.md, generated SVGs   generated
-docs/methodology.md, CONTRIBUTING.md, CLAUDE.md, assets/architectures/FIGURE_NOTICE.md   authored
-work/                            gitignored fragments and scratch
+docs/methodology.md, CONTRIBUTING.md, assets/architectures/FIGURE_NOTICE.md   authored
+work/, CLAUDE.md, local tooling directories   gitignored (fragments, scratch, local agent rules)
 ```
 
 ## Schema
@@ -148,7 +148,7 @@ Gate: `python3 scripts/catalog.py --check` passes on the seed catalog before the
 Each stage uses two to four parallel workers, each owning one fragment in `work/`. Each stage ends with `merge.py`, `catalog.py --check` and a commit.
 
 1. **Skeleton:** adapt the scripts; add seed cards (Jev, tau-4b, Laya) with figures; check passes.
-2. **Authored docs:** methodology, CONTRIBUTING, CLAUDE.md, figure notice.
+2. **Authored docs:** methodology, CONTRIBUTING, figure notice, and the local (gitignored) agent working rules.
 3. **Discovery inventory:** Hugging Face API queries (`jev`, `systemone`, `system-one`, `typed-decision`, `decision-model`, `noul`) and the candidate list from the discovery round. The output is a raw table of card metadata (license tag, `base_model`, linked paper, stated dates) with no inclusion judgments.
 4. **Category waves:** first `decoder-head` and `api`, then `encoder` and `lm-logit`, then `compact`.
 5. **arXiv:** fetch and pin the snapshot, first-pass screening, full-paper review of inclusions.
