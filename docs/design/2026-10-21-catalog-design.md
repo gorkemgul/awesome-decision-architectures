@@ -91,6 +91,8 @@ Excluded:
 - fixed-label classifiers, rerankers, reward models and LLM-as-judge setups
 - general text-generating LLMs
 
+Papers are screened systematically through the arXiv ledger. Releases without a paper are selected, as in the TTS catalog: an open-weight family without a paper or technical report enters only when its main Hugging Face repository has at least 10 likes on the review date; undisclosed commercial interfaces are added editorially.
+
 Sizes and quantizations of a family are variants. An open-weight model whose readout is not described in any primary source stays out until a source describes it. An undisclosed commercial interface goes under API.
 
 ## Evidence rules

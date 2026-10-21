@@ -14,7 +14,7 @@ Each entry is a named family or a distinct unnamed architecture that answers typ
 - fixed-label classifiers, rerankers, reward models and LLM-as-judge setups
 - general text-generating LLMs
 
-Sizes and quantizations of a family are variants. An open-weight model whose readout is not described in any primary source stays out until a source describes it. An undisclosed commercial interface goes under API.
+Papers are screened systematically through the [arXiv collection](decision-arxiv-daily.md). Releases without a paper are selected: an open-weight family without a paper or technical report enters when its main repository has at least 10 likes on Hugging Face on the review date, and undisclosed commercial interfaces are added editorially. The like count is a dated, reproducible proxy for community adoption, not a quality judgment. Sizes and quantizations of a family are variants. An open-weight model whose readout is not described in any primary source stays out until a source describes it. An undisclosed commercial interface goes under API.
 
 Groups are navigation aids, not mutually exclusive technical claims. Most follow the readout mechanism; multimodality is not a group and is expressed through inputs.
 
