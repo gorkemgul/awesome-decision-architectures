@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**0 models · Reviewed 2026-10-21**
+**3 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,9 +17,87 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
+| [AutoTrust-JEV-27B v1.1](#autotrust-jev-27b-v1-1) | — | T → noul, choice | custom |
+| [Matilda-Jev](#matilda-jev) | — | T, I → noul, choice, score | systemone |
+| [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | — | T → noul, choice, score | systemone |
 
 </details>
 
 ## Architectures
 
-No entries yet.
+<a id="autotrust-jev-27b-v1-1"></a>
+
+### AutoTrust-JEV-27B v1.1
+
+Qwen3.8-27B-based decoder whose decision readout is folded into the lm_head rows of 255 option-code tokens; one token is requested restricted to the first n codes and the processed log-probabilities form the option softmax, with a prefix-bidirectional attention plugin on the prompt.
+
+AutoTrust-JEV-27B v1.1 is a text decision model from AutoTrust that assigns probabilities to the answer options supplied with each question and supports choice and yes/no questions. The shipped vLLM engine renders each question in the model's prompt format, sends one completion with max_tokens 1 whose allowed token ids are the first n of 255 code tokens (A, B, ..., Z, AA, AB, ...), and turns the processed log-probabilities over that restricted set into the option probabilities, using a temperature from vllm_readout.json. The decision readout is folded into the lm_head rows of those code tokens, and the serving script enables the StartLux prefix-bidirectional plugin so that the model reads the whole prompt bidirectionally as it was trained. The card reports a Decision Index 0.3 public index of 67.31 over 37 benchmarks and 140,178 requests, from a complete local run with the official kit and pending maintainer verification, with per-benchmark comparisons against JEV-27B and Jev 1.14.
+
+[Model card](https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1)
+
+![AutoTrust-JEV-27B v1.1 — Source-based architecture diagram](../assets/architectures/autotrust-jev-27b-v1-1-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice · **Interaction:** custom
+
+85 likes on 2026-10-21; the repository links no paper. This is a separate card from the AutoTrust JEV family because the card and code describe a different readout (restricted option-code tokens read from lm_head rows, prefix-bidirectional attention, StartLux plugin and a pinned StartLux-Decision package) rather than the 24-slot head. The NOTICE.base file of the repository reads d3 (Decision 3.0), copyright 2026 vLLM Semantic Router Team, built on Qwen/Qwen3.8-27B; the card does not state training data, parameter counts or the relationship to d3 beyond saying upstream attribution notices are retained, so whether this release is a derivative of that model is not established here. Self-reported results: public index 67.31 (raw index 75.62; no private or Full score); median latency 64.8 ms, p95 800.5 ms on one B300 with 16 concurrent clients; text only. The card itself notes the evaluation does not establish calibration or suitability for high-stakes use. Requires vLLM 0.31.0 with prefix caching and chunked prefill off and processed log-probabilities (up to 255).
+
+**License:** weights: apache-2.0.
+
+</details>
+
+<a id="matilda-jev"></a>
+
+### Matilda-Jev
+
+Qwen3.8-27B-derived multimodal backbone with a 255-way linear readout over single-token option codes (A to Z, AA and so on) applied to the final-token hidden state, masked to the question's options and temperature-scaled, with no LM head.
+
+Matilda-Jev is Maincode's one-pass decision model, a decision checkpoint rather than a text-generation checkpoint. It scores the options supplied in a choice, noul (yes/no) or ordered score question about a text or JSON state and, in the first version, optional images. The bundled runtime formats the state, the question and the options as lettered codes in a chat prompt, takes the hidden state at the last token and projects it with a separate 255-option readout stored in readout.safetensors, then masks to the question's option count and applies the stored temperature, so a question may have 1 to 255 options. The runtime serves it through a POST /v1/systemone endpoint. The cards report the model's own Decision Index 0.3 public-suite results across areas such as knowledge, language, retrieval and classification, tools and automation, and compare version 1.5 with Jev and version 1.
+
+[Model card 1](https://huggingface.co/Maincode/matilda-jev-v1) · [Model card 2](https://huggingface.co/Maincode/matilda-jev-v1.5)
+
+![Matilda-Jev — Source-based architecture diagram](../assets/architectures/matilda-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Maincode/matilda-jev-v1)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+20 likes on 2026-10-21 for the first version (no paper); version 1.5 has 3 likes and is treated as a variant. Base model listed as Qwen/Qwen3.8-27B; the repository config.json shows a 64-layer text stack (48 linear-attention and 16 full-attention layers, hidden size 5120) with a vision configuration, and the card states 26.1B parameters. The readout rows are initialized from the LM head rows of the option-code tokens in the bundled runtime code (model.py), then trained; the shipped checkpoint has no LM head. Card results (own, Decision Index 0.3 public suite, chance-corrected, 'currently awaiting official submission' for the first version): v1 Decision Index 60.16 over 150,317 requests; v1.5 Decision Index 63.47 over 140,178 requests across 37 benchmarks, against 57.96 for Jev on the same public suite. The v1.5 card says its lineage used benchmark-related material in earlier training, the numbers are not an independent held-out estimate, the LoRA updates are merged, and vision inference was not validated for that release. The v1 card documents validation smoke tests including an image question. Hardware used: AMD MI355X, about 49 GiB of bf16 weights, Python 3.12.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** matilda-jev-v1 (first version; documents image input and POST /v1/systemone); matilda-jev-v1.5 (merged-LoRA checkpoint, Decision Index 63.47; vision not validated).
+
+</details>
+
+<a id="minicpm5-2b-jev"></a>
+
+### MiniCPM5-2B-Jev
+
+MiniCPM5-2B with LoRA on all layers and a letter-readout head, initialized from the LM-head rows of 255 single-token option letters, applied to the hidden state at the final answer token with per-type prior debiasing and temperature scaling.
+
+MiniCPM5-2B-Jev is a System One decision model released by ytbai on top of OpenBMB's MiniCPM5-2B. Given a shared state and one or more typed questions (choice, noul, score), it returns a calibrated probability distribution over each question's options in a single forward pass with no token generation. Each question is rendered as a prompt with lettered options ending in 'Answer: (', and a LetterReadoutHead projects the hidden state of the final token onto the rows of the pretrained LM head for the 255 option letters, then adds class-balanced prior offsets and divides by a per-type temperature. For states of 256 or more tokens and several questions, the shared state prefix is encoded once and each question is evaluated in a cached branch. The model serves a /v1/systemone style contract. The card and the repository's README report the model's own results on JevBench, decision-v7, two classifier benchmarks, a held-out compositional set and DecisionBench.
+
+[Model card](https://huggingface.co/ytbai/MiniCPM5-2B-Jev) · [GitHub](https://github.com/yuting-ai/minicpm5-2b-jev)
+
+![MiniCPM5-2B-Jev — Source-based architecture diagram](../assets/architectures/minicpm5-2b-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/ytbai/MiniCPM5-2B-Jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+12 likes on 2026-10-21 (no paper). Base openbmb/MiniCPM5-2B (subject to its upstream license terms), LoRA r=16 on all 42 layers with about 25.3M trainable parameters, readout matrix of shape 255 by 2304 initialized from lm_head.weight and trained jointly with the adapter, per-type temperatures from the card (choice 1.1314, noul 1.2338, score 0.4213), trained on a 18,604-record System 1 dataset (jev_s1_clean_v2) with a KL plus Brier plus ordinal-distance loss. Card results (own evaluation, compared with peer scores the card copies from published leaderboards): 78.79% overall on the 231-decision public JevBench suite (Hard tier 60.36%, ECE 0.0699), 86.41% accuracy and ECE 0.0307 on a 10-source decision-v7 evaluation (noul 94.97%, choice 87.10%, score 67.11%), 60.41% on a held-out-template compositional set, and 44.71% on DecisionBench Hard. The card's superlative claims about ranking among small models are not reproduced here. A deterministic date_facts preprocessor can append day-count differences to the state. Interface is the card's /v1/systemone server (serve.py, default port 8013).
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+</details>

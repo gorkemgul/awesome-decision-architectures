@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**1 model · Reviewed 2026-10-21**
+**2 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,11 +17,37 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
+| [d1-omni-600M](#d1-omni) | 2026-10-07 | T, I, A → noul, choice, score | custom |
 | [Laya](#laya) | — | T → noul, choice, score | systemone |
 
 </details>
 
 ## Architectures
+
+<a id="d1-omni"></a>
+
+### d1-omni-600M
+
+LFM2.5-Encoder-350M bidirectional trunk (LFM2 blocks with short convolutions and GQA attention, no causal mask) followed by a 2-layer transformer decision head that scores the hidden state at each option marker with a shared MLP; a SigLIP2 vision encoder or a FastConformer audio encoder supplies a prefix of media embeddings.
+
+d1-omni-600M is Liquid AI's first experimental open checkpoint of its d1 decision-model family, released with d1-3B in the Open d1 post of 2026-10-07. It is a 587M-parameter model built on the bidirectional LFM2.5-Encoder-350M that takes a state (text or JSON, or a state made of images, or a voice clip) and named typed questions in the System One style (noul, choice, score), and returns answers with zero output tokens in a single forward pass. Images (from the LFM2.5-VL-450M SigLIP2 tower) or up to 30 seconds of audio (a 17-layer FastConformer) enter as a prefix of embeddings in front of the text, and every modality runs the same trunk weights. The head adds a question-type embedding, runs two pre-norm transformer layers over the text positions and scores each option marker's hidden state, and text answers are calibrated with per-question-type temperatures stored in config.json. The card reports 15.95 on Decision Index 0.2.1, a mean of 78.4 over seven public benchmarks recast as decisions, and 76.9 on Fast Decisions.
+
+[Model card](https://huggingface.co/LiquidAI/d1-omni-600M) · [Announcement](https://www.liquid.ai/blog/open-d1)
+
+![d1-omni-600M — Figure 3: d1-omni-600M architecture diagram](../assets/architectures/d1-omni.png)
+
+*Figure 3: d1-omni-600M architecture diagram · [Source](https://www.liquid.ai/blog/open-d1)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, A → noul, choice, score · **Interaction:** custom
+
+140 likes on 2026-10-21. The card's only arXiv reference (2511.23404) is the LFM2 Technical Report for the underlying model family, not a paper on d1, so no paper source is listed and the Liquid AI blog post (2026-10-07) is the dated announcement. Card states a context of 16,384 tokens, with image requests cutting state and question text to 896 tokens and audio trained on English speech and assistant requests; a request carries images or audio, not both. Only text answers are temperature-calibrated; image and audio answers are the softmax as trained. The card reports float16 giving the float32 top answer on every checked row and advises against bfloat16. Calls are Python methods (system_one, system_one_batch, probabilities) via trust_remote_code, not a documented HTTP endpoint. Benchmarks are self-scored with the official Decision Index scorer and are not leaderboard submissions; the model scores well below d1-3B and larger decision models on the Decision Index. Card calls it an early research release; no inference numbers are reported. Sibling d1-3B (decoder-only, from LFM2.5-VL-3B) is a separate card in the same d1 family if added.
+
+**License:** code: LFM Open License v1.0; weights: LFM Open License v1.0.
+
+</details>
 
 <a id="laya"></a>
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="600" viewBox="0 0 1750 600" role="img" aria-labelledby="title desc">
+<title id="title">NeoHorse-Jev architecture</title>
+<desc id="desc">Source-based reconstruction. TokenRhythm/NeoHorse-Jev-4B model card (Introduction, Decision Types, Model details) and DEPLOYMENT.md (bundle contents: unified multimodal backbone, separate pointer_head.safetensors, 2,048-token state, 16 questions, single image); config.json (head_dim 256, hybrid backbone, option_isolation false); bundled neohorse_decision runtime source (decide token and option end tokens read by the pointer head)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1750" height="600" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">NeoHorse-Jev</text>
+<polyline points="220.0,185.0 245.0,185.0 245.0,275.0 270.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="220.0,370.0 245.0,370.0 245.0,275.0 270.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="480.0,275.0 505.0,275.0 505.0,265.0 530.0,265.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="780.0,265.0 805.0,265.0 805.0,275.0 830.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1030.0,275.0 1055.0,275.0 1055.0,275.0 1080.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1290.0,275.0 1315.0,275.0 1315.0,270.0 1340.0,270.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1550.0,270.0 1575.0,270.0 1575.0,275.0 1600.0,275.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="160" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="140" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State</text>
+<text x="125.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">text, optionally</text>
+<text x="125.0" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one image</text>
+<rect x="40.0" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="340" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="340" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="320" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="375" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed question</text>
+<text x="125.0" y="393" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Choice / Noul / Score</text>
+<text x="125.0" y="411" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ candidates or levels</text>
+<rect x="280.0" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="312.6666666666667" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="345.33333333333337" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="358.6666666666667" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="378.0" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="391.3333333333333" y="230" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="410.6666666666667" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="443.33333333333337" y="210" width="26.666666666666668" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="375.0" y="265" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">One prefill sequence</text>
+<text x="375.0" y="283" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">state, instruction,</text>
+<text x="375.0" y="301" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">option spans, decide token</text>
+<rect x="538" y="178" width="242" height="182" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="534" y="174" width="242" height="182" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="530" y="170" width="242" height="182" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="548" y="270.0" width="206" height="30.0" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/>
+<text x="651.0" y="289.0" text-anchor="middle" font-size="12" fill="#1f2937">Language model (hybrid)</text>
+<rect x="548" y="305.0" width="206" height="30.0" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="0.9"/>
+<text x="651.0" y="324.0" text-anchor="middle" font-size="12" fill="#1f2937">Vision encoder + merger</text>
+<text x="655.0" y="195" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">NeoHorse-1-4B backbone</text>
+<text x="655.0" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">causal, hybrid Qwen3.5</text>
+<text x="655.0" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">vision encoder + merger</text>
+<text x="655.0" y="249" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">no LM head</text>
+<rect x="840.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="871.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="902.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="914.5" y="235" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="933.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="945.5" y="235" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="964.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="995.0" y="215" width="25.0" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="930.0" y="270" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Hidden state at the</text>
+<text x="930.0" y="288" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">decide token and at</text>
+<text x="930.0" y="306" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">each option end token</text>
+<rect x="1080" y="200" width="210" height="150" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1185.0" y="262.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Pointer head</text>
+<text x="1185.0" y="280.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">separate FP32 weights</text>
+<text x="1185.0" y="298.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">dimension 256</text>
+<rect x="1340" y="190" width="210" height="160" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1445.0" y="248.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Softmax over options</text>
+<text x="1445.0" y="266.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Choice distribution,</text>
+<text x="1445.0" y="284.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Noul P(true),</text>
+<text x="1445.0" y="302.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Score expectation</text>
+<rect x="1600" y="215" width="120" height="120" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1660.0" y="271.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed answers</text>
+<text x="1660.0" y="289.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">with probabilities</text>
+</g></svg>

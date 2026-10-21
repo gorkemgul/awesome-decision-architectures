@@ -4,13 +4,13 @@
 
 [← Complete catalog](../README.md#models)
 
-**0 model families · 0 papers · 0 new catalog entries · Reviewed 2026-10-21**
+**1 model families · 1 papers · 1 new catalog entries · Reviewed 2026-10-21**
 
 Screens all **230 papers** returned by the pinned arXiv API query `(abs:"Jev" OR abs:"System One" OR abs:"typed decision" OR abs:"decision model" OR ti:"calibrated decision" OR abs:"systemone") AND submittedDate:[202609150000 TO 202610212359]`, retrieved on 2026-10-21 (snapshot SHA-256 `964103c2d445…`). Inclusion requires a decision model, distinct readout architecture or named decision system whose paper was first submitted on or after **September 15, 2026**. A later revision of an earlier paper does not qualify. Releases without an arXiv paper are covered by the complete catalog.
 
 Datasets, benchmarks and evaluations, calibration or distillation methods applied to existing models, dual-process (System 1/System 2) reasoning studies and applications are excluded. Closely related releases and renamed papers share a card. Descriptive names are used when a paper does not give its system a brand name.
 
-Every family below has a description, a local image and paper links. **0** have author-linked GitHub sources; **0** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **0** images come from primary sources; **0** are source-based architecture diagrams; **0** are labeled editorial input/output diagrams.
+Every family below has a description, a local image and paper links. **1** have author-linked GitHub sources; **0** have no author-linked repository found in the reviewed sources. A missing link is a review result, not a claim that no repository exists. **1** images come from primary sources; **0** are source-based architecture diagrams; **0** are labeled editorial input/output diagrams.
 
 Dates are first paper submission dates, not verified software release dates. Withdrawals and renamed papers are noted on the affected cards. [Full screening and repository evidence](../data/decision-arxiv-daily.json) · [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -19,17 +19,30 @@ Dates are first paper submission dates, not verified software release dates. Wit
 
 | Decision | Papers |
 | --- | ---: |
-| Included | 0 |
-| Not yet screened | 230 |
+| Included | 1 |
+| Not yet screened | 229 |
 
 </details>
 
 <details>
 <summary>Model index</summary>
 
+- [Jeva](#jeva)
 
 </details>
 
 ## Models
 
-No screened models yet.
+<a id="jeva"></a>
+
+### Jeva
+
+**First paper submission:** 2026-10-13 · [Architecture card](../models/decoder-head.md#jeva)
+
+Jeva (Qi Li and Xinchao Wang, National University of Singapore) is a decision-native System One architecture built around four structural requirements: a null outcome distinct from uncertainty among candidates, permutation invariance of the candidate set, scaling to large candidate sets without changing the output space, and reusable option computation across requests. A shared language encoder maps the request and each option separately to vectors; a compact decision block lets the request state read an immutable option memory, so preferences can depend on the whole set while option vectors and layer projections stay cacheable; shared scoring gives permutation-equivariant probabilities, and a coverage estimate allocates probability between null and the candidates. Choice, Noul and Score are produced by the same computation. The paper evaluates Jeva-4B against Jev 1.13.0 and open decision models on Typed Decisions, BANKING77, MASSIVE, Mind2Web slices, null detection, permutation stability, candidate scaling to 2,048 options and cache reuse, and the released Jeva-4B weights include the decision head and a merged-LoRA adapter.
+
+[Paper](https://arxiv.org/abs/2610.18773) · [Model card](https://huggingface.co/LIQIIIII/Jeva-4B) · [GitHub](https://github.com/LiQiiiii/Jeva)
+
+![Jeva — Figure 1 (PDF p. 1)](../assets/architectures/jeva.png)
+
+*Figure 1 (PDF p. 1) · [Image source](https://arxiv.org/abs/2610.18773)*

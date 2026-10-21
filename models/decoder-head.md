@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**1 model · Reviewed 2026-10-21**
+**13 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,11 +17,341 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
+| [AgentJev](#agentjev) | — | T → noul, choice, score | custom |
+| [AutoTrust JEV](#autotrust-jev) | — | T, I → noul, choice, score | custom |
+| [AutoTrust JEV-35B](#autotrust-jev-35b) | — | T, I → noul, choice, score | custom |
+| [GEV-26B-Decide](#gev-26b-decide) | — | T, I → noul, choice, score | custom |
+| [Jev-Omni](#jev-omni) | — | T, I, A, V → noul, choice, score | custom |
+| [Jeva](#jeva) | 2026-10-13 | T → noul, choice, score | custom |
+| [Kev](#kev) | — | T → noul, choice, score | systemone |
+| [mini-Jev](#mini-jev) | — | T → noul, choice, score | custom |
+| [NeoHorse-Jev](#neohorse-jev) | — | T, I → noul, choice, score | systemone |
+| [Open-Jev](#open-jev) | — | T → noul, choice, score | systemone |
+| [OpenThai-SystemOne](#openthai-systemone) | 2026-09-20 | T → noul, choice, score | systemone |
+| [System One scorer (pngwn)](#pngwn-system-one-scorer) | — | T → noul, choice, score | custom |
 | [tau-4b](#tau-4b) | — | T → noul, choice, score | systemone |
 
 </details>
 
 ## Architectures
+
+<a id="agentjev"></a>
+
+### AgentJev
+
+Qwen3-0.6B backbone with the language-model head removed, each candidate read at its last token and scored by a small permutation-equivariant candidate head, with a softmax per question.
+
+AgentJev is a 0.6B System One decision model published by the developer malevrigns (Hugging Face account aimeigaoshou) for agent loops that need a gate, a route or a score. A state (free text or serialized JSON) and typed questions go in; one forward pass returns the full probability distribution over the options supplied with each question and decodes zero tokens. Boolean questions take optional true and false criteria, Choice questions take 2 to 255 option descriptions, and Score questions take 2 to 10 ordered level descriptions. Every candidate is read at its last token and a permutation-equivariant head scores the set, so option order does not become a ranking, and the server encodes the shared state once for all questions of a request. Calibration is one temperature per primitive fitted on held-out cases. The developer's repository serves it through its own HTTP endpoint and Python client, and reports its own Typed Decisions, coding and invoice evaluations.
+
+[Model card](https://huggingface.co/aimeigaoshou/agent-jev) · [GitHub](https://github.com/malevrigns/agent-jev)
+
+![AgentJev — Source-based architecture diagram](../assets/architectures/agentjev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/malevrigns/agent-jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+41 likes on 2026-10-21 (no paper). Backbone Qwen3-0.6B (28 layers, hidden size 1024 in the repository config.json), 2,048-token server ceiling with over-length input refused, 32 states and 128 questions per call. The GitHub README documents a v1 release: 79.25% top-1 on the 2,000-question Typed Decisions test split (Laya 77.00% on the same split, a case-level bootstrap interval for the gap is given), measured against a teacher argmax rather than real-world outcomes; training cases and the calibration and development cases were held out, step 600 chosen on development soft cross-entropy. The model card of the Hugging Face repository describes the coding-completion checkpoint trained with supervised learning and RLCD on executed coding pairs: 57.8% accuracy on 1,048 pairs (AUROC 0.589) and 87.2% teacher agreement on 500 invoice questions. The weights on the default branch are a later FP32 checkpoint and differ from the BF16 v1 release pinned in the GitHub README. Interface is the developer's own POST /api/evaluate (not /v1/systemone); the card and README caution that scores are agreement with labels on these sets, not merge or payment outcomes.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** v1 (BF16 release pinned by the GitHub README; general typed decisions); default Hugging Face branch (FP32 coding-completion checkpoint); coding-gates branch (candidate continuing v1 on executed test-runner output).
+
+</details>
+
+<a id="autotrust-jev"></a>
+
+### AutoTrust JEV
+
+Frozen Qwen3.5/3.8 decoder backbone with a detachable LoRA System 1 block and a linear fp32 24-slot decision head (initialised from lm_head rows of the verbalizer tokens) on the last token's final-norm hidden state, read in one prefill pass.
+
+AutoTrust JEV is an open-weights family from AutoTrust AI that serves typed decisions (noul yes/no, choice over 2 to 256 options, score on a 0 to 5 scale) and ordinary text generation from one set of weights, which the cards call a System 1 plus System 2 model built with a Blocks of Experts recipe. The backbone stays bit-identical to the base model and acts as System 2 through its original lm_head. System 1 is a LoRA (rank 16) on the decoder projections plus a linear 24-slot head (noul uses slots 0 to 1, score 2 to 7, choice 8 to 23) applied to the final-norm hidden state of the last token of a bare-text prompt of the form [kind] [state] [question] [options] [decision]; inactive slots are masked, a per-kind temperature is applied and a softmax gives one probability per option. The head is initialised from the backbone's own lm_head rows for the verbalizer tokens and trained by distillation (KL, plus a ranked probability score term for score) mostly on output distributions of TypeSafe's closed Jev 1.13 and on programmatic labels. The family is a student of Jev 1.13, not an affiliated model. JEV-9B uses Qwen3.5-9B, JEV-27B uses Qwen3.8-27B, and JEV-27B-VL is JEV-27B attached to the unmodified Qwen3.8-27B vision-language checkpoint so that decisions can take images zero-shot. A request layer (serve_decide.py on vLLM) exposes a POST /v1/decide endpoint with kind, state, question and options.
+
+[Model card 1](https://huggingface.co/autotrust/JEV-27B) · [Model card 2](https://huggingface.co/autotrust/JEV-27B-VL) · [Model card 3](https://huggingface.co/autotrust/JEV-9B)
+
+![AutoTrust JEV — Blocks of Experts recipe figure (27b1.jpg)](../assets/architectures/autotrust-jev.png)
+
+*Blocks of Experts recipe figure (27b1.jpg) · [Source](https://huggingface.co/autotrust/JEV-27B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** custom
+
+Likes on main repositories on 2026-10-21: JEV-27B-VL 884, JEV-9B 91, JEV-27B 81; the repositories link no paper (arXiv ids in the JEV-27B-VL card metadata point to PhysBrain 1.5 and Multimodal RewardBench 2, which are used only as benchmark references and are not cited here). Training data is SargeDev/jev-distill-corpus-v3 (740,957 rows; 498,010 rows of Jev 1.13 output distributions obtained through OpenRouter, 94,801 programmatic Open-Jev labels, 148,154 placeholder-label rows down-weighted); calibration is a per-kind scalar temperature fitted by L-BFGS (JEV-27B: noul 1.014, choice 1.016, score 1.004). The cards report mean KL to Jev 1.13 of about 0.019 (JEV-9B) and 0.017 (JEV-27B) on 25,376 held-out Jev-labelled questions, and the JEV-27B-VL card reports first place of 20 on the community Jev Decision Index Vision board (Full 69.82, updated 2026-10-07). choice takes 2 to 256 options: labels A to P are native, labels beyond P were never seen in training and are read from the language-model head on the vLLM path (the transformers head-only path covers 2 to 16); noul and score accept only their canonical options. Prompts up to 262,144 tokens on the vLLM path. The decision head was trained on text only, so image decisions are zero-shot and their calibration is not systematically measured; the JEV-27B-VL card requires --max-num-seqs 8 on vLLM. The student mirrors the teacher's mistakes, is English-centric and is not for high-stakes use without confidence gating. System 2 is the unmodified base model and was not trained to agree with System 1. The family stays separate from the JEV-35B card (264-slot head merged into lm_head rows, no System 2) and from the Gemma-based GEV-26B-Decide.
+
+**License:** weights: apache-2.0.
+
+**Variants:** JEV-9B (Qwen3.5-9B backbone, 40.1 M LoRA parameters plus a 24-slot head; images supported through the repository's vl/ path); JEV-27B (Qwen3.8-27B text backbone, 108.8 M LoRA parameters plus a 24-slot head; text only); JEV-27B-VL (the JEV-27B adapter and head on the unmodified Qwen3.8-27B vision-language checkpoint; decisions over images are zero-shot).
+
+</details>
+
+<a id="autotrust-jev-35b"></a>
+
+### AutoTrust JEV-35B
+
+Qwen3.5-35B-A3B mixture-of-experts decoder with a 264-slot linear decision head, merged into the lm_head rows of the slot tokens, applied to the last token's hidden state and softmaxed over the active slots of each question kind with a per-kind temperature.
+
+JEV-35B is AutoTrust AI's decision-only open-weights model on Qwen3.5-35B-A3B (35 B parameters, about 3 B active per token). A bare-text prompt of the form [kind] [state] [question] [options] [decision] is processed in one pass, and the hidden state at the last token goes through a 264-slot decision head that gives one logit per slot; the active slots of the question's kind (A to JU for choice, false/true for noul, 0 to 5 for score) are soft-maxed with a per-kind temperature. Unlike the JEV-9B, JEV-27B and JEV-27B-VL cards, the decision weights are merged into the checkpoint with the head folded into the lm_head rows of the slot tokens, so vLLM loads one plain checkpoint without LoRA, and the model does not chat, generate text or think. The card reports a Decision Index 0.3 public-suite score of 59.73 from its own scoring with the kit (not a board entry), reads images zero-shot, and serves up to 256 options per choice question through a POST /v1/decide route.
+
+[Model card](https://huggingface.co/autotrust/JEV-35B)
+
+![AutoTrust JEV-35B — Source-based architecture diagram](../assets/architectures/autotrust-jev-35b-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/autotrust/JEV-35B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** custom
+
+231 likes on 2026-10-21; the repository links no paper (the arXiv id in the card metadata, 2609.14973, is PhysBrain 1.5, cited only as the source of ERQA reference scores). The card does not describe training data, loss or calibration fitting beyond per-kind temperatures in calibration.json; it states a fine-tune of Qwen/Qwen3.5-35B-A3B. Self-reported results: Decision Index 0.3 public suite 59.73 (JEV-27B-VL 53.64 on the board's public part), an approximate public vision score of 71.94 from the card's own rebuild, ERQA 51.3 percent in one pass, median single-request latency 204 ms on one B200. The decision model is text-trained; image decisions are zero-shot. Weak on Knowledge and Reasoning (HLE below chance) and on sequential game play against JEV-27B-VL; English-centric. The card states a weight footprint of 72 GB for bf16.
+
+**License:** weights: apache-2.0.
+
+**Variants:** JEV-35B-NVFP4 (routed experts in NVFP4; the card reports 25.6 GB download, Decision Index 0.3 public 59.18 against 59.73 for bf16, 96.6 percent of answers identical to bf16).
+
+</details>
+
+<a id="gev-26b-decide"></a>
+
+### GEV-26B-Decide
+
+Gemma-4-26B-A4B-it mixture-of-experts backbone with a System 1 LoRA and a linear fp32 head (hidden 2,816 to 24 slots, soft-capped at 30) on the last token's final-norm hidden state, plus opt-in adaptive thinking from the unmodified base model.
+
+GEV-26B-Decide is AutoTrust AI's decision model on google/gemma-4-26B-A4B-it (26 B parameters, about 4 B active per token), previously published as JEV-Gemma4-26B-A4B with the same weights. System 1 uses a bare-v1 prompt (bos, [kind] [state] [question] [options] A) ... [decision]:) and a LoRA adapter merged in memory; the final-norm hidden state of the last token goes through a linear fp32 head from 2,816 dimensions to 24 slots, soft-capped at 30 like Gemma's own logits, inactive slots are masked, the logits are divided by a per-kind temperature and softmaxed, and nothing is generated. Choice questions with more than 16 options are read in groups of at most 16 followed by a final group of 16 (up to 256 options). System 2 is the unmodified Gemma-4 model, and an opt-in adaptive mode runs it in thinking mode only when System 1's leading option is below 0.8 probability, then averages the two answer distributions half and half. The card reports a Decision Index 0.2.1 score of 62.48 with adaptive thinking on Knowledge and Reasoning (own scoring with the kit, not a board entry) and 58.05 for the earlier System 1-only release.
+
+[Model card 1](https://huggingface.co/autotrust/GEV-26B-Decide) · [Model card 2](https://huggingface.co/autotrust/JEV-Gemma4-26B-A4B)
+
+![GEV-26B-Decide — Source-based architecture diagram](../assets/architectures/gev-26b-decide-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/autotrust/GEV-26B-Decide)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** custom
+
+288 likes on 2026-10-21; the repository links no paper (the arXiv id in the card metadata, 2609.14973, is PhysBrain 1.5, cited only for ERQA reference scores). The card says System 1 was trained on teacher distributions and ground-truth decision data that includes training splits of some datasets whose test splits the Decision Index uses (among them BANKING77 and CLINC150); the adaptive-thinking threshold and mix were chosen on data outside the suite. The previous-name card reports 58.05 on Decision Index 0.2.1 (System 1 only) against 57.91 for TypeSafe Jev 1.13 on the board. Calibration temperatures noul 1.003, choice 1.017, score 0.999; calibration_gold.json recommended for confidence gating. The checkpoint includes Gemma-4's vision encoder (no audio); the head was trained on text, so image decisions are zero-shot (VL-RewardBench 78.4 percent on the card). Context up to 262,144 tokens, tested to 128K. ERQA 56.8 percent with thinking and 43.5 in one pass. Needs a bundled vLLM patch for LoRA on Gemma-4's tied lm_head. noul and score accept only canonical options. Weaker than JEV-27B on long structured inputs; English-centric. The card's license metadata is apache-2.0 with a license_link to the Gemma 4 terms; its License section applies Apache-2.0 to the adapter, head and calibration files and the Gemma 4 terms to the base model.
+
+**License:** weights: apache-2.0.
+
+**Variants:** JEV-Gemma4-26B-A4B (earlier repository name of the same weights; 16 likes on 2026-10-21); GEV-26B-Decide-NVFP4 (quantized release; the card metadata marks it as quantized from GEV-26B-Decide; 40 likes on 2026-10-21).
+
+</details>
+
+<a id="jev-omni"></a>
+
+### Jev-Omni
+
+Gemma 4 12B IT multimodal backbone whose last-token hidden state is normalized and mapped by a trained linear head to 256 option-slot logits (slots beyond the option count masked, then softmax), bypassing the LM head.
+
+Jev-Omni is an independent open decision classifier by akhilaaa3 that takes a text state (optionally with an image, an audio clip or a video) plus a question and a list of options, and returns a probability for each option rather than generated text. It is built on Google's Gemma 4 12B IT and fine-tuned for decisions; the repository root is one Transformers checkpoint covering text, vision and audio plus the decision head. The reference loader serializes the state, question and numbered options into one prompt, runs one forward pass without generation, reads the hidden state of the last token and passes it through a normalization and a linear head with 256 option slots. The card reports 87.57% equal-weight accuracy on its own DecisionBench Medium (80 scenarios, 293 questions), 86.15% on matched JevBench groups, 63.10% on MMAU and 53.10% on MVBench, with a Medium ECE of 0.0400. The card states it is not affiliated with TypeSafe AI and was not trained on Jev output.
+
+[Model card](https://huggingface.co/akhilaaa3/Jev-Omni)
+
+![Jev-Omni — Source-based architecture diagram](../assets/architectures/jev-omni-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/akhilaaa3/Jev-Omni)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, A, V → noul, choice, score · **Interaction:** custom
+
+422 likes on 2026-10-21; no paper. Card states Gemma 4 12B IT as the base and a 30,000-question fine-tuning run; the repository's decision_config.json records a LoRA recipe (rank 512, 24,000 rows) merged into the weights. Questions are answered one per call (the state is re-sent for each question), via predict(state, question, options, media, modality). Best supported at up to 20 options; the head accepts 256 but quality above 20 is not established. Audio is capped at 30 seconds and video uses 16 frames. Requires a CUDA GPU; FP32 weights need about 50 GB, inference uses BF16 autocast. The readout is taken from the loader code (jev_omni.py) in the model repository, not described in prose on the card. Noul and score questions are named in the card's note on the typed-decision interface; the loader exposes options only, so a yes/no or ordinal question is expressed as an option list. Benchmarks are self-reported; comparison rows use scores published by other developers under different protocols.
+
+**License:** weights: apache-2.0.
+
+</details>
+
+<a id="jeva"></a>
+
+### Jeva
+
+Qwen3.5-4B backbone with rank-64 LoRA that independently encodes the request and each option into pooled vectors, a one-block set-conditioned decision stack that refines only the request state against cached option memory, a shared candidate scorer and a separate coverage gate for an explicit null outcome.
+
+Jeva (Qi Li and Xinchao Wang, National University of Singapore) is a decision-native System One architecture built around four structural requirements: a null outcome distinct from uncertainty among candidates, permutation invariance of the candidate set, scaling to large candidate sets without changing the output space, and reusable option computation across requests. A shared language encoder maps the request and each option separately to vectors; a compact decision block lets the request state read an immutable option memory, so preferences can depend on the whole set while option vectors and layer projections stay cacheable; shared scoring gives permutation-equivariant probabilities, and a coverage estimate allocates probability between null and the candidates. Choice, Noul and Score are produced by the same computation. The paper evaluates Jeva-4B against Jev 1.13.0 and open decision models on Typed Decisions, BANKING77, MASSIVE, Mind2Web slices, null detection, permutation stability, candidate scaling to 2,048 options and cache reuse, and the released Jeva-4B weights include the decision head and a merged-LoRA adapter.
+
+[Paper](https://arxiv.org/abs/2610.18773) · [Model card](https://huggingface.co/LIQIIIII/Jeva-4B) · [GitHub](https://github.com/LiQiiiii/Jeva)
+
+![Jeva — Figure 1 (PDF p. 1)](../assets/architectures/jeva.png)
+
+*Figure 1 (PDF p. 1) · [Source](https://arxiv.org/abs/2610.18773)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+Backbone Qwen3.5-4B with pooled width 2560, decision width 768, one decision block, 8 heads, FFN width 3072; rank-64 LoRA plus decision head, 13.37M trained parameters, LoRA merged for serving. Paper results (own evaluation): 78.30% on 2,000 Typed Decisions test decisions (InternDecision-4B 78.70%), above 90% on BANKING77 and MASSIVE at 8 and 16 candidates, 98.66% AUROC for null detection on BANKING77 with 16 candidates, zero decision flips and mean total variation 3.17e-8 over 600 Choice examples under permutation, 2,048 candidates scored at 69.88% accuracy and 12.04 s median latency (GitHub README), and a median-latency speedup above 20x for cross-request option reuse on long-document candidate sets, with unchanged decisions. Latency was measured on an H200; the README requires Linux and an NVIDIA GPU. Each text has its own encoder length budget. The repository documents a Python API (Jeva.system_one) and a jeva-evaluate command, not a /v1/systemone server. Figure from the paper is a crop of arXiv v2 (PDF page 1); the first submission date is 2026-10-13.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
+<a id="kev"></a>
+
+### Kev
+
+Qwen3.5 or Qwen3.8 decoder run prefill-only (rank-16 LoRA adapter on a frozen base; all weights trained for 27B) with a pointer head that scores each option's closing token against the question's final decide token, then a softmax with a stored temperature.
+
+Kev is Jared Palmer's family of small System One decision models that you can train and serve yourself, built on Qwen3.5 and Qwen3.8 following the architecture write-up cited in the repository README. A state (text or JSON) and any number of named noul, choice and score questions are answered in one forward pass without generating text; each question is run as its own row that continues from the shared state, so questions cannot influence one another, while the state is computed once and cached. Options and instructions are delimited by marker tokens (an option opener, an option closer and a final decide token); a pointer head scores each option's closing hidden state against the decide token's hidden state and a softmax gives the probabilities. Checkpoints ship a fitted temperature and the server matches TypeSafe's /v1/systemone, so TypeSafe's Python SDK can point at it. The Kev-9B card reports 0.698 accuracy on 14 held-out public datasets (index 41.0), 0.852 on a locked out-of-domain test and 0.900 on CFPB complaint documents, with comparison rows for Jev that the author notes come from separate reads.
+
+[Model card](https://huggingface.co/jaredpalmer/kev-9b) · [GitHub](https://github.com/jaredpalmer/kev)
+
+![Kev — Source-based architecture diagram](../assets/architectures/kev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/jaredpalmer/kev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+81 likes on 2026-10-21 for Kev-9B (main repository reviewed); no paper. Kev 1.0 sizes per the repository README: 0.8B (Qwen3.5-0.8B-Base), 4B (Qwen3.5-4B-Base), 9B (Qwen3.5-9B-Base, LoRA rank 16, 45.4M adapter parameters, T = 2.19), 27B (Qwen3.8-27B post-trained, full-weight fine-tune, 51 GB bf16, T = 1.32); only the 9B card and the README were read in full, and the other sizes' backbone and head rows were checked against their cards. Kev-9B states supported states up to 65,536 tokens, trained on at most 7,552 and validated to 8,192; 27B is validated to 65,536. 1 to 255 options or levels per question. Weights and adapters are Apache-2.0; no Jev outputs were used in training. Evaluation is self-reported; the author warns development margins are optimistic and that Kev-9B trails Jev on breadth-v1 (0.757 against 0.698) and on knowledge-heavy and date-arithmetic questions. English only. Older repositories (kev-0.5b, kev-0.6b, kev-8b) exist on Hugging Face and were not reviewed.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** Kev-0.8B (Qwen3.5-0.8B-Base); Kev-4B (Qwen3.5-4B-Base); Kev-9B (Qwen3.5-9B-Base); Kev-27B (Qwen3.8-27B, full-weight fine-tune).
+
+</details>
+
+<a id="mini-jev"></a>
+
+### mini-Jev
+
+Qwen3-0.6B (NF4 4-bit) with a LoRA adapter, mean-pooled option vectors and a 2-layer, 4-head permutation-equivariant set head that scores each candidate, followed by a softmax over the finite option set.
+
+mini-Jev is a 0.6B agentic decision model from samatv256 that is specialized for finite-choice tool and action selection. A state, a question and a list of candidate actions go in; each candidate is encoded in its own branch with the state, question and question type, mean-pooled into a vector, and a compact set head with two layers and four heads scores the candidates jointly so that scoring is permutation equivariant. The output is a probability per candidate, normalized over the finite set, rather than generated text or tool arguments. The card calls the published weights an early 10,626-update checkpoint of a run planned for 50,000 updates, reports its own function-selection, held-out Choice and typed-decision results and openly states that general typed decisions remain a weakness.
+
+[Model card](https://huggingface.co/samatv256/mini-Jev)
+
+![mini-Jev — Source-based architecture diagram](../assets/architectures/mini-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/samatv256/mini-Jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+22 likes on 2026-10-21 (no paper). Base Qwen/Qwen3-0.6B (pinned revision in config.json) loaded in NF4 4-bit with double quantization and BF16 compute; a CUDA GPU with BF16 support is required. Release step-010626 uses adapter/, decision_head.safetensors and inference.py; the root model.safetensors and odm_mini.py belong to a previous v1 baseline kept for history. Card results (own): 96.5% (193/200) on a BFCL V1 Multiple Function adaptation that selects the function identity from 2 to 4 definitions (not an official BFCL score, no argument generation), 65.6% (63/96) on a bucket-balanced held-out Choice slice, 72.0% (36/50) on a small synthetic out-of-distribution set, and 34.0% (680/2,000) on the LocalLLaMA typed-decisions test set (Choice 27.0%, Noul 52.2%, Score 25.6%); a 17+ candidate slice scored 4/17. The card says probabilities are not calibrated for arbitrary domains. Input branches are limited to 8,192 tokens. The question type is passed as a free string, the card's usage example uses choice, and Noul and Score appear only in the typed-decisions result breakdown. Trained in part on the CC BY 4.0 dataset samatv256/jev-decisions-v1, whose upstream sources carry their own terms.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** step-010626 (current, adapter plus decision head); previous v1 baseline (root model.safetensors, revision 02acc03).
+
+</details>
+
+<a id="neohorse-jev"></a>
+
+### NeoHorse-Jev
+
+Causal NeoHorse-1-4B multimodal backbone (Qwen3.5-4B lineage, language model plus vision encoder, no LM head) whose hidden states at a decide token and at one end token per option feed a separate pointer head, in a single prefill.
+
+NeoHorse-Jev-4B is TokenRhythm's structured decision model for agent workflows, built on its NeoHorse-1-4B model. A state and application-defined questions go in as one prefill, and the model returns decisions with probabilities for the three types Choice (a distribution over candidate actions, routes or tools), Noul (the probability that a condition is true) and Score (a distribution over ordered rating levels and an expected rating), with no autoregressive text generation. The bundle ships a unified multimodal backbone and a separate FP32 pointer head, and a matching Python, CLI and HTTP runtime plus vLLM and SGLang adapters; the HTTP service exposes a System One style /v1/systemone endpoint next to a native /v1/decision endpoint. Text requests may carry up to 16 questions over one shared state, and image requests combine a single image with one question. The card reports its own evaluations on JevBench, Kev, OpenJev static text tasks, Nimble, VitaminC and MASSIVE, Image-NLI and interactive games, against Open-Jev-9B, Kev-4B and Laya.
+
+[Model card](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) · [Docs](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B/blob/main/DEPLOYMENT.md) · [GitHub](https://github.com/TokenRhythm/NeoHorse/tree/main/jev) · [Paper](https://arxiv.org/abs/2609.08183)
+
+![NeoHorse-Jev — Source-based architecture diagram](../assets/architectures/neohorse-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+29 likes on 2026-10-21 (no paper of its own). Base model TokenRhythm/NeoHorse-1-4B, described as built on Qwen3.5-4B; the NeoHorse-1 technical report (arXiv 2609.08183, first submitted 2026-09-08) is the card's citation for that base model and is about agentic post-training with routing, not about this decision model. The card's inference code is adapted from Jared Palmer's Kev, whose decoder-with-pointer-head design the runtime vendors. Card results (updated 2026-09-24, own evaluations, 'highest among the four open-weight decision models with complete results'): six-group text average 77.70, 83.26% mean accuracy on Nimble, VitaminC and MASSIVE (11.50 points above NeoHorse-1-4B), 60.65% on Image-NLI over 8,000 examples; no NLL, Brier or ECE calibration results are reported. Default limits per DEPLOYMENT.md: 2,048-token state, 8,192 tokens per question branch, 16 questions per text request, Score 2 to 10 levels on /v1/systemone; the card says multiple questions in one request do not imply a single shared forward pass and that multilingual and long-input evaluations are not yet available. Hybrid backbone with option isolation off per config.json. Backbone occupies about 9.08 GB; the head about 5.25 MB.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
+<a id="open-jev"></a>
+
+### Open-Jev
+
+Qwen text backbone (Qwen3.5-2B, Qwen3.5-9B or Qwen3.8-27B) with a rank-8 LoRA adapter and a trained scalar decision head: each candidate is scored independently with its own scalar score, converted to probabilities with a saved temperature, without autoregressive generation.
+
+Open-Jev is an independent open implementation of typed decisions by Zefan Cai, inspired by TypeSafe's Jev, released as LoRA adapters plus a scalar decision head and a saved calibration temperature for pinned Qwen text backbones. A request to its server's /v1/systemone endpoint carries a state and named typed questions of the kinds choice, noul and score; caller-supplied candidates are scored directly and returned as probabilities, and for score questions as level probabilities with an expected value. One adapter and head serve all question types, and because each candidate receives a scalar score, candidate count and meaning can change per request. The scalar head is initialized from the backbone's Yes-minus-No readout and trained jointly with the LoRA. The cards report large synthetic held-out evaluations (for 9B, 97.54% hard accuracy on 10,046 Test rows and 91.97% on 15,446 OOD rows) and, for the 27B v1.1 checkpoint, 197/231 on the public JevBench subset against 200/231 for Jev 1.13.0.
+
+[Model card 1](https://huggingface.co/ZefanCai/Open-Jev-9B) · [Model card 2](https://huggingface.co/ZefanCai/Open-Jev-2B) · [Model card 3](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) · [GitHub](https://github.com/Zefan-Cai/Open-Jev)
+
+![Open-Jev — Source-based architecture diagram](../assets/architectures/open-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+52 likes on 2026-10-21 for Open-Jev-9B (main repository); no paper. The assigned id Open-Jev-27B does not exist on Hugging Face; the 27B release is ZefanCai/Open-Jev-27B-v1.1 (15 likes). Cards describe adapters only; pinned upstream Qwen weights and the Open-Jev loader are required, and a generic AutoPeftModel call does not apply the head or temperature. Maximum input is 4,096 tokens per candidate and longer input is rejected. Saved temperatures differ by checkpoint (2B 1.52, 9B 1.90, 27B v1.1 2.53). Evaluation sets are the author's synthetic held-out mixtures (not shared one-to-one between releases) and the public subset of JevBench (231 of its 534 tasks): 2B 150/231, 9B 179/231, 27B v1.1 197/231. 27B v1.1 was warm-started from an earlier 27B checkpoint and trained on a larger mixture. Text backbone only; image-only perception is not established. The GitHub README states the project does not reproduce TypeSafe's RLCD, private weights or data.
+
+**License:** code: MIT; weights: apache-2.0.
+
+**Variants:** Open-Jev-2B (Qwen/Qwen3.5-2B); Open-Jev-9B (Qwen/Qwen3.5-9B); Open-Jev-27B-v1.1 (Qwen/Qwen3.8-27B, 15,471,617 trained parameters).
+
+</details>
+
+<a id="openthai-systemone"></a>
+
+### OpenThai-SystemOne
+
+Qwen3.5-0.8B-Base text tower (24 hybrid Gated DeltaNet and attention layers) continued-pretrained on Thai, with the LM head replaced by a 256-way slot head read at option control tokens and an abstain slot, followed by per-question-type temperatures.
+
+OpenThai-SystemOne is an open Thai and English System One decision model from iApp Technology that does not generate text: given a state (text or JSON) and typed choice, score and noul questions, it returns calibrated probabilities in one forward pass. The card describes the backbone as the text tower of Qwen3.5-0.8B-Base with the vision encoder removed, continued-pretrained on about 5B tokens of Thai, web, parallel and machine-state text. The 248k-token LM head is replaced by a 256-way slot head: options are introduced by control tokens, the hidden state at each answer token is projected to 256 logits, slots beyond the option count are masked and a softmax gives the distribution, with slot 255 reserved for abstain. It is trained on about 2-3M decision examples and then calibrated with a Brier loss and learned temperatures. The request and response contract mirrors TypeSafe's POST /v1/systemone. The card reports a macro average of 74.3 on a 13-subset public benchmark (against Nimble-9B 74.8 and Jev 1.13.0 76.0, as published by others) and Thai held-out sets such as 90.0 on MASSIVE-th and 98.1 on Prachathai topics.
+
+[Model card](https://huggingface.co/iapp/OpenThai-SystemOne) · [GitHub](https://github.com/iapp-technology/openthai-systemone)
+
+![OpenThai-SystemOne — Source-based architecture diagram](../assets/architectures/openthai-systemone-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/iapp/OpenThai-SystemOne)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+37 likes on 2026-10-21; no paper. Card version table dates v0.1 as the initial release on 2026-09-20; the reviewed weights are v0.3 (2026-09-22). Up to 255 options per choice question, 2 to 10 ordered levels for score, text only, 64k tokens per request. Learned temperatures in v0.3 are 1.055 (choice), 1.047 (noul) and 1.008 (score). Ollama build (iapp/openthai-systemone and GGUF repo iapp/OpenThai-SystemOne-Ollama) is not a separate card: it does not use the slot head, asks each question as a chat prompt and reads answer-letter probabilities, with 2 to 26 options, after a further fine-tune of v0.3 for that prompt. Card admits weak spots: summary relevance scoring (21.7), English fine-grained intents (banking77 45.4), Thai social sentiment and English calibration (median ECE 0.15). Benchmarks are self-run, with Nimble-9B and Jev numbers taken from Bespoke Labs' publication.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** v0.3 (2026-09-22, repository root weights); v0.3 Ollama build (2026-09-30; letter-probability readout, 2 to 26 options; GGUF Q8_0, Q4_K_M and BF16 in a separate repository).
+
+</details>
+
+<a id="pngwn-system-one-scorer"></a>
+
+### System One scorer (pngwn)
+
+Qwen3.5-4B-Base with LoRA and a new scalar score head that scores each (state, question, option) sequence at its last non-pad token, followed by a softmax over each question's options.
+
+This is an open System One style scorer by the Hugging Face user pngwn, shaped after TypeSafe's Jev: it takes unstructured state and typed questions (yes/no, Choice, ordered Score) and returns a probability distribution over exactly the options the caller supplied, in one forward pass with no text generation. Each (state, question, option) triple is encoded as its own sequence, a sequence-classification head returns a scalar score per option, and the scores of one question are softmaxed after temperature scaling fitted on a validation split. The training script released with the model builds the data from public classification and ticket sources, trains LoRA adapters over all linear projections plus the new head, and evaluates on held-out questions with option sets left uncapped. The cards report their own accuracy, ECE and Brier results by task family and compare the first version against a prompted Qwen3.5-4B-Base letter baseline.
+
+[Model card 1](https://huggingface.co/pngwn/system-one-qwen3.5-4b-scorer) · [Model card 2](https://huggingface.co/pngwn/system-one-qwen3.5-4b-scorer-v2b)
+
+![System One scorer (pngwn) — Source-based architecture diagram](../assets/architectures/pngwn-system-one-scorer-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/pngwn/system-one-qwen3.5-4b-scorer)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+21 likes on 2026-10-21 for the main repository (no paper); the second repository has 6 likes and is treated as a version. Base Qwen/Qwen3.5-4B-Base, PEFT LoRA r=16, about 30.5M trainable of 4.24B parameters, maximum length 384 tokens (states are truncated from the end, never the question or option), training option cap 16 with evaluation over the full option set. First version: trained on 12,913 questions across 9 task families in 2,200 steps; test accuracy 0.707 with ECE 0.044 after temperature 1.75 fitted on validation (raw head ECE 0.135), 0.752 on the validation split; weak on high-cardinality ticket routing (0.234). Version v2b: 45,932 training questions over 2 epochs, temperature 2.350, validation accuracy 0.803 and ECE 0.022 over 5,087 questions with task names such as workflow4, team and severity; its card has no test table. Both cards state that the ticket component of the training data is CC-BY-NC-4.0 and the model inherits a non-commercial restriction. The Python script system_one.py in the first repository defines the dataset, training and evaluation; no HTTP interface is documented. Card limitations: knowledge-heavy multiple choice is not a strength and accuracy is far below frontier models.
+
+**License:** weights: cc-by-nc-4.0.
+
+**Variants:** system-one-qwen3.5-4b-scorer (first version, 9 task families); system-one-qwen3.5-4b-scorer-v2b (second version trained on 45,932 questions).
+
+</details>
 
 <a id="tau-4b"></a>
 

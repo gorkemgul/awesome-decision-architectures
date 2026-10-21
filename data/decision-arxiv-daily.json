@@ -486,8 +486,19 @@
    "title": "Jeva: System One Models from First Principles",
    "listed_on": "2026-10-13",
    "paper_url": "https://arxiv.org/abs/2610.18773",
-   "review_level": "title",
-   "decision": "pending"
+   "review_level": "paper",
+   "decision": "included",
+   "reason": "distinct-decision-system",
+   "first_submitted": "2026-10-13",
+   "model_id": "jeva",
+   "catalog_action": "added",
+   "repository_evidence": [
+    {
+     "url": "https://github.com/LiQiiiii/Jeva",
+     "evidence_url": "https://arxiv.org/abs/2610.18773",
+     "verification": "paper-link"
+    }
+   ]
   },
   {
    "arxiv_id": "2610.18615",

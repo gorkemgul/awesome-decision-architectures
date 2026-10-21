@@ -4,17 +4,33 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-10-21**. 1 entries have a verified source date; 2 are undated in this catalog.
+Reviewed as of **2026-10-21**. 4 entries have a verified source date; 15 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
 | Source date | Model | Date type | Primary sources |
 | --- | --- | --- | --- |
+| 2026-10-13 | [Jeva](../models/decoder-head.md#jeva) | paper | [Paper](https://arxiv.org/abs/2610.18773) · [Model card](https://huggingface.co/LIQIIIII/Jeva-4B) · [GitHub](https://github.com/LiQiiiii/Jeva) |
+| 2026-10-07 | [d1-omni-600M](../models/encoder.md#d1-omni) | announcement | [Model card](https://huggingface.co/LiquidAI/d1-omni-600M) · [Announcement](https://www.liquid.ai/blog/open-d1) |
+| 2026-09-20 | [OpenThai-SystemOne](../models/decoder-head.md#openthai-systemone) | announcement | [Model card](https://huggingface.co/iapp/OpenThai-SystemOne) · [GitHub](https://github.com/iapp-technology/openthai-systemone) |
 | 2026-09-15 | [Jev](../models/api.md#jev) | announcement | [Announcement 1](https://typesafe.ai/blog/introducing-system-one-models-and-jev) · [Announcement 2](https://typesafe.ai/blog/jev-1-14) · [Docs 1](https://docs.typesafe.ai/introduction) · [Docs 2](https://docs.typesafe.ai/models) · [Docs 3](https://docs.typesafe.ai/api/system-one) · [Docs 4](https://docs.typesafe.ai/images) · [Docs 5](https://docs.typesafe.ai/introduction/machine-learning-primer) |
 
 ## No established source date
 
 These entries remain searchable without assigning a guessed publication or release date.
 
+- [AgentJev](../models/decoder-head.md#agentjev)
+- [AutoTrust JEV](../models/decoder-head.md#autotrust-jev)
+- [AutoTrust JEV-35B](../models/decoder-head.md#autotrust-jev-35b)
+- [AutoTrust-JEV-27B v1.1](../models/lm-logit.md#autotrust-jev-27b-v1-1)
+- [GEV-26B-Decide](../models/decoder-head.md#gev-26b-decide)
+- [Jev-Omni](../models/decoder-head.md#jev-omni)
+- [Kev](../models/decoder-head.md#kev)
 - [Laya](../models/encoder.md#laya)
+- [Matilda-Jev](../models/lm-logit.md#matilda-jev)
+- [mini-Jev](../models/decoder-head.md#mini-jev)
+- [MiniCPM5-2B-Jev](../models/lm-logit.md#minicpm5-2b-jev)
+- [NeoHorse-Jev](../models/decoder-head.md#neohorse-jev)
+- [Open-Jev](../models/decoder-head.md#open-jev)
+- [System One scorer (pngwn)](../models/decoder-head.md#pngwn-system-one-scorer)
 - [tau-4b](../models/decoder-head.md#tau-4b)

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1570" height="500" viewBox="0 0 1570 500" role="img" aria-labelledby="title desc">
+<title id="title">Open-Jev architecture</title>
+<desc id="desc">Source-based reconstruction. ZefanCai/Open-Jev-27B-v1.1 and Open-Jev-9B model cards (sections intro, training; LoRA adapter on the text backbone, scalar decision head, one scalar score per candidate, saved temperature, /v1/systemone request, 4,096 tokens per candidate)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1570" height="500" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Open-Jev</text>
+<polyline points="220.0,155.0 245.0,155.0 245.0,245.0 270.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="220.0,325.0 245.0,325.0 245.0,245.0 270.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="500.0,245.0 525.0,245.0 525.0,245.0 550.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="780.0,245.0 805.0,245.0 805.0,245.0 830.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1050.0,245.0 1075.0,245.0 1075.0,245.0 1100.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1300.0,245.0 1325.0,245.0 1325.0,245.0 1350.0,245.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="140" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="140" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="120" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="175" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State</text>
+<text x="125.0" y="193" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">text or JSON</text>
+<rect x="40.0" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="69.33333333333333" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="98.66666666666666" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="110.33333333333333" y="300" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="128.0" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="139.66666666666666" y="300" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="157.33333333333331" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="186.66666666666666" y="280" width="23.333333333333332" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="125.0" y="335" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed question</text>
+<text x="125.0" y="353" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">noul / choice / score</text>
+<text x="125.0" y="371" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ candidates</text>
+<rect x="280.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="316.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="352.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="367.0" y="200" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="388.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="403.0" y="200" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="424.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="460.0" y="180" width="30" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="385.0" y="235" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">One row per candidate:</text>
+<text x="385.0" y="253" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">state + question +</text>
+<text x="385.0" y="271" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidate (&lt;= 4,096 tokens)</text>
+<rect x="550" y="140" width="230" height="210" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="665.0" y="232.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Qwen text backbone</text>
+<text x="665.0" y="250.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">2B / 9B / 27B</text>
+<text x="665.0" y="268.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">+ rank-8 LoRA</text>
+<rect x="830" y="180" width="220" height="130" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="940.0" y="241.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Scalar decision head</text>
+<text x="940.0" y="259.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">one score per candidate</text>
+<rect x="1100" y="180" width="200" height="130" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="1200.0" y="232.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Saved temperature</text>
+<text x="1200.0" y="250.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">probabilities over</text>
+<text x="1200.0" y="268.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidates / levels</text>
+<rect x="1350" y="190" width="170" height="110" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1435.0" y="241.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Typed answers</text>
+<text x="1435.0" y="259.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">with probabilities</text>
+</g></svg>

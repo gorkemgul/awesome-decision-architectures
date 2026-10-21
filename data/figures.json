@@ -1,6 +1,580 @@
 {
  "schema_version": 1,
  "models": {
+  "agentjev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/agentjev-architecture.svg",
+   "source_url": "https://github.com/malevrigns/agent-jev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "malevrigns/agent-jev README sections One forward pass, Primitives and Typed Decisions, and the aimeigaoshou/agent-jev model card (Qwen3-0.6B backbone without LM head, candidate read at its last token, permutation-equivariant candidate head, softmax per question, per-primitive temperature); config.json (28 layers)",
+    "width": 1700,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed questions\nboolean/choice/score\n+ option descriptions",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "paths",
+      "label": "One path per candidate\n[state][question][candidate]\nstate encoded once\nfor all questions",
+      "x": 270,
+      "y": 190,
+      "w": 220,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3-0.6B\ncausal, 28 layers\nLM head removed",
+      "x": 540,
+      "y": 170,
+      "w": 220,
+      "h": 190,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "28 transformer layers"
+      ]
+     },
+     {
+      "id": "cand",
+      "label": "Hidden state at the\nlast token of each\ncandidate",
+      "x": 810,
+      "y": 200,
+      "w": 190,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "head",
+      "label": "Candidate head\npermutation-equivariant\nscores the option set",
+      "x": 1050,
+      "y": 190,
+      "w": 220,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Softmax per question\none temperature\nper primitive",
+      "x": 1320,
+      "y": 200,
+      "w": 190,
+      "h": 130,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Distribution\nover the\nsupplied options",
+      "x": 1560,
+      "y": 215,
+      "w": 120,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "paths"
+     },
+     {
+      "from": "q",
+      "to": "paths"
+     },
+     {
+      "from": "paths",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "cand"
+     },
+     {
+      "from": "cand",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "autotrust-jev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/autotrust-jev.png",
+   "source_url": "https://huggingface.co/autotrust/JEV-27B",
+   "origin_url": "https://huggingface.co/autotrust/JEV-27B/resolve/main/27b1.jpg",
+   "locator": "Blocks of Experts recipe figure (27b1.jpg)",
+   "sha256": "a3fdd3c66aae3191738b7db1c27a7e29f37b5c805e706892b496a71e18e19f41"
+  },
+  "autotrust-jev-27b-v1-1": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/autotrust-jev-27b-v1-1-architecture.svg",
+   "source_url": "https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "autotrust/AutoTrust-JEV-27B-v1.1 model card sections Usage and License (restricted one-token readout, prefix-bidirectional plugin), repository files jev_vllm_engine.py (docstring: readout folded into lm_head rows of 255 code tokens, max_tokens 1, allowed_token_ids, processed logprobs), vllm_readout.json and decision_config.json (code list, Qwen3.8-27B base)",
+    "width": 1800,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Question\nchoice or yes/no\n+ options",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "tpl",
+      "label": "Prompt in the model's\nformat (jev_format)\nwith option codes A, B, ...",
+      "x": 270,
+      "y": 200,
+      "w": 220,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.8-27B decoder\nprefix-bidirectional attention\n(StartLux plugin)",
+      "x": 540,
+      "y": 180,
+      "w": 250,
+      "h": 180,
+      "kind": "model",
+      "visual": "decoder",
+      "font_size": 14
+     },
+     {
+      "id": "lm",
+      "label": "Decision readout folded into\nlm_head rows of 255\ncode tokens",
+      "x": 840,
+      "y": 200,
+      "w": 230,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "rs",
+      "label": "One token, restricted to\nthe first n option codes;\nprocessed log-probabilities",
+      "x": 1120,
+      "y": 200,
+      "w": 240,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "cal",
+      "label": "Softmax with temperature\nfrom vllm_readout.json",
+      "x": 1410,
+      "y": 215,
+      "w": 190,
+      "h": 120,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Option\nprobabilities",
+      "x": 1650,
+      "y": 230,
+      "w": 120,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "tpl"
+     },
+     {
+      "from": "q",
+      "to": "tpl"
+     },
+     {
+      "from": "tpl",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "lm"
+     },
+     {
+      "from": "lm",
+      "to": "rs"
+     },
+     {
+      "from": "rs",
+      "to": "cal"
+     },
+     {
+      "from": "cal",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "autotrust-jev-35b": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/autotrust-jev-35b-architecture.svg",
+   "source_url": "https://huggingface.co/autotrust/JEV-35B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "autotrust/JEV-35B model card, sections Engine and read-out (prompt template, last-token hidden state, 264-slot decision head merged into the lm_head rows of the slot tokens, per-kind temperature) and Files (Qwen3.5-35B-A3B architecture)",
+    "width": 1800,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or images",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nnoul / choice / score\n+ options",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "tpl",
+      "label": "Bare-text prompt\n[kind] [state] [question]\n[options] [decision]:",
+      "x": 270,
+      "y": 200,
+      "w": 210,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-35B-A3B\nmixture-of-experts decoder\n(about 3B active)",
+      "x": 530,
+      "y": 180,
+      "w": 240,
+      "h": 180,
+      "kind": "model",
+      "visual": "decoder",
+      "font_size": 14
+     },
+     {
+      "id": "h",
+      "label": "Hidden state at\nthe last token",
+      "x": 820,
+      "y": 220,
+      "w": 170,
+      "h": 110,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "hd",
+      "label": "264-slot decision head\nmerged into lm_head rows\nof the slot tokens",
+      "x": 1040,
+      "y": 200,
+      "w": 240,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "cal",
+      "label": "Active slots of the\nquestion kind, head bias,\nper-kind temperature, softmax",
+      "x": 1330,
+      "y": 200,
+      "w": 240,
+      "h": 150,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1620,
+      "y": 230,
+      "w": 150,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "tpl"
+     },
+     {
+      "from": "q",
+      "to": "tpl"
+     },
+     {
+      "from": "tpl",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "hd"
+     },
+     {
+      "from": "hd",
+      "to": "cal"
+     },
+     {
+      "from": "cal",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "d1-omni": {
+   "kind": "source-figure",
+   "path": "assets/architectures/d1-omni.png",
+   "source_url": "https://www.liquid.ai/blog/open-d1",
+   "origin_url": "https://aypchzzf9pftwuto.public.blob.vercel-storage.com/d1-omni-600m-68cbEAAfx9hKxvQwZVlBMAWBCYlApJ.png",
+   "locator": "Figure 3: d1-omni-600M architecture diagram",
+   "sha256": "a01f8ce04ae7f6118c925b119fc00f5df0f528776e04e99e3b1ba34e8296cf92"
+  },
+  "gev-26b-decide": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/gev-26b-decide-architecture.svg",
+   "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "autotrust/GEV-26B-Decide model card, sections Overview, Adaptive thinking and Engine and read-out (bare-v1 template, linear fp32 head 2,816 to 24 slots soft-capped at 30, per-kind temperature, thinking below 0.8 confidence, equal mix of the two distributions) and Files",
+    "width": 1900,
+    "height": 640,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or images",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nnoul / choice / score\n+ options",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "tpl",
+      "label": "bare-v1 prompt\n[kind] [state] [question]\n[options] [decision]:",
+      "x": 270,
+      "y": 200,
+      "w": 210,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Gemma-4-26B-A4B-it\n+ System 1 LoRA",
+      "x": 530,
+      "y": 170,
+      "w": 250,
+      "h": 200,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "Gemma-4 MoE decoder",
+       "System 1 LoRA"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Last-token final-norm\nhidden state (2,816)",
+      "x": 830,
+      "y": 220,
+      "w": 190,
+      "h": 110,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "hd",
+      "label": "Linear fp32 head\n2,816 to 24 slots\nsoft-cap 30",
+      "x": 1070,
+      "y": 205,
+      "w": 200,
+      "h": 140,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "cal",
+      "label": "Mask inactive slots,\nper-kind temperature,\nsoftmax",
+      "x": 1320,
+      "y": 205,
+      "w": 200,
+      "h": 140,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1700,
+      "y": 230,
+      "w": 170,
+      "h": 110,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "s2",
+      "label": "System 2 (opt-in, thinking mode of the unmodified\nGemma-4 model, used when the leading System 1\noption is below 0.8): answer distribution mixed 1/2 + 1/2",
+      "x": 830,
+      "y": 440,
+      "w": 690,
+      "h": 110,
+      "kind": "decoder",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "tpl"
+     },
+     {
+      "from": "q",
+      "to": "tpl"
+     },
+     {
+      "from": "tpl",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "hd"
+     },
+     {
+      "from": "hd",
+      "to": "cal"
+     },
+     {
+      "from": "cal",
+      "to": "out"
+     },
+     {
+      "from": "tpl",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "jev": {
    "kind": "io-diagram",
    "path": "assets/architectures/jev.svg",
@@ -8,6 +582,250 @@
    "origin_url": null,
    "locator": "Input/output diagram",
    "sha256": null
+  },
+  "jev-omni": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/jev-omni-architecture.svg",
+   "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "akhilaaa3/Jev-Omni model card (Gemma 4 12B IT base, options, 256-option head, modalities) and the loader file jev_omni.py (prompt with numbered options, last-token hidden state, normalization and linear 256-slot head with masking, softmax); decision_config.json hidden_size 3840 and output_classes 256",
+    "width": 1580,
+    "height": 520,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext, optionally with\nimage, audio or video",
+      "x": 30,
+      "y": 120,
+      "w": 200,
+      "h": 120,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Question and options\n2 to 256 options",
+      "x": 30,
+      "y": 300,
+      "w": 200,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "pr",
+      "label": "Prompt: state, question,\nnumbered options,\n\"reply with the option number\"",
+      "x": 280,
+      "y": 190,
+      "w": 230,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Gemma 4 12B IT\nmultimodal backbone\n(text, vision, audio)",
+      "x": 560,
+      "y": 170,
+      "w": 240,
+      "h": 190,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "h",
+      "label": "Last-token\nhidden state",
+      "x": 850,
+      "y": 215,
+      "w": 170,
+      "h": 100,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "hd",
+      "label": "Decision head\nnormalize + linear\n256 option slots, masked",
+      "x": 1070,
+      "y": 190,
+      "w": 220,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "o",
+      "label": "Softmax over options\nprobability per option",
+      "x": 1340,
+      "y": 215,
+      "w": 190,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "pr"
+     },
+     {
+      "from": "q",
+      "to": "pr"
+     },
+     {
+      "from": "pr",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "hd"
+     },
+     {
+      "from": "hd",
+      "to": "o"
+     }
+    ]
+   }
+  },
+  "jeva": {
+   "kind": "source-figure",
+   "path": "assets/architectures/jeva.png",
+   "source_url": "https://arxiv.org/abs/2610.18773",
+   "origin_url": "https://arxiv.org/pdf/2610.18773v2",
+   "locator": "Figure 1 (PDF p. 1)",
+   "sha256": "13c8e5d9d81d0d93597aa2f5591d4be09905ed35dfdb3c2630d174482ba8cc1d"
+  },
+  "kev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/kev-architecture.svg",
+   "source_url": "https://github.com/jaredpalmer/kev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "jaredpalmer/kev README section How It Works and jaredpalmer/kev-9b model card, Model details (Qwen3.5 backbone with 24 Gated DeltaNet and 8 full-attention layers, LoRA rank 16, pointer head scoring each option's closing token against the question's final token, softmax with stored temperature, one row per question over a cached state)",
+    "width": 1600,
+    "height": 500,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 110,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed questions\nnoul / choice / score\n+ options",
+      "x": 30,
+      "y": 270,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "rows",
+      "label": "One row per question:\nstate + instructions +\nopt ... /opt ... decide",
+      "x": 270,
+      "y": 170,
+      "w": 230,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5 / Qwen3.8 decoder\nprefill only\nLoRA rank 16 (27B: full)",
+      "x": 550,
+      "y": 140,
+      "w": 250,
+      "h": 210,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sl",
+      "label": "Hidden states at each\noption's closing token\nand the decide token",
+      "x": 850,
+      "y": 180,
+      "w": 220,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ph",
+      "label": "Pointer head\noption score vs decide\nsoftmax + temperature",
+      "x": 1120,
+      "y": 180,
+      "w": 220,
+      "h": 130,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "o",
+      "label": "Probabilities over\ndeclared options",
+      "x": 1390,
+      "y": 190,
+      "w": 160,
+      "h": 110,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "rows"
+     },
+     {
+      "from": "q",
+      "to": "rows"
+     },
+     {
+      "from": "rows",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "sl"
+     },
+     {
+      "from": "sl",
+      "to": "ph"
+     },
+     {
+      "from": "ph",
+      "to": "o"
+     }
+    ]
+   }
   },
   "laya": {
    "kind": "architecture-diagram",
@@ -141,6 +959,927 @@
      },
      {
       "from": "ae",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "matilda-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/matilda-jev-architecture.svg",
+   "source_url": "https://huggingface.co/Maincode/matilda-jev-v1",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Maincode/matilda-jev-v1 model card (one-pass decision model, 255-option readout, POST /v1/systemone, calibrated temperature) and the v1.5 card (no text-generation head, 255-option readout); config.json (64 layers, 16 full-attention, hidden size 5120, vision configuration); bundled runtime model.py (lettered option codes, final-token hidden state, 255-way readout masked to the option count)",
+    "width": 1750,
+    "height": 600,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON,\noptional images",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nchoice / noul / score\n1 to 255 options",
+      "x": 30,
+      "y": 310,
+      "w": 190,
+      "h": 120,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "pr",
+      "label": "Chat prompt with\nlettered option codes\nA: ..., B: ...\nreply with the code",
+      "x": 270,
+      "y": 200,
+      "w": 220,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.8-27B-derived\nmultimodal backbone\nno LM head",
+      "x": 540,
+      "y": 170,
+      "w": 240,
+      "h": 190,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "48 linear-attention layers",
+       "16 full-attention layers"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Hidden state at\nthe last token",
+      "x": 830,
+      "y": 215,
+      "w": 170,
+      "h": 120,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ro",
+      "label": "Readout\n255-way linear\n(option codes)",
+      "x": 1050,
+      "y": 205,
+      "w": 190,
+      "h": 140,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Mask to the question's\noption count,\ndivide by temperature,\nsoftmax",
+      "x": 1290,
+      "y": 195,
+      "w": 220,
+      "h": 160,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1560,
+      "y": 215,
+      "w": 130,
+      "h": 120,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "pr"
+     },
+     {
+      "from": "q",
+      "to": "pr"
+     },
+     {
+      "from": "pr",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "ro"
+     },
+     {
+      "from": "ro",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "mini-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/mini-jev-architecture.svg",
+   "source_url": "https://huggingface.co/samatv256/mini-Jev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "samatv256/mini-Jev model card (summary and Use sections: Qwen3-0.6B backbone with PEFT/LoRA adapter and compact decision head, permutation-equivariant candidate scoring, finite-set probabilities) and config.json (pooler mean, projection_dim 256, set_layers 2, set_heads 4, NF4 quantization)",
+    "width": 1700,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Question + type\n+ candidate actions\n(finite set)",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "br",
+      "label": "One branch per option\nstate, question, type,\noption text",
+      "x": 270,
+      "y": 190,
+      "w": 210,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3-0.6B\nNF4 4-bit + LoRA\nadapter",
+      "x": 530,
+      "y": 180,
+      "w": 210,
+      "h": 170,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "Qwen3-0.6B (NF4)",
+       "LoRA adapter"
+      ]
+     },
+     {
+      "id": "pool",
+      "label": "Mean pooling\nprojection to 256\none vector per option",
+      "x": 790,
+      "y": 200,
+      "w": 190,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "head",
+      "label": "Set head\n2 layers, 4 heads\npermutation-equivariant",
+      "x": 1030,
+      "y": 190,
+      "w": 210,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Softmax over\nthe option set",
+      "x": 1290,
+      "y": 210,
+      "w": 180,
+      "h": 110,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Probability per\ncandidate",
+      "x": 1520,
+      "y": 215,
+      "w": 150,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "br"
+     },
+     {
+      "from": "q",
+      "to": "br"
+     },
+     {
+      "from": "br",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "pool"
+     },
+     {
+      "from": "pool",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "minicpm5-2b-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/minicpm5-2b-jev-architecture.svg",
+   "source_url": "https://huggingface.co/ytbai/MiniCPM5-2B-Jev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "ytbai/MiniCPM5-2B-Jev model card, section Model Architecture (native lm_head letter readout, prompt format ending in 'Answer: (', 255 option letters, prior offsets, per-type temperatures, shared-prefix KV-cache branching) and the yuting-ai/minicpm5-2b-jev README section 2; adapter_config.json and checkpoint_meta.json (LoRA r=16, head_dim 256)",
+    "width": 1750,
+    "height": 600,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\nshared context\ndocument",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 100,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed questions\nchoice / noul / score\n+ options",
+      "x": 30,
+      "y": 310,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "pr",
+      "label": "Prompt per question\nQuestion: [type] ...\n(A) option ... (B) ...\nAnswer: (",
+      "x": 270,
+      "y": 195,
+      "w": 220,
+      "h": 160,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "MiniCPM5-2B + LoRA\nr=16, 42 layers\nstate prefix cached,\nquestion branches",
+      "x": 540,
+      "y": 170,
+      "w": 240,
+      "h": 190,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "MiniCPM5-2B trunk",
+       "LoRA on all layers"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Hidden state at the\nfinal '(' token\nRMSNorm",
+      "x": 830,
+      "y": 210,
+      "w": 180,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ro",
+      "label": "LetterReadoutHead\n255 option-letter rows\ninit. from lm_head",
+      "x": 1060,
+      "y": 200,
+      "w": 200,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Prior debiasing,\nper-type temperature,\nsoftmax over K options",
+      "x": 1310,
+      "y": 195,
+      "w": 200,
+      "h": 160,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Calibrated\nprobabilities",
+      "x": 1560,
+      "y": 215,
+      "w": 130,
+      "h": 120,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "pr"
+     },
+     {
+      "from": "q",
+      "to": "pr"
+     },
+     {
+      "from": "pr",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "ro"
+     },
+     {
+      "from": "ro",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "neohorse-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/neohorse-jev-architecture.svg",
+   "source_url": "https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "TokenRhythm/NeoHorse-Jev-4B model card (Introduction, Decision Types, Model details) and DEPLOYMENT.md (bundle contents: unified multimodal backbone, separate pointer_head.safetensors, 2,048-token state, 16 questions, single image); config.json (head_dim 256, hybrid backbone, option_isolation false); bundled neohorse_decision runtime source (decide token and option end tokens read by the pointer head)",
+    "width": 1750,
+    "height": 600,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext, optionally\none image",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nChoice / Noul / Score\n+ candidates or levels",
+      "x": 30,
+      "y": 310,
+      "w": 190,
+      "h": 120,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "seq",
+      "label": "One prefill sequence\nstate, instruction,\noption spans, decide token",
+      "x": 270,
+      "y": 200,
+      "w": 210,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "NeoHorse-1-4B backbone\ncausal, hybrid Qwen3.5\nvision encoder + merger\nno LM head",
+      "x": 530,
+      "y": 170,
+      "w": 250,
+      "h": 190,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "Language model (hybrid)",
+       "Vision encoder + merger"
+      ]
+     },
+     {
+      "id": "hs",
+      "label": "Hidden state at the\ndecide token and at\neach option end token",
+      "x": 830,
+      "y": 205,
+      "w": 200,
+      "h": 140,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "ph",
+      "label": "Pointer head\nseparate FP32 weights\ndimension 256",
+      "x": 1080,
+      "y": 200,
+      "w": 210,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Softmax over options\nChoice distribution,\nNoul P(true),\nScore expectation",
+      "x": 1340,
+      "y": 190,
+      "w": 210,
+      "h": 160,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1600,
+      "y": 215,
+      "w": 120,
+      "h": 120,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "seq"
+     },
+     {
+      "from": "q",
+      "to": "seq"
+     },
+     {
+      "from": "seq",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "hs"
+     },
+     {
+      "from": "hs",
+      "to": "ph"
+     },
+     {
+      "from": "ph",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "open-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/open-jev-architecture.svg",
+   "source_url": "https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "ZefanCai/Open-Jev-27B-v1.1 and Open-Jev-9B model cards (sections intro, training; LoRA adapter on the text backbone, scalar decision head, one scalar score per candidate, saved temperature, /v1/systemone request, 4,096 tokens per candidate)",
+    "width": 1570,
+    "height": 500,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 110,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nnoul / choice / score\n+ candidates",
+      "x": 30,
+      "y": 270,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "rows",
+      "label": "One row per candidate:\nstate + question +\ncandidate (<= 4,096 tokens)",
+      "x": 270,
+      "y": 170,
+      "w": 230,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen text backbone\n2B / 9B / 27B\n+ rank-8 LoRA",
+      "x": 550,
+      "y": 140,
+      "w": 230,
+      "h": 210,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sh",
+      "label": "Scalar decision head\none score per candidate",
+      "x": 830,
+      "y": 180,
+      "w": 220,
+      "h": 130,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "t",
+      "label": "Saved temperature\nprobabilities over\ncandidates / levels",
+      "x": 1100,
+      "y": 180,
+      "w": 200,
+      "h": 130,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "o",
+      "label": "Typed answers\nwith probabilities",
+      "x": 1350,
+      "y": 190,
+      "w": 170,
+      "h": 110,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "rows"
+     },
+     {
+      "from": "q",
+      "to": "rows"
+     },
+     {
+      "from": "rows",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "sh"
+     },
+     {
+      "from": "sh",
+      "to": "t"
+     },
+     {
+      "from": "t",
+      "to": "o"
+     }
+    ]
+   }
+  },
+  "openthai-systemone": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/openthai-systemone-architecture.svg",
+   "source_url": "https://huggingface.co/iapp/OpenThai-SystemOne",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "iapp/OpenThai-SystemOne model card, section How it works (Qwen3.5-0.8B-Base text tower, Thai continued pretraining, 256-way slot head at the answer token, option control tokens, masked slots, abstain slot 255, calibration); config.json n_slots 256 and abstain_slot 255",
+    "width": 1600,
+    "height": 500,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext or JSON",
+      "x": 30,
+      "y": 110,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed questions\nchoice / score / noul\n+ options (<= 255)",
+      "x": 30,
+      "y": 270,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "seq",
+      "label": "Sequence with option\ncontrol tokens and\nanswer token",
+      "x": 270,
+      "y": 170,
+      "w": 230,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-0.8B text tower\n24 layers, Thai\ncontinued pretraining",
+      "x": 550,
+      "y": 140,
+      "w": 240,
+      "h": 210,
+      "kind": "model",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sl",
+      "label": "Hidden state at the\nanswer token",
+      "x": 840,
+      "y": 200,
+      "w": 190,
+      "h": 100,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "hd",
+      "label": "256-way slot head\nmasked beyond option count\nslot 255 = abstain",
+      "x": 1080,
+      "y": 175,
+      "w": 230,
+      "h": 140,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "o",
+      "label": "Softmax + temperature\nprobabilities over\noptions",
+      "x": 1360,
+      "y": 185,
+      "w": 190,
+      "h": 120,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "seq"
+     },
+     {
+      "from": "q",
+      "to": "seq"
+     },
+     {
+      "from": "seq",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "sl"
+     },
+     {
+      "from": "sl",
+      "to": "hd"
+     },
+     {
+      "from": "hd",
+      "to": "o"
+     }
+    ]
+   }
+  },
+  "pngwn-system-one-scorer": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/pngwn-system-one-scorer-architecture.svg",
+   "source_url": "https://huggingface.co/pngwn/system-one-qwen3.5-4b-scorer",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "pngwn/system-one-qwen3.5-4b-scorer model card (summary, Calibration is the point, Training: LoRA r=16 over all linear projections plus a new scalar score head) and the released system_one.py (sequence-classification head pooling the last non-pad token, one sequence per option, per-question softmax, temperature fitted on validation)",
+    "width": 1650,
+    "height": 560,
+    "nodes": [
+     {
+      "id": "st",
+      "label": "State\ntext",
+      "x": 30,
+      "y": 130,
+      "w": 190,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "q",
+      "label": "Typed question\nyes/no, choice, score\n+ options",
+      "x": 30,
+      "y": 290,
+      "w": 190,
+      "h": 110,
+      "kind": "input",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "seqs",
+      "label": "One sequence per option\n(state, question, option)\noption kept at the end",
+      "x": 270,
+      "y": 190,
+      "w": 220,
+      "h": 150,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-4B-Base\n+ LoRA r=16\non all linear layers",
+      "x": 540,
+      "y": 170,
+      "w": 220,
+      "h": 190,
+      "kind": "model",
+      "visual": "stack",
+      "font_size": 14,
+      "layers": [
+       "Qwen3.5-4B-Base trunk",
+       "LoRA adapters r=16"
+      ]
+     },
+     {
+      "id": "pool",
+      "label": "Last non-pad token\nhidden state",
+      "x": 810,
+      "y": 200,
+      "w": 180,
+      "h": 130,
+      "kind": "latent",
+      "visual": "tokens",
+      "font_size": 14
+     },
+     {
+      "id": "head",
+      "label": "Scalar score head\n(new, sequence\nclassification, 1 output)",
+      "x": 1040,
+      "y": 190,
+      "w": 200,
+      "h": 150,
+      "kind": "head",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "sm",
+      "label": "Scores grouped per\nquestion, temperature\nscaling, softmax",
+      "x": 1290,
+      "y": 190,
+      "w": 200,
+      "h": 150,
+      "kind": "calibration",
+      "visual": "plain",
+      "font_size": 14
+     },
+     {
+      "id": "out",
+      "label": "Distribution\nover the\nsupplied options",
+      "x": 1530,
+      "y": 215,
+      "w": 100,
+      "h": 110,
+      "kind": "output",
+      "visual": "plain",
+      "font_size": 14
+     }
+    ],
+    "edges": [
+     {
+      "from": "st",
+      "to": "seqs"
+     },
+     {
+      "from": "q",
+      "to": "seqs"
+     },
+     {
+      "from": "seqs",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "pool"
+     },
+     {
+      "from": "pool",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
       "to": "out"
      }
     ]
