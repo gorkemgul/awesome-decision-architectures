@@ -585,7 +585,7 @@
    "source_url": "https://arxiv.org/abs/2609.36965",
    "origin_url": "https://arxiv.org/pdf/2609.36965v1",
    "locator": "Figure 4 (PDF p. 7)",
-   "sha256": "a6ec371a4f04f01ff9f8b25cc195a5004b21e3244aa75eab52cca5ddfed8dc61"
+   "sha256": "192ea736c82fa723b1a3dabf48a3d0901d4e58e025fdb96dd58a612164a2fd20"
   },
   "ci-decision": {
    "kind": "source-figure",
@@ -2687,7 +2687,7 @@
    "source_url": "https://arxiv.org/abs/2610.22066",
    "origin_url": "https://arxiv.org/pdf/2610.22066v2",
    "locator": "Figure 2 (PDF p. 4)",
-   "sha256": "e08f945431c29cf01d5e05852767326b3d820c3eb6faea09210b0b831905166f"
+   "sha256": "b42be8edf5509859ae2c94a1b76c704a6bf90d990cec3ea3fa5c3648593fd589"
   },
   "qwen-audio-jev": {
    "kind": "source-figure",
@@ -2923,7 +2923,7 @@
    "source_url": "https://arxiv.org/abs/2609.25845",
    "origin_url": "https://arxiv.org/pdf/2609.25845",
    "locator": "Figure 1 (PDF p. 2)",
-   "sha256": "6f53277e130db5aba1eb4721e04be4fa7794da4b5b131ad9b1094db0bab0d6ed"
+   "sha256": "7e315a2f46f8c20530de741c2797aae15de15e68e23835b5e8aa266efa3abc5c"
   },
   "w1-jev": {
    "kind": "architecture-diagram",
