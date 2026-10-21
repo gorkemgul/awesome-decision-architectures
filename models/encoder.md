@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**5 models · Reviewed 2026-10-21**
+**12 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,15 +17,97 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
+| [ASOM](#asom) | 2026-10-14 | T, A → noul, choice, score | custom |
+| [Bongard](#bongard) | 2026-09-30 | T, I → noul, choice, score | systemone |
+| [Chinese-Jev](#chinese-jev) | 2026-09-29 | T → noul, choice, score | custom |
 | [d1-omni-600M](#d1-omni) | 2026-10-07 | T, I, A → noul, choice, score | custom |
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | — | T → noul, choice, score | custom |
+| [LAVOIR](#lavoir) | 2026-09-25 | T → choice | custom |
 | [Laya](#laya) | — | T → noul, choice, score | systemone |
+| [MetaEncoder](#metaencoder) | 2026-10-08 | T, I, V → choice | custom |
 | [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | — | T → noul, choice, score | systemone |
+| [Narrow Decision Models](#ndm) | 2026-10-18 | T → noul, choice, score | custom |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | — | T → noul, choice, score | custom |
+| [Verdict](#verdict) | 2026-10-14 | T → noul, choice, score | custom |
 
 </details>
 
 ## Architectures
+
+<a id="asom"></a>
+
+### ASOM
+
+Frozen Whisper-large-v3 audio and Qwen2.5-1.5B criterion-text encoders feed a trained cross-modal reader that projects cached criterion and pooled audio representations, scores all criteria in one matrix product, and softmaxes within each typed question.
+
+ASOM (Audio System One Model) is a speech decision model whose option texts become criteria and whose audio clip is scored against them by a small trained reader. It accepts a clip and typed choice, score, or yes/no questions, returning a distribution per question without generating text. The paper trains the reader on listener-vote distributions for speech emotion and evaluates transfer to changed labels, question wordings, unseen emotion words, and unseen corpora.
+
+[Paper](https://arxiv.org/abs/2610.22401) · GitHub: no author-linked repository found
+
+![ASOM — Figure 2 (PDF p. 2)](../assets/architectures/asom.png)
+
+*Figure 2 (PDF p. 2) · [Source](https://arxiv.org/abs/2610.22401)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, A → noul, choice, score · **Interaction:** custom
+
+The audio and text encoders remain frozen; only the 6.2M-parameter reader is trained. Criterion representations can be cached across requests, and the paper uses a fixed temperature of 8 plus a learned criterion-only bias.
+
+**Variants:** ASOM; ASOM + transcript.
+
+</details>
+
+<a id="bongard"></a>
+
+### Bongard
+
+A T5Gemma 2 4B-4B encoder-decoder whose bidirectional encoder reads a state once, followed by one causal decoder branch per typed question and a shared judgment head over that question's candidates.
+
+Bongard is AgentBull's open System One model for direct probabilistic judgment. A request supplies a text or JSON state, optional images, and typed questions; the encoder shares a single state representation across questions, while isolated decoder branches and a trained judgment head produce a distribution over each question's candidates without generated answer text. Its interface supports Choice, Noul, and Score and follows TypeSafe's System One API. The technical report describes three full-model post-training stages: supervised judgments, representation alignment over semantic relations, and outcome learning from sandbox rollouts and exact oracles.
+
+[Paper](https://arxiv.org/abs/2609.39111) · [GitHub](https://github.com/AgentBull/bongard)
+
+![Bongard — Figure 1 (PDF p. 2)](../assets/architectures/bongard.png)
+
+*Figure 1 (PDF p. 2) · [Source](https://arxiv.org/abs/2609.39111)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+The technical report describes 7.09B trainable parameters and reports 78.05% accuracy over 23,900 DecisionBench decisions, 36 ms median latency for short requests on an RTX PRO 6000, and 221 ms for 32 questions about one state; these are the authors' evaluations. The paper links the runtime/server repository and the Hugging Face weights, whose use is under the Gemma terms.
+
+**Variants:** bongard-mini.
+
+</details>
+
+<a id="chinese-jev"></a>
+
+### Chinese-Jev
+
+mmBERT-base encoder jointly processes the serialized type, instruction, candidates, and context; a learned type embedding, two-layer decision Transformer, and shared candidate MLP produce a one-pass softmax over each candidate set.
+
+Chinese-Jev is a Chinese-language System One family trained first on a general 10-million-decision corpus and then independently specialized for medicine, law, and finance. Its encoder-only architecture handles choice, yes/no, and ordinal-score decisions through one type-conditioned candidate scorer, returning all candidate probabilities in one forward pass. The paper also introduces CJ-Bench and documents a browser-based INT8 deployment.
+
+[Paper](https://arxiv.org/abs/2609.36965) · GitHub: no author-linked repository found
+
+![Chinese-Jev — Figure 4 (PDF p. 7)](../assets/architectures/chinese-jev.png)
+
+*Figure 4 (PDF p. 7) · [Source](https://arxiv.org/abs/2609.36965)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+The model is initialized from Laya Multilingual's mmBERT-base encoder and decision head, then fine-tuned with a two-layer decision Transformer and shared scorer. The paper describes model and data release as future work and links a project page, but no author-linked GitHub repository.
+
+**Variants:** Chinese-Jev General; Chinese-Jev Medical; Chinese-Jev Legal; Chinese-Jev Financial.
+
+</details>
 
 <a id="d1-omni"></a>
 
@@ -77,6 +159,29 @@ EmbeddingGemma 2 typed decisions is a fine-tune of google/embeddinggemma-2 by mr
 
 </details>
 
+<a id="lavoir"></a>
+
+### LAVOIR
+
+A bidirectional Laya-derived encoder that reads option markers and a second block of missing-information slot markers; an option scorer returns choice probabilities while a small value-of-information head reads every slot in the same forward pass.
+
+LAVOIR (Laya with Value-Of-Information Routing) is a typed decision encoder for deciding whether, and what, to ask when a state lacks information. It adds slot markers after the candidate options in a shared input sequence. The encoder scores the options and a separate head predicts the expected improvement in the probability of the correct decision from asking each slot; a Gini-impurity cap bounds that predicted value. When the best value exceeds the declared question cost, the system asks the slot's template question; otherwise it decides or hands off. The paper trains the value head from rule-defined profiles and evaluates both the single-pass decisions and the resulting question policy.
+
+[Paper](https://arxiv.org/abs/2609.30706) · [GitHub](https://github.com/moganai/lavoir)
+
+![LAVOIR — Figure 3 (PDF p. 4)](../assets/architectures/lavoir.png)
+
+*Figure 3 (PDF p. 4) · [Source](https://arxiv.org/abs/2609.30706)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → choice · **Interaction:** custom
+
+Paper results are the authors' controlled schemas and real ABCD/SGD conversations: on the reported seen schemas its question-policy AUC is 0.799 versus 0.797 for the greedy oracle, and at at most 0.5 questions per conversation it reports a 14.1-point gain over never asking. The paper describes a 31 ms median decision on a GH200. The code repository is linked in the paper; the final fitted model is on Hugging Face under CC BY-NC 4.0, while the general single-turn mixture is not redistributed. The paper reports that its controlled model collapsed on its yes/no benchmarks, so this card lists only the documented choice behavior.
+
+</details>
+
 <a id="laya"></a>
 
 ### Laya
@@ -101,6 +206,31 @@ Card limits: the root checkpoint reads 512 tokens (head budget 192), and options
 **License:** weights: apache-2.0.
 
 **Variants:** laya-multilingual (mmBERT-base encoder, 100+ languages, 1,024-token default context, up to 8,192 with max_len); laya-typed-decisions (ModernBERT-large, fine-tuned on the typed-decisions workflows, 1,024-token context).
+
+</details>
+
+<a id="metaencoder"></a>
+
+### MetaEncoder
+
+Muse-Glimmer 30B multimodal causal decoder repurposed as a bi-encoder: normalized final-token representations independently encode a request and each candidate, and cosine similarities divided by a temperature are softmaxed across the candidate set.
+
+MetaEncoder is a general-purpose multimodal instruction-following bi-encoder for closed-set decisions and open-set retrieval. A request written in natural language may contain text, images or video, while candidates are separately encoded by the same network; their normalized embeddings are compared by cosine similarity to produce a probability distribution. For small closed sets, the options can additionally be listed in the request. The paper evaluates it on 11 benchmark suites spanning 190 multimodal decision, understanding and retrieval tasks.
+
+[Paper](https://arxiv.org/abs/2610.11316) · [Model card](https://huggingface.co/facebook/meta-encoder) · [GitHub](https://github.com/facebook/meta-encoder-eval)
+
+![MetaEncoder — Input/output diagram](../assets/architectures/metaencoder.svg)
+
+*Input/output diagram · [Source](https://arxiv.org/abs/2610.11316)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → choice · **Interaction:** custom
+
+The paper fine-tunes Muse-Glimmer 30B with unidirectional contrastive learning. Request and candidate embeddings can be cached independently; candidates scale from small closed sets to indexed open sets. Its paper links both the Hugging Face model and the evaluation repository.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 </details>
 
@@ -129,6 +259,29 @@ modernbert-ja-310m-jev is an unofficial, Japanese-first typed-decision model by 
 
 </details>
 
+<a id="ndm"></a>
+
+### Narrow Decision Models
+
+A bidirectional encoder reads a state, typed questions and option blocks under a prefix-tree block mask with logical positions; marker-token heads, a set head and a relative scorer produce per-question probabilities.
+
+Narrow Decision Models (NDMs) are organization-specific typed decision systems introduced for local deployment rather than a general hosted model. The paper's NDM-Block encodes a state, each question and its options as a prefix tree, masks unrelated branches, and uses typed readout heads to return Choice, Score and Noul probabilities. Its design makes option ordering and unrelated questions structurally irrelevant to a question's output; the paper reports trained synthetic and legal-routing instances, while reserving fuller real-data evaluation for companion work.
+
+[Paper](https://arxiv.org/abs/2610.25553) · GitHub: no author-linked repository found
+
+![Narrow Decision Models — Figure 1 (PDF p. 5)](../assets/architectures/ndm.png)
+
+*Figure 1 (PDF p. 5) · [Source](https://arxiv.org/abs/2610.25553)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+The paper describes a ModernBERT-family bidirectional encoder, a frozen embedding table plus marker offsets, logical RoPE positions, and a set head over question/option markers. It reports a minimal trained validation on public and synthetic data and 91% agreement with a production LLM classifier on held-out legal documents; the latter real-data evaluation is explicitly incomplete. No author-linked repository was identified in the paper.
+
+</details>
+
 <a id="open-jev-deberta"></a>
 
 ### open-jev-deberta-v3-large
@@ -151,5 +304,30 @@ open-jev-deberta-v3-large is an independent, open reproduction of the shape of T
 74 likes on 2026-10-21; no paper (the card points to the kotoba-lang/typed-decisions GitHub repository and ADRs, which were not read in full). Context is 512 tokens with the state cut to 256 tokens, English only, three public domains (banking support, movie reviews, Wikipedia yes/no). Score is the expected level index and noul is the probability of yes. Card measurements: Brier 0.213 and ECE 0.022 in-domain, Brier 0.399 and ECE 0.035 on out-of-domain questions; three seeds give 0.847 +/- 0.005 in-domain and 0.678 +/- 0.012 out-of-domain; unseen ordered scales are the weakest. A post-hoc temperature (1.05 in open_jev_config.json) is fitted on a validation split. The card states a fresh marker-token head does not learn and the span head does, and that the repository README compares against ModernBERT and a LoRA-tuned LLaDA-MoE-7B-A1B; those comparisons were not reviewed here. Calls are Python (OpenJev.decide) from the typed_decisions package shipped in the repository, not a documented HTTP endpoint. The card reports 28 ms for 10 questions on an H100 and 1.8 s for 4 questions on CPU.
 
 **License:** code: Apache License, Version 2.0; weights: apache-2.0.
+
+</details>
+
+<a id="verdict"></a>
+
+### Verdict
+
+ModernBERT bidirectional encoder with a structured attention mask that encodes the state once and packs isolated typed-question blocks; option-marker states plus question-type embeddings feed a two-layer MLP and a per-question softmax.
+
+Verdict-MQ is an open typed-decision encoder designed to answer several independent questions about one state in a single pass. Its attention mask keeps state tokens independent of questions, prevents question blocks from seeing one another, and gives each option a shared position scheme so the intended option-order invariance is structural. A two-layer readout scores option-marker states for choice, noul and score questions. The paper evaluates the 395M model on Typed Decisions and additional reading-comprehension tasks.
+
+[Paper](https://arxiv.org/abs/2610.20778) · GitHub: no author-linked repository found
+
+![Verdict — Figure 1 (PDF p. 3)](../assets/architectures/verdict.png)
+
+*Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.20778)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+The paper initializes Verdict-MQ from ModernBERT and reports a 395M model. It packs all question blocks after the state, while each block attends only to the state and itself; an optional position-free option mixer can compare the options of one question. No code repository link was established from the reviewed paper.
+
+**Variants:** Verdict-MQ (packed multi-question encoder); Verdict-CE (per-question cross-encoder control).
 
 </details>

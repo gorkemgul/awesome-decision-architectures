@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**13 models · Reviewed 2026-10-21**
+**22 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -20,16 +20,25 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [AgentJev](#agentjev) | — | T → noul, choice, score | custom |
 | [AutoTrust JEV](#autotrust-jev) | — | T, I → noul, choice, score | custom |
 | [AutoTrust JEV-35B](#autotrust-jev-35b) | — | T, I → noul, choice, score | custom |
+| [CI-Decision](#ci-decision) | 2026-10-01 | T → choice | custom |
+| [FunDM](#fundm) | 2026-10-12 | T → choice | custom |
 | [GEV-26B-Decide](#gev-26b-decide) | — | T, I → noul, choice, score | custom |
 | [Jev-Omni](#jev-omni) | — | T, I, A, V → noul, choice, score | custom |
 | [Jeva](#jeva) | 2026-10-13 | T → noul, choice, score | custom |
 | [Kev](#kev) | — | T → noul, choice, score | systemone |
+| [LEV (Looped)](#looped-lev) | 2026-10-14 | T → choice | custom |
 | [mini-Jev](#mini-jev) | — | T → noul, choice, score | custom |
+| [MJev-Spatial](#mjev-spatial) | 2026-10-15 | T, I → choice, score | custom |
 | [NeoHorse-Jev](#neohorse-jev) | — | T, I → noul, choice, score | systemone |
 | [Open-Jev](#open-jev) | — | T → noul, choice, score | systemone |
 | [OpenThai-SystemOne](#openthai-systemone) | 2026-09-20 | T → noul, choice, score | systemone |
+| [Prism-1](#prism-1) | 2026-10-15 | T → choice | custom |
+| [Qwen-Audio-Jev](#qwen-audio-jev) | 2026-10-15 | T, A → noul, choice, score | custom |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | — | T → noul, choice, score | custom |
 | [tau-4b](#tau-4b) | — | T → noul, choice, score | systemone |
+| [ufakzeka-karar](#ufakzeka-karar) | 2026-10-05 | T → noul, choice, score | custom |
+| [UniJev](#unijev) | 2026-10-19 | T, I, V → choice | custom |
+| [VideoJev](#videojev) | 2026-10-13 | T, V → noul, choice | custom |
 
 </details>
 
@@ -113,6 +122,56 @@ JEV-35B is AutoTrust AI's decision-only open-weights model on Qwen3.5-35B-A3B (3
 **License:** weights: apache-2.0.
 
 **Variants:** JEV-35B-NVFP4 (routed experts in NVFP4; the card reports 25.6 GB download, Decision Index 0.3 public 59.18 against 59.73 for bf16, 96.6 percent of answers identical to bf16).
+
+</details>
+
+<a id="ci-decision"></a>
+
+### CI-Decision
+
+A decoder decision head isolates candidate blocks behind a shared causal prefix and resets their positions, then applies a candidate softmax so each candidate score cannot use other candidates' tokens.
+
+CI-Decision is the candidate-independent block-causal decision architecture studied across Gemma 3 and Qwen3 backbones. Its mask preserves causal computation within the prefix and each candidate but blocks cross-candidate attention, while equal candidate positions remove serialization-order features. The paper links code and a released Qwen3-4B CI decision checkpoint.
+
+[Paper](https://arxiv.org/abs/2610.01601) · [GitHub](https://github.com/guyAmit/ci-decision-models)
+
+![CI-Decision — Figure 1](../assets/architectures/ci-decision.png)
+
+*Figure 1 · [Source](https://arxiv.org/abs/2610.01601)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → choice · **Interaction:** custom
+
+The paper reports lower permutation flip rates without a systematic quality penalty in matched causal-versus-CI runs, and releases a Qwen3-4B artifact trained on 250,000 decision examples. The paper links guyAmit/ci-decision-models and its Hugging Face artifact.
+
+**Variants:** Qwen3-4B CI Decision 4096 proof-of-concept.
+
+</details>
+
+<a id="fundm"></a>
+
+### FunDM
+
+A frozen Qwen3-8B causal decoder stopped at layer 24, with learned projections of the contextual option states and answer state into a dot-product choice head; the +1T variant adds one bidirectional transformer layer to that head.
+
+FunDM is a label-free choice decision model distilled from the answer probabilities of a frozen language model. It places the question and all options in one causal prompt, stops Qwen3-8B after 24 of 36 layers, and uses learned option-key and answer-query projections to softmax over the supplied options. The primary FunDM head and the FunDM+1T head are trained with KL divergence to the frozen full model's renormalized option-letter probabilities, not correct-answer labels. The paper also trains analogous heads for selecting coding-agent runs and releases the code.
+
+[Paper](https://arxiv.org/abs/2610.17175) · [GitHub](https://github.com/Ujjawal-K-Panchal/FunDM)
+
+![FunDM — Figure 1 (PDF p. 3)](../assets/architectures/fundm.png)
+
+*Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.17175)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → choice · **Interaction:** custom
+
+The paper reports authors' eight-benchmark mean accuracies of 0.747 for FunDM and 0.750 for FunDM+1T versus 0.757 for the 36-layer teacher, with 1.56–1.57 times batched vLLM throughput and about one-third lower peak allocator memory on its MMLU-Pro protocol. The reported heads have 1.05M and 5.38M trainable parameters respectively. The paper links the author repository; no license is asserted here because it was not established from the reviewed paper.
+
+**Variants:** FunDM; FunDM+1T.
 
 </details>
 
@@ -220,6 +279,29 @@ Kev is Jared Palmer's family of small System One decision models that you can tr
 
 </details>
 
+<a id="looped-lev"></a>
+
+### LEV (Looped)
+
+A natively looped decoder reruns its shared layer stack over one packed decision request, with a shared pointer head reading option and decide positions after every loop step and a learned stopper selecting depth.
+
+LEV is a looped decision-model family that adds compute by rerunning layers instead of generating reasoning tokens. It trains all loop depths jointly so the same checkpoint can return a choice distribution after any step, while a lightweight stopper chooses an on-demand depth using agreement with the deepest readout. The paper releases code and model collection links and evaluates three looped backbones on JevBench and held-out panels.
+
+[Paper](https://arxiv.org/abs/2610.20951) · [GitHub](https://github.com/OpenLAIR/lev)
+
+![LEV (Looped) — Figure 3 (PDF p. 4)](../assets/architectures/looped-lev.png)
+
+*Figure 3 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.20951)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → choice · **Interaction:** custom
+
+The paper reports that a 2.6B LEV rises from 63.2% at depth one to 76.2% at depth four on JevBench, and that on-demand stopping saves 15–24% computation for under one accuracy point. The paper links the OpenLAIR/lev repository and a Hugging Face model collection.
+
+</details>
+
 <a id="mini-jev"></a>
 
 ### mini-Jev
@@ -244,6 +326,29 @@ mini-Jev is a 0.6B agentic decision model from samatv256 that is specialized for
 **License:** code: apache-2.0; weights: apache-2.0.
 
 **Variants:** step-010626 (current, adapter plus decision head); previous v1 baseline (root model.safetensors, revision 02acc03).
+
+</details>
+
+<a id="mjev-spatial"></a>
+
+### MJev-Spatial
+
+A Qwen3.5-4B vision-language decoder that scores each contextual candidate through the backbone's reused final-layer query/key projections, with shared candidate classification at every option, numeric-bin, and image-region refinement stage.
+
+MJev-Spatial is a multimodal System One model for direct spatial decisions. It treats supplied answer options as candidates and converts numerical values and image locations to coarse-to-fine candidate bins or regions. The final-layer query and key projections of a Qwen3.5-4B backbone score the contextual candidate content without an added parameterized decision head. Each classification stage returns a distribution in one forward pass; a deterministic controller constructs later refinement candidates from earlier selections. The paper jointly trains the stages across 12.3 million spatial question-answer pairs and evaluates option selection, numerical estimation, and pointing on twelve benchmarks.
+
+[Paper](https://arxiv.org/abs/2610.22276) · [GitHub](https://github.com/Fr0zenCrane/MJev-Spatial)
+
+![MJev-Spatial — Figure 3](../assets/architectures/mjev-spatial.png)
+
+*Figure 3 · [Source](https://arxiv.org/abs/2610.22276)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → choice, score · **Interaction:** custom
+
+The paper reports an authors' overall score of 65.64% across its twelve benchmarks, first place on seven, and a 160.6 ms mean batch-one query latency under its timing protocol. It links the author code repository. The classifier's numeric bins and image regions are recorded as score and choice outputs; it does not document a Noul interface.
 
 </details>
 
@@ -326,6 +431,52 @@ OpenThai-SystemOne is an open Thai and English System One decision model from iA
 
 </details>
 
+<a id="prism-1"></a>
+
+### Prism-1
+
+A LoRA-tuned causal decoder reads each option in a same-position block that can attend only to shared context and itself, then softmaxes a learned last-token score across option blocks.
+
+Prism-1 is a single-pass decision readout designed to satisfy order invariance and Luce's choice axiom by construction. It packs the shared context once and isolates same-position option blocks, so an option score cannot depend on sibling options; a softmax over the block scores produces the choice distribution. The paper trains and evaluates the readout on Qwen3-8B and Gemma 4 12B across five decision benchmarks.
+
+[Paper](https://arxiv.org/abs/2610.22066) · GitHub: no author-linked repository found
+
+![Prism-1 — Figure 2 (PDF p. 4)](../assets/architectures/prism-1.png)
+
+*Figure 2 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.22066)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → choice · **Interaction:** custom
+
+The score is log P(yes | context, option) minus log P(no | context, option), read at each option block's last token. The paper reports no answer changes under shuffling and no probability movement among original options after an irrelevant option is added. No author-linked repository or released Prism-1 checkpoint was identified in the paper.
+
+</details>
+
+<a id="qwen-audio-jev"></a>
+
+### Qwen-Audio-Jev
+
+Qwen-Audio-3.1-ASR-Flash-Next audio encoder, adaptor and MoE decoder whose final pre-answer hidden state feeds a shared Jev decision head with masked candidate, binary and ordered-score affine readouts.
+
+Qwen-Audio-Jev is a question-conditioned audio decision model that turns an audio clip, natural-language question and answer specification into a choice distribution, binary probability, or ordered score without autoregressive answer generation. It retains the Qwen-Audio audio encoder, audio-to-language adaptor and decoder, then reads the final prefix state through its dedicated typed-decision head. The paper trains the unified model across heterogeneous labelled audio tasks and reports evaluation across 18 configurations.
+
+[Paper](https://arxiv.org/abs/2610.21614) · GitHub: no author-linked repository found
+
+![Qwen-Audio-Jev — Figure 1 (PDF p. 4)](../assets/architectures/qwen-audio-jev.png)
+
+*Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.21614)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, A → noul, choice, score · **Interaction:** custom
+
+The experiment checkpoint uses a 40-layer MoE language decoder with a 2,048-wide hidden state. Choice supports 2 to 64 supplied candidates through a masked softmax; noul uses a sigmoid; score supports 2 to 10 ordered levels and returns their expected rating. The paper describes SFT followed by an RLCD stage; no repository link was established from the reviewed paper.
+
+</details>
+
 <a id="pngwn-system-one-scorer"></a>
 
 ### System One scorer (pngwn)
@@ -375,5 +526,80 @@ tau-4b is a Turkish-first, also English, System One decision model published on 
 Card states a base of Qwen/Qwen3.5-4B-Base, continued pre-training on mostly Turkish text (released separately as cisimcik/cisimcik-base), then joint decision tuning and calibration on typed questions built from labelled Turkish and English classification data plus long states. Control tokens are separate learned embeddings, and user text is tokenized with special tokens disabled. Loaded with trust_remote_code through transformers. Benchmarks on the card are self-reported and compare against Jev and Laya; tested up to 64k tokens. The card's file list names ordinary model weights and custom code, no separate variants.
 
 **License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
+<a id="ufakzeka-karar"></a>
+
+### ufakzeka-karar
+
+A 182M Turkish causal decoder gives every option an isolated same-position prefix branch, mean-pools each branch, scores it with a linear head and softmaxes across options.
+
+ufakzeka-karar is ufak AI's open Turkish typed-decision model. It accepts Turkish text and Choice, Score or yes/no questions, returns temperature-scaled option probabilities without generation, and uses isolated shared-position option branches for order-invariant scoring. The paper reports CPU measurements, calibration analysis and HakemBench results, and links both the release and the project repository.
+
+[Paper](https://arxiv.org/abs/2610.06744) · [GitHub](https://github.com/ufakai/ufakzeka-karar)
+
+![ufakzeka-karar — Input/output diagram](../assets/architectures/ufakzeka-karar.svg)
+
+*Input/output diagram · [Source](https://github.com/ufakai/ufakzeka-karar)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+Built on ufakzeka-1-base with 24 layers and hidden size 768. The released model supports up to ten options per pass; the paper says larger lists are split without changing logits. Its reported final-run evaluation was shaped by earlier reads of the full test set, which the paper explicitly discloses. The paper links ufakai/ufakzeka-karar.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+</details>
+
+<a id="unijev"></a>
+
+### UniJev
+
+Qwen3.5 multimodal backbone with a shared candidate-scoring decision head: projected candidate-end and decision-marker states are scored by scaled inner product and softmaxed in one pass.
+
+UniJev is a trimodal System One decision model for text, image, and video requests. It scores the supplied candidates with one shared head over a Qwen3.5 multimodal backbone, then applies CORA, a supervised confidence-alignment stage that moves prediction confidence toward the empirical accuracy of its confidence bin. The paper evaluates 2B and 9B models across all three modalities and releases the code.
+
+[Paper](https://arxiv.org/abs/2610.25784) · [GitHub](https://github.com/wjnwjnwj/UniJev)
+
+![UniJev — Figure 2](../assets/architectures/unijev.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2610.25784)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → choice · **Interaction:** custom
+
+The paper documents candidate-choice probabilities; it does not establish a typed noul or score interface. Candidate and decision states are linearly projected to a shared dimension before scoring. CORA follows joint supervised training and is not an inference-time histogram map.
+
+**Variants:** UniJev 2B; UniJev 9B.
+
+</details>
+
+<a id="videojev"></a>
+
+### VideoJev
+
+Pretrained causal video-language model with its final MLP bypassed and its output head replaced by normalized query and candidate projections; <|option_end|> and <|decide|> readout states yield candidate similarity scores in one pass.
+
+VideoJev is a video System One model family for multiple-choice video QA and temporal grounding. Video tokens are prefixed once, while text options or timestamp intervals are represented as candidates; a shared scorer turns the candidate and decision readouts into softmax option probabilities or sigmoid interval-membership scores. The paper trains 4B and 35B-A3B versions and evaluates accuracy, calibration, temporal grounding, and reuse of the video prefix across queries.
+
+[Paper](https://arxiv.org/abs/2610.18615) · GitHub: no author-linked repository found
+
+![VideoJev — Figure 2](../assets/architectures/videojev.png)
+
+*Figure 2 · [Source](https://arxiv.org/abs/2610.18615)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, V → noul, choice · **Interaction:** custom
+
+Text options use a softmax over candidate scores. For temporal grounding, timestamp candidates receive sigmoid membership scores and the model decodes a contiguous span. Cached inference reuses the video prefix; joint inference places multiple queries after one prefix.
+
+**Variants:** VideoJev-4B; VideoJev-35B-A3B.
 
 </details>

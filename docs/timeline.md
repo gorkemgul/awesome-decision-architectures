@@ -4,16 +4,38 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-10-21**. 6 entries have a verified source date; 21 are undated in this catalog.
+Reviewed as of **2026-10-21**. 28 entries have a verified source date; 21 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
 | Source date | Model | Date type | Primary sources |
 | --- | --- | --- | --- |
+| 2026-10-19 | [UniJev](../models/decoder-head.md#unijev) | paper | [Paper](https://arxiv.org/abs/2610.25784) · [GitHub](https://github.com/wjnwjnwj/UniJev) |
+| 2026-10-18 | [System X](../models/lm-logit.md#system-x) | paper | [Paper](https://arxiv.org/abs/2610.25456) · [GitHub](https://github.com/Turinglogicuk/system-x) |
+| 2026-10-18 | [Narrow Decision Models](../models/encoder.md#ndm) | paper | [Paper](https://arxiv.org/abs/2610.25553) · GitHub: no author-linked repository found |
+| 2026-10-15 | [Qwen-Audio-Jev](../models/decoder-head.md#qwen-audio-jev) | paper | [Paper](https://arxiv.org/abs/2610.21614) · GitHub: no author-linked repository found |
+| 2026-10-15 | [Prism-1](../models/decoder-head.md#prism-1) | paper | [Paper](https://arxiv.org/abs/2610.22066) · GitHub: no author-linked repository found |
+| 2026-10-15 | [MJev-Spatial](../models/decoder-head.md#mjev-spatial) | paper | [Paper](https://arxiv.org/abs/2610.22276) · [GitHub](https://github.com/Fr0zenCrane/MJev-Spatial) |
+| 2026-10-15 | [Intern-Decision](../models/lm-logit.md#intern-decision) | paper | [Paper](https://arxiv.org/abs/2610.22131) · [GitHub](https://github.com/InternLM/Intern-Decision) |
+| 2026-10-14 | [Verdict](../models/encoder.md#verdict) | paper | [Paper](https://arxiv.org/abs/2610.20778) · GitHub: no author-linked repository found |
+| 2026-10-14 | [LEV (Looped)](../models/decoder-head.md#looped-lev) | paper | [Paper](https://arxiv.org/abs/2610.20951) · [GitHub](https://github.com/OpenLAIR/lev) |
+| 2026-10-14 | [ASOM](../models/encoder.md#asom) | paper | [Paper](https://arxiv.org/abs/2610.22401) · GitHub: no author-linked repository found |
+| 2026-10-13 | [VideoJev](../models/decoder-head.md#videojev) | paper | [Paper](https://arxiv.org/abs/2610.18615) · GitHub: no author-linked repository found |
 | 2026-10-13 | [Jeva](../models/decoder-head.md#jeva) | paper | [Paper](https://arxiv.org/abs/2610.18773) · [Model card](https://huggingface.co/LIQIIIII/Jeva-4B) · [GitHub](https://github.com/LiQiiiii/Jeva) |
 | 2026-10-12 | [StartLux-Decision](../models/lm-logit.md#startlux-decision) | paper | [Paper](https://arxiv.org/abs/2610.17309) · [Model card 1](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant) · [Model card 2](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink) · [Model card 3](https://huggingface.co/startlux-models/StartLux-Decision-v1-4B) · [GitHub](https://github.com/StartLuxLabs/StartLux-Decision) |
+| 2026-10-12 | [FunDM](../models/decoder-head.md#fundm) | paper | [Paper](https://arxiv.org/abs/2610.17175) · [GitHub](https://github.com/Ujjawal-K-Panchal/FunDM) |
+| 2026-10-11 | [Large Decision Models](../models/lm-logit.md#ldm) | paper | [Paper](https://arxiv.org/abs/2610.15501) · [GitHub](https://github.com/JianhuiWei7/LDM) |
+| 2026-10-08 | [MetaEncoder](../models/encoder.md#metaencoder) | paper | [Paper](https://arxiv.org/abs/2610.11316) · [Model card](https://huggingface.co/facebook/meta-encoder) · [GitHub](https://github.com/facebook/meta-encoder-eval) |
 | 2026-10-07 | [d1-omni-600M](../models/encoder.md#d1-omni) | announcement | [Model card](https://huggingface.co/LiquidAI/d1-omni-600M) · [Announcement](https://www.liquid.ai/blog/open-d1) |
+| 2026-10-06 | [SanSi](../models/lm-logit.md#sansi) | paper | [Paper](https://arxiv.org/abs/2610.07730) · GitHub: no author-linked repository found |
+| 2026-10-05 | [ufakzeka-karar](../models/decoder-head.md#ufakzeka-karar) | paper | [Paper](https://arxiv.org/abs/2610.06744) · [GitHub](https://github.com/ufakai/ufakzeka-karar) |
+| 2026-10-02 | [SII-Decision](../models/lm-logit.md#sii-decision) | paper | [Paper](https://arxiv.org/abs/2610.03935) · [Project](https://sii-research.github.io/sii-decision/) · [GitHub](https://github.com/amazingljy1206/SII-Decision) |
+| 2026-10-01 | [CI-Decision](../models/decoder-head.md#ci-decision) | paper | [Paper](https://arxiv.org/abs/2610.01601) · [GitHub](https://github.com/guyAmit/ci-decision-models) |
+| 2026-09-30 | [Bongard](../models/encoder.md#bongard) | paper | [Paper](https://arxiv.org/abs/2609.39111) · [GitHub](https://github.com/AgentBull/bongard) |
 | 2026-09-30 | [Bekko System One v0](../models/compact.md#bekko-system-one) | announcement | [Model card 1](https://huggingface.co/hotchpotch/bekko-system-one-v0-17m) · [Model card 2](https://huggingface.co/hotchpotch/bekko-system-one-v0-400m) · [Announcement](https://huggingface.co/blog/hotchpotch/bekko-system-one-v0-release) · [GitHub](https://github.com/hotchpotch/bekko-system-one) |
+| 2026-09-29 | [Chinese-Jev](../models/encoder.md#chinese-jev) | paper | [Paper](https://arxiv.org/abs/2609.36965) · GitHub: no author-linked repository found |
+| 2026-09-25 | [LAVOIR](../models/encoder.md#lavoir) | paper | [Paper](https://arxiv.org/abs/2609.30706) · [GitHub](https://github.com/moganai/lavoir) |
+| 2026-09-22 | [Visual Jev](../models/lm-logit.md#visual-jev) | paper | [Paper](https://arxiv.org/abs/2609.25845) · [GitHub](https://github.com/guanxuyu-sv/Visual-Jev) |
 | 2026-09-20 | [OpenThai-SystemOne](../models/decoder-head.md#openthai-systemone) | announcement | [Model card](https://huggingface.co/iapp/OpenThai-SystemOne) · [GitHub](https://github.com/iapp-technology/openthai-systemone) |
 | 2026-09-15 | [Jev](../models/api.md#jev) | announcement | [Announcement 1](https://typesafe.ai/blog/introducing-system-one-models-and-jev) · [Announcement 2](https://typesafe.ai/blog/jev-1-14) · [Docs 1](https://docs.typesafe.ai/introduction) · [Docs 2](https://docs.typesafe.ai/models) · [Docs 3](https://docs.typesafe.ai/api/system-one) · [Docs 4](https://docs.typesafe.ai/images) · [Docs 5](https://docs.typesafe.ai/introduction/machine-learning-primer) |
 

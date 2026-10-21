@@ -137,6 +137,14 @@
     ]
    }
   },
+  "asom": {
+   "kind": "source-figure",
+   "path": "assets/architectures/asom.png",
+   "source_url": "https://arxiv.org/abs/2610.22401",
+   "origin_url": "https://arxiv.org/pdf/2610.22401v1",
+   "locator": "Figure 2 (PDF p. 2)",
+   "sha256": "d117c064a062dcab0927c5a9005dadda2de26ad1706c8d64ddda71681e670e41"
+  },
   "autotrust-jev": {
    "kind": "source-figure",
    "path": "assets/architectures/autotrust-jev.png",
@@ -563,6 +571,30 @@
    },
    "path": "assets/architectures/bekko-system-one-architecture.svg"
   },
+  "bongard": {
+   "kind": "source-figure",
+   "path": "assets/architectures/bongard.png",
+   "source_url": "https://arxiv.org/abs/2609.39111",
+   "origin_url": "https://arxiv.org/pdf/2609.39111v1",
+   "locator": "Figure 1 (PDF p. 2)",
+   "sha256": "78340ed8f162790e4f7c270bdfd36126b65dd1eb4ad6f68d26289fe574580db5"
+  },
+  "chinese-jev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/chinese-jev.png",
+   "source_url": "https://arxiv.org/abs/2609.36965",
+   "origin_url": "https://arxiv.org/pdf/2609.36965v1",
+   "locator": "Figure 4 (PDF p. 7)",
+   "sha256": "a6ec371a4f04f01ff9f8b25cc195a5004b21e3244aa75eab52cca5ddfed8dc61"
+  },
+  "ci-decision": {
+   "kind": "source-figure",
+   "path": "assets/architectures/ci-decision.png",
+   "source_url": "https://arxiv.org/abs/2610.01601",
+   "origin_url": "https://arxiv.org/html/2610.01601v1/fig1_attention_masks.png",
+   "locator": "Figure 1",
+   "sha256": "1d4fb5c31cc4827546ed0e5050c2ae5813e85882b32905c76940443191a08b69"
+  },
   "d1-omni": {
    "kind": "source-figure",
    "path": "assets/architectures/d1-omni.png",
@@ -723,6 +755,14 @@
    },
    "path": "assets/architectures/embeddinggemma-2-typed-decision-architecture.svg"
   },
+  "fundm": {
+   "kind": "source-figure",
+   "path": "assets/architectures/fundm.png",
+   "source_url": "https://arxiv.org/abs/2610.17175",
+   "origin_url": "https://arxiv.org/pdf/2610.17175v1",
+   "locator": "Figure 1 (PDF p. 3)",
+   "sha256": "6f7e27830f12f6bb287e11b827ba79e8be0a644582f74ffbd45f9a55caed18fe"
+  },
   "gev-26b-decide": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/gev-26b-decide-architecture.svg",
@@ -878,6 +918,14 @@
      }
     ]
    }
+  },
+  "intern-decision": {
+   "kind": "source-figure",
+   "path": "assets/architectures/intern-decision.png",
+   "source_url": "https://arxiv.org/abs/2610.22131",
+   "origin_url": "https://arxiv.org/pdf/2610.22131v1",
+   "locator": "Figure 2 (PDF p. 4)",
+   "sha256": "b9c8bbb8b2dbb3b9b8c8956e46538448fe4e8d7af002b422d60a80d0984fbf30"
   },
   "jev": {
    "kind": "io-diagram",
@@ -1268,6 +1316,14 @@
     ]
    }
   },
+  "lavoir": {
+   "kind": "source-figure",
+   "path": "assets/architectures/lavoir.png",
+   "source_url": "https://arxiv.org/abs/2609.30706",
+   "origin_url": "https://arxiv.org/pdf/2609.30706v1",
+   "locator": "Figure 3 (PDF p. 4)",
+   "sha256": "7892b6d11f03b6e508577b325e230a8d7916b368290d67b625b5cb6aa9196b51"
+  },
   "laya": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/laya-architecture.svg",
@@ -1405,6 +1461,14 @@
     ]
    }
   },
+  "ldm": {
+   "kind": "source-figure",
+   "path": "assets/architectures/ldm.png",
+   "source_url": "https://arxiv.org/abs/2610.15501",
+   "origin_url": "https://arxiv.org/pdf/2610.15501v1",
+   "locator": "Figure 1 (PDF p. 2)",
+   "sha256": "1c3d901c74553f0be285799467b33ed0081de83352cbe71e1b2084f4adede37d"
+  },
   "lev": {
    "kind": "source-figure",
    "path": "assets/architectures/lev.png",
@@ -1412,6 +1476,14 @@
    "origin_url": "https://huggingface.co/interfaze-ai/lev/resolve/main/assets/how-it-works.png",
    "locator": "assets/how-it-works.png in model card",
    "sha256": "7ff4545190b68e40e2fe5e429340614d4a34bb478dac76afa959997cce4bdd1a"
+  },
+  "looped-lev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/looped-lev.png",
+   "source_url": "https://arxiv.org/abs/2610.20951",
+   "origin_url": "https://arxiv.org/pdf/2610.20951v1",
+   "locator": "Figure 3 (PDF p. 4)",
+   "sha256": "dce0dc1b6563de9eb803c27d39713bd53fd02ac2065b60eb1f77209844bc93e6"
   },
   "matilda-jev": {
    "kind": "architecture-diagram",
@@ -1549,6 +1621,14 @@
      }
     ]
    }
+  },
+  "metaencoder": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/metaencoder.svg",
+   "source_url": "https://arxiv.org/abs/2610.11316",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
   },
   "mini-jev": {
    "kind": "architecture-diagram",
@@ -1824,6 +1904,14 @@
     ]
    }
   },
+  "mjev-spatial": {
+   "kind": "source-figure",
+   "path": "assets/architectures/mjev-spatial.png",
+   "source_url": "https://arxiv.org/abs/2610.22276",
+   "origin_url": "https://arxiv.org/html/2610.22276v1/jev_spatial_architecture.png",
+   "locator": "Figure 3",
+   "sha256": "327a17b24a7604e95dc043db5c3527edd294b9e2b37f1e2b2f7bc62a9d156f8c"
+  },
   "modernbert-ja-310m-jev": {
    "kind": "architecture-diagram",
    "source_url": "https://huggingface.co/argos1111/modernbert-ja-310m-jev",
@@ -1941,6 +2029,14 @@
     ]
    },
    "path": "assets/architectures/modernbert-ja-310m-jev-architecture.svg"
+  },
+  "ndm": {
+   "kind": "source-figure",
+   "path": "assets/architectures/ndm.png",
+   "source_url": "https://arxiv.org/abs/2610.25553",
+   "origin_url": "https://arxiv.org/pdf/2610.25553v1",
+   "locator": "Figure 1 (PDF p. 5)",
+   "sha256": "3a375a0e39f1b0a5c854bf2fde045a1117579dd7461d60eb5f4ba5e3cf0ceb76"
   },
   "neohorse-jev": {
    "kind": "architecture-diagram",
@@ -2585,6 +2681,38 @@
     ]
    }
   },
+  "prism-1": {
+   "kind": "source-figure",
+   "path": "assets/architectures/prism-1.png",
+   "source_url": "https://arxiv.org/abs/2610.22066",
+   "origin_url": "https://arxiv.org/pdf/2610.22066v2",
+   "locator": "Figure 2 (PDF p. 4)",
+   "sha256": "e08f945431c29cf01d5e05852767326b3d820c3eb6faea09210b0b831905166f"
+  },
+  "qwen-audio-jev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/qwen-audio-jev.png",
+   "source_url": "https://arxiv.org/abs/2610.21614",
+   "origin_url": "https://arxiv.org/pdf/2610.21614",
+   "locator": "Figure 1 (PDF p. 4)",
+   "sha256": "43c134b881931757b9d420297db39d2d5108d9a44ef78c43aa13e5fc02e9fc5c"
+  },
+  "sansi": {
+   "kind": "source-figure",
+   "path": "assets/architectures/sansi.png",
+   "source_url": "https://arxiv.org/abs/2610.07730",
+   "origin_url": "https://arxiv.org/pdf/2610.07730v2",
+   "locator": "Figure 2 (PDF p. 3)",
+   "sha256": "0e97859539deb0935e2e8c082d364b00e93a7964a9d341ac0277ea538bc8a622"
+  },
+  "sii-decision": {
+   "kind": "source-figure",
+   "path": "assets/architectures/sii-decision.png",
+   "source_url": "https://arxiv.org/abs/2610.03935",
+   "origin_url": "https://arxiv.org/pdf/2610.03935",
+   "locator": "Figure 9 (PDF p. 15)",
+   "sha256": "b8bb57aeb4931a135c8394c10c0af9a35b46a73da10aaf9fd29e8559cd430e2d"
+  },
   "startlux-decision": {
    "kind": "source-figure",
    "path": "assets/architectures/startlux-decision.png",
@@ -2592,6 +2720,14 @@
    "origin_url": "https://arxiv.org/pdf/2610.17309v2",
    "locator": "Figure 2 (PDF p. 6)",
    "sha256": "793039b0445ee24b4306107d428f8db69b5640f379b9d6cd66c2050a21b4a5fe"
+  },
+  "system-x": {
+   "kind": "source-figure",
+   "path": "assets/architectures/system-x.png",
+   "source_url": "https://arxiv.org/abs/2610.25456",
+   "origin_url": "https://arxiv.org/pdf/2610.25456",
+   "locator": "Figure 1 (PDF p. 4)",
+   "sha256": "0907b9f4eba799819ba560f294424f6a1dc3f721ab6bb345c992d67905c35877"
   },
   "tau-4b": {
    "kind": "architecture-diagram",
@@ -2748,6 +2884,46 @@
      }
     ]
    }
+  },
+  "ufakzeka-karar": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/ufakzeka-karar.svg",
+   "source_url": "https://github.com/ufakai/ufakzeka-karar",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "unijev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/unijev.png",
+   "source_url": "https://arxiv.org/abs/2610.25784",
+   "origin_url": "https://arxiv.org/html/2610.25784v1/figure2.png",
+   "locator": "Figure 2",
+   "sha256": "9885dd278a918457e2b882ad05b5eee68ed62efa89a556df288d360cf34f35e1"
+  },
+  "verdict": {
+   "kind": "source-figure",
+   "path": "assets/architectures/verdict.png",
+   "source_url": "https://arxiv.org/abs/2610.20778",
+   "origin_url": "https://arxiv.org/pdf/2610.20778",
+   "locator": "Figure 1 (PDF p. 3)",
+   "sha256": "329e2ea11782da6b9d2c050f0cf9b103649ac699f006931bb10164fca70f9896"
+  },
+  "videojev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/videojev.png",
+   "source_url": "https://arxiv.org/abs/2610.18615",
+   "origin_url": "https://arxiv.org/html/2610.18615v1/video-jev-charades-v48.png",
+   "locator": "Figure 2",
+   "sha256": "8da2ca31017c328ce46a8b7bd8380b430e33c569e550efc042de5658ce2bd0b4"
+  },
+  "visual-jev": {
+   "kind": "source-figure",
+   "path": "assets/architectures/visual-jev.png",
+   "source_url": "https://arxiv.org/abs/2609.25845",
+   "origin_url": "https://arxiv.org/pdf/2609.25845",
+   "locator": "Figure 1 (PDF p. 2)",
+   "sha256": "6f53277e130db5aba1eb4721e04be4fa7794da4b5b131ad9b1094db0bab0d6ed"
   },
   "w1-jev": {
    "kind": "architecture-diagram",
