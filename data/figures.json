@@ -1582,6 +1582,22 @@
     ]
    }
   },
+  "meragpt-decider-1": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/meragpt-decider-1.svg",
+   "source_url": "https://meragpt.com/docs/decider",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
+  "microsoft-decision-1": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/microsoft-decision-1.svg",
+   "source_url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
   "mini-jev": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/mini-jev-architecture.svg",
@@ -2370,6 +2386,14 @@
    },
    "path": "assets/architectures/open-jev-deberta-architecture.svg"
   },
+  "openai-decisions": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/openai-decisions.svg",
+   "source_url": "https://developers.openai.com/api/docs/guides/decisions",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
+  },
   "openthai-systemone": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/openthai-systemone-architecture.svg",
@@ -2640,6 +2664,14 @@
    "origin_url": "https://arxiv.org/pdf/2610.03935",
    "locator": "Figure 9 (PDF p. 15)",
    "sha256": "b8bb57aeb4931a135c8394c10c0af9a35b46a73da10aaf9fd29e8559cd430e2d"
+  },
+  "solar-decide": {
+   "kind": "io-diagram",
+   "path": "assets/architectures/solar-decide.svg",
+   "source_url": "https://console.upstage.ai/api/systemone",
+   "origin_url": null,
+   "locator": "Input/output diagram",
+   "sha256": null
   },
   "startlux-decision": {
    "kind": "source-figure",

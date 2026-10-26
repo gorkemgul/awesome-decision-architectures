@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**1 model · Reviewed 2026-10-21**
+**5 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -17,7 +17,11 @@ Dates refer to papers or announcements, not necessarily model releases.
 
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
-| [Jev](#jev) | 2026-09-15 | T, I → noul, choice, score | systemone |
+| [Jev](#jev) | 2026-09-15 | T → noul, choice, score | systemone |
+| [meraGPT Decider 1](#meragpt-decider-1) | — | T → noul, choice, score | systemone |
+| [Microsoft-Decision-1](#microsoft-decision-1) | — | T → noul, choice, score | custom |
+| [OpenAI Decisions API](#openai-decisions) | 2026-10-06 | T, I → noul, choice, score | custom |
+| [Solar Decide](#solar-decide) | — | T → noul, choice, score | systemone |
 
 </details>
 
@@ -40,12 +44,120 @@ Jev is TypeSafe AI's first System One model, announced on 2026-09-15 and offered
 <details>
 <summary>Details</summary>
 
-**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-Reviewed pages are TypeSafe's own announcement and documentation; architecture, parameter count and training data are not disclosed beyond the announcement's statement of a new model architecture, a parallel sampler and RLCD training. Models page lists jev-1.13.0 and jev-1.14.0 (available from 2026-10-14), each with 64k tokens per request and 32k per question by default and 262k with a long-context header; price is $0.042 per million input tokens and output tokens are free. Aliases jev-latest and jev-preview move between versions. The models page lists text as the input; the images page documents image inputs for Jev 1.13 and 1.14 as an experimental feature enabled by the TypeSafe-Danger-Zone-Images header, which also enables a box question type (a bounding box, Jev 1.14 only) that is outside the noul/choice/score output set. TypeSafe states that Jev is not fine-tuned on customer data.
+Reviewed pages are TypeSafe's own announcement and documentation; architecture, parameter count and training data are not disclosed beyond the announcement's statement of a new model architecture, a parallel sampler and RLCD training. Models page lists jev-1.13.0 and jev-1.14.0 (available from 2026-10-14), each with 64k tokens per request and 32k per question by default and 262k with a long-context header; price is $0.042 per million input tokens and output tokens are free. Aliases jev-latest and jev-preview move between versions. TypeSafe's System One page states that Jev accepts text input only; the images page documents image inputs for Jev 1.13 and 1.14 as an experimental feature enabled by the TypeSafe-Danger-Zone-Images header, which also enables a box question type (a bounding box, Jev 1.14 only) that is outside the noul/choice/score output set. TypeSafe states that Jev is not fine-tuned on customer data. Calibration: RLCD. Questions: several per request; each is answered independently against the same state.
 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
 
 **Variants:** jev-1.13.0; jev-1.14.0 (available from 2026-10-14).
+
+</details>
+
+<a id="meragpt-decider-1"></a>
+
+### meraGPT Decider 1
+
+Internals are undisclosed; meraGPT serves Decider 1 through a documented /v1/systemone-compatible typed-decision interface with no generated text.
+
+Decider 1 is meraGPT's hosted model for typed decisions over a state. Its documented POST /v1/systemone request contains a state and named noul, choice, or score questions; answers are distributions rather than bare labels, with a yes/no probability, per-choice probabilities, or probabilities over score levels. meraGPT states that the endpoint produces no text and reads every answer from scores for the options supplied by the caller. It documents text or JSON state, a 4,096-token request limit, and at most ten labels for a choice question.
+
+[Docs 1](https://meragpt.com/docs/decider) · [Docs 2](https://meragpt.com/docs/models)
+
+![meraGPT Decider 1 — Input/output diagram](../assets/architectures/meragpt-decider-1.svg)
+
+*Input/output diagram · [Source](https://meragpt.com/docs/decider)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+Calibration: meraGPT calls the answer distributions calibrated but does not describe a calibration method. Questions: any number of typed questions may be sent over one state and are answered together in one call; whether they are inferred independently or jointly is not described. The sources state that Decider 1's weights are proprietary and are not published. No dated first-party announcement was located, so source_date is null.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** decider-1; sd-1 (alias); state-decider-1 (earlier name).
+
+</details>
+
+<a id="microsoft-decision-1"></a>
+
+### Microsoft-Decision-1
+
+Internals are undisclosed; Microsoft Foundry serves Microsoft-Decision-1 as a typed numerical-decision API without generated rationale.
+
+Microsoft-Decision-1 is a hosted Microsoft Foundry model for bounded decisions about a text or JSON state. The documented request carries one or more named questions: noul returns a probability from zero through one, choice returns a selected supplied option and a probability for each option, and score returns a value over an ordered scale with a probability for each level. Microsoft documents use for classification, routing, ranking, grading, and binary decisions, and distinguishes it from a generative LLM because it does not produce a free-form response or written rationale.
+
+[Docs](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)
+
+![Microsoft-Decision-1 — Input/output diagram](../assets/architectures/microsoft-decision-1.svg)
+
+*Input/output diagram · [Source](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+Calibration: the documentation says calibration is strongest on familiar task types but does not describe a calibration method. Questions: one or more typed questions about the same state can be combined in one request; whether they are inferred independently or jointly is not described. The documentation describes text or JSON state input and a Decision API deployment in Foundry. No dated first-party announcement was located, so source_date is null.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** Microsoft-Decision-1 version 1.
+
+</details>
+
+<a id="openai-decisions"></a>
+
+### OpenAI Decisions API
+
+Internals are undisclosed; the hosted gpt-6-luna Decisions API returns typed decision values rather than generated answer text.
+
+OpenAI's Decisions API is a hosted interface for gpt-6-luna that evaluates shared text, JSON, or image evidence against one to 400 typed questions at POST /v1/decisions. A predicate returns the probability that a condition is true; a choice selects a supplied value and returns probabilities for the supplied choices; and a score returns a probability-weighted value plus probabilities for the supplied ordered levels. OpenAI documents that the API returns typed answers for applications to act on, while written explanations belong to the Responses API rather than this endpoint.
+
+[Announcement](https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877) · [Docs](https://developers.openai.com/api/docs/guides/decisions)
+
+![OpenAI Decisions API — Input/output diagram](../assets/architectures/openai-decisions.svg)
+
+*Input/output diagram · [Source](https://developers.openai.com/api/docs/guides/decisions)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** custom
+
+Calibration: not described in the sources. Questions: one to 400 independent questions may share an input in one request; questions that depend on an earlier answer require separate requests. The guide documents text, JSON, and image input, but not audio or video; question instructions can also include images. The current documented model is gpt-6-luna, and output tokens are not charged.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** gpt-6-luna.
+
+</details>
+
+<a id="solar-decide"></a>
+
+### Solar Decide
+
+Internals are undisclosed; Upstage serves Solar Decide on a documented /v1/systemone endpoint that returns typed probabilities without prose.
+
+Solar Decide is Upstage's beta hosted decision model, served on the System One endpoint with model name solar-decide. A request supplies a text or JSON state and one or more named typed questions, and the response supplies a choice, score, or yes/no answer with probabilities rather than generated prose. Upstage documents a 512K context window and says each question is answered in a single forward pass; its model page identifies Solar Mini 4 as the serving model but does not disclose the decision internals.
+
+[Docs 1](https://console.upstage.ai/docs/models/solar-decide) · [Docs 2](https://console.upstage.ai/api/systemone)
+
+![Solar Decide — Input/output diagram](../assets/architectures/solar-decide.svg)
+
+*Input/output diagram · [Source](https://console.upstage.ai/api/systemone)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+Calibration: Upstage calls the returned probabilities calibrated but does not describe a calibration method. Questions: one or more typed questions may be sent with a state in one request; whether they are inferred independently or jointly is not described. The API documentation permits a string or JSON state and lists solar-decide as its only available model. No dated first-party announcement was located, so source_date is null.
+
+Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+**Variants:** solar-decide (beta).
 
 </details>

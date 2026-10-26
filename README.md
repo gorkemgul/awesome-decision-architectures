@@ -6,7 +6,7 @@ A visual catalog of System One decision models: models that answer typed questio
 
 > Built on the structure of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), itself adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).
 
-**35 models and families · Reviewed 2026-10-21**
+**39 models and families · Reviewed 2026-10-21**
 
 [Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/decision-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)
 
@@ -19,14 +19,14 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 | [Language-model logit readout](models/lm-logit.md) | 9 |
 | [Encoder and cross-encoder decision models](models/encoder.md) | 10 |
 | [Compact and on-device decision models](models/compact.md) | 1 |
-| [Commercial decision interfaces](models/api.md) | 1 |
+| [Commercial decision interfaces](models/api.md) | 5 |
 
 ## Models
 
 Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice · score. [Scope and labels](docs/methodology.md#inputs-outputs-and-interaction).
 
 <details>
-<summary>Alphabetical model list · 35 entries</summary>
+<summary>Alphabetical model list · 39 entries</summary>
 
 | Model | Group | Input → output |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | Encoder | T → noul, choice, score |
 | [GEV-26B-Decide](#gev-26b-decide) | Decoder head | T, I → noul, choice, score |
 | [Intern-Decision](#intern-decision) | LM logit | T, I → noul, choice, score |
-| [Jev](#jev) | API | T, I → noul, choice, score |
+| [Jev](#jev) | API | T → noul, choice, score |
 | [Jev-Omni](#jev-omni) | Decoder head | T, I, A, V → noul, choice, score |
 | [Jeva](#jeva) | Decoder head | T → noul, choice, score |
 | [JevK5](#jevk5) | LM logit | T → noul, choice, score |
@@ -50,6 +50,8 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [Laya](#laya) | Encoder | T → noul, choice, score |
 | [lev](#lev) | LM logit | T → noul, choice, score |
 | [Matilda-Jev](#matilda-jev) | LM logit | T, I → noul, choice, score |
+| [meraGPT Decider 1](#meragpt-decider-1) | API | T → noul, choice, score |
+| [Microsoft-Decision-1](#microsoft-decision-1) | API | T → noul, choice, score |
 | [mini-Jev](#mini-jev) | Decoder head | T → noul, choice, score |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | LM logit | T → noul, choice, score |
 | [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | Encoder | T → noul, choice, score |
@@ -57,9 +59,11 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [NeoHorse-Jev](#neohorse-jev) | Decoder head | T, I → noul, choice, score |
 | [Open-Jev](#open-jev) | Decoder head | T → noul, choice, score |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | Encoder | T → noul, choice, score |
+| [OpenAI Decisions API](#openai-decisions) | API | T, I → noul, choice, score |
 | [OpenThai-SystemOne](#openthai-systemone) | Decoder head | T → noul, choice, score |
 | [Qwen-Audio-Jev](#qwen-audio-jev) | Decoder head | T, A → noul, choice, score |
 | [SII-Decision](#sii-decision) | LM logit | T → noul, choice, score |
+| [Solar Decide](#solar-decide) | API | T → noul, choice, score |
 | [StartLux-Decision](#startlux-decision) | LM logit | T, I → noul, choice, score |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | Decoder head | T → noul, choice, score |
 | [ufakzeka-karar](#ufakzeka-karar) | Decoder head | T → noul, choice, score |
@@ -314,6 +318,30 @@ Matilda-Jev is Maincode's one-pass decision model, a decision checkpoint rather 
 
 *Source-based architecture diagram · [Source](https://huggingface.co/Maincode/matilda-jev-v1)*
 
+<a id="meragpt-decider-1"></a>
+
+### meraGPT Decider 1
+
+Decider 1 is meraGPT's hosted model for typed decisions over a state. Its documented POST /v1/systemone request contains a state and named noul, choice, or score questions; answers are distributions rather than bare labels, with a yes/no probability, per-choice probabilities, or probabilities over score levels. meraGPT states that the endpoint produces no text and reads every answer from scores for the options supplied by the caller. It documents text or JSON state, a 4,096-token request limit, and at most ten labels for a choice question.
+
+[Docs 1](https://meragpt.com/docs/decider) · [Docs 2](https://meragpt.com/docs/models) · [Details](models/api.md#meragpt-decider-1)
+
+![meraGPT Decider 1 — Editorial input/output diagram](assets/architectures/meragpt-decider-1.svg)
+
+*Editorial input/output diagram · [Source](https://meragpt.com/docs/decider)*
+
+<a id="microsoft-decision-1"></a>
+
+### Microsoft-Decision-1
+
+Microsoft-Decision-1 is a hosted Microsoft Foundry model for bounded decisions about a text or JSON state. The documented request carries one or more named questions: noul returns a probability from zero through one, choice returns a selected supplied option and a probability for each option, and score returns a value over an ordered scale with a probability for each level. Microsoft documents use for classification, routing, ranking, grading, and binary decisions, and distinguishes it from a generative LLM because it does not produce a free-form response or written rationale.
+
+[Docs](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) · [Details](models/api.md#microsoft-decision-1)
+
+![Microsoft-Decision-1 — Editorial input/output diagram](assets/architectures/microsoft-decision-1.svg)
+
+*Editorial input/output diagram · [Source](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)*
+
 <a id="mini-jev"></a>
 
 ### mini-Jev
@@ -398,6 +426,18 @@ open-jev-deberta-v3-large is an independent, open reproduction of the shape of T
 
 *Source-based architecture diagram · [Source](https://huggingface.co/com-kotobalabs/open-jev-deberta-v3-large)*
 
+<a id="openai-decisions"></a>
+
+### OpenAI Decisions API
+
+OpenAI's Decisions API is a hosted interface for gpt-6-luna that evaluates shared text, JSON, or image evidence against one to 400 typed questions at POST /v1/decisions. A predicate returns the probability that a condition is true; a choice selects a supplied value and returns probabilities for the supplied choices; and a score returns a probability-weighted value plus probabilities for the supplied ordered levels. OpenAI documents that the API returns typed answers for applications to act on, while written explanations belong to the Responses API rather than this endpoint.
+
+[Announcement](https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877) · [Docs](https://developers.openai.com/api/docs/guides/decisions) · [Details](models/api.md#openai-decisions)
+
+![OpenAI Decisions API — Editorial input/output diagram](assets/architectures/openai-decisions.svg)
+
+*Editorial input/output diagram · [Source](https://developers.openai.com/api/docs/guides/decisions)*
+
 <a id="openthai-systemone"></a>
 
 ### OpenThai-SystemOne
@@ -433,6 +473,18 @@ SII-Decision is a general decision-model family introduced alongside the JEVal b
 ![SII-Decision — Figure 9 (PDF p. 15)](assets/architectures/sii-decision.png)
 
 *Figure 9 (PDF p. 15) · [Source](https://arxiv.org/abs/2610.03935)*
+
+<a id="solar-decide"></a>
+
+### Solar Decide
+
+Solar Decide is Upstage's beta hosted decision model, served on the System One endpoint with model name solar-decide. A request supplies a text or JSON state and one or more named typed questions, and the response supplies a choice, score, or yes/no answer with probabilities rather than generated prose. Upstage documents a 512K context window and says each question is answered in a single forward pass; its model page identifies Solar Mini 4 as the serving model but does not disclose the decision internals.
+
+[Docs 1](https://console.upstage.ai/docs/models/solar-decide) · [Docs 2](https://console.upstage.ai/api/systemone) · [Details](models/api.md#solar-decide)
+
+![Solar Decide — Editorial input/output diagram](assets/architectures/solar-decide.svg)
+
+*Editorial input/output diagram · [Source](https://console.upstage.ai/api/systemone)*
 
 <a id="startlux-decision"></a>
 

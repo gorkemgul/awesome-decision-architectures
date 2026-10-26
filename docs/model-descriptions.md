@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**35 model families and releases · Reviewed 2026-10-21**
+**39 model families and releases · Reviewed 2026-10-21**
 
 Short explanations of the catalog's described models: readout mechanism, question types, conditioning and intended use. Each entry includes an image and links to primary sources. Editorial input/output diagrams are labeled. Verified source dates are listed in the [timeline](timeline.md); undated records remain undated.
 
@@ -31,6 +31,8 @@ Short explanations of the catalog's described models: readout mechanism, questio
 - [Laya](#laya)
 - [lev](#lev)
 - [Matilda-Jev](#matilda-jev)
+- [meraGPT Decider 1](#meragpt-decider-1)
+- [Microsoft-Decision-1](#microsoft-decision-1)
 - [mini-Jev](#mini-jev)
 - [MiniCPM5-2B-Jev](#minicpm5-2b-jev)
 - [modernbert-ja-310m-jev](#modernbert-ja-310m-jev)
@@ -38,9 +40,11 @@ Short explanations of the catalog's described models: readout mechanism, questio
 - [NeoHorse-Jev](#neohorse-jev)
 - [Open-Jev](#open-jev)
 - [open-jev-deberta-v3-large](#open-jev-deberta)
+- [OpenAI Decisions API](#openai-decisions)
 - [OpenThai-SystemOne](#openthai-systemone)
 - [Qwen-Audio-Jev](#qwen-audio-jev)
 - [SII-Decision](#sii-decision)
+- [Solar Decide](#solar-decide)
 - [StartLux-Decision](#startlux-decision)
 - [System One scorer (pngwn)](#pngwn-system-one-scorer)
 - [ufakzeka-karar](#ufakzeka-karar)
@@ -291,6 +295,30 @@ Matilda-Jev is Maincode's one-pass decision model, a decision checkpoint rather 
 
 *Source-based architecture diagram · [Source](https://huggingface.co/Maincode/matilda-jev-v1)*
 
+<a id="meragpt-decider-1"></a>
+
+### meraGPT Decider 1
+
+Decider 1 is meraGPT's hosted model for typed decisions over a state. Its documented POST /v1/systemone request contains a state and named noul, choice, or score questions; answers are distributions rather than bare labels, with a yes/no probability, per-choice probabilities, or probabilities over score levels. meraGPT states that the endpoint produces no text and reads every answer from scores for the options supplied by the caller. It documents text or JSON state, a 4,096-token request limit, and at most ten labels for a choice question.
+
+[Architecture and figure](../models/api.md#meragpt-decider-1) · [Docs 1](https://meragpt.com/docs/decider) · [Docs 2](https://meragpt.com/docs/models)
+
+![meraGPT Decider 1 — Editorial input/output diagram](../assets/architectures/meragpt-decider-1.svg)
+
+*Editorial input/output diagram · [Source](https://meragpt.com/docs/decider)*
+
+<a id="microsoft-decision-1"></a>
+
+### Microsoft-Decision-1
+
+Microsoft-Decision-1 is a hosted Microsoft Foundry model for bounded decisions about a text or JSON state. The documented request carries one or more named questions: noul returns a probability from zero through one, choice returns a selected supplied option and a probability for each option, and score returns a value over an ordered scale with a probability for each level. Microsoft documents use for classification, routing, ranking, grading, and binary decisions, and distinguishes it from a generative LLM because it does not produce a free-form response or written rationale.
+
+[Architecture and figure](../models/api.md#microsoft-decision-1) · [Docs](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)
+
+![Microsoft-Decision-1 — Editorial input/output diagram](../assets/architectures/microsoft-decision-1.svg)
+
+*Editorial input/output diagram · [Source](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)*
+
 <a id="mini-jev"></a>
 
 ### mini-Jev
@@ -375,6 +403,18 @@ open-jev-deberta-v3-large is an independent, open reproduction of the shape of T
 
 *Source-based architecture diagram · [Source](https://huggingface.co/com-kotobalabs/open-jev-deberta-v3-large)*
 
+<a id="openai-decisions"></a>
+
+### OpenAI Decisions API
+
+OpenAI's Decisions API is a hosted interface for gpt-6-luna that evaluates shared text, JSON, or image evidence against one to 400 typed questions at POST /v1/decisions. A predicate returns the probability that a condition is true; a choice selects a supplied value and returns probabilities for the supplied choices; and a score returns a probability-weighted value plus probabilities for the supplied ordered levels. OpenAI documents that the API returns typed answers for applications to act on, while written explanations belong to the Responses API rather than this endpoint.
+
+[Architecture and figure](../models/api.md#openai-decisions) · [Announcement](https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877) · [Docs](https://developers.openai.com/api/docs/guides/decisions)
+
+![OpenAI Decisions API — Editorial input/output diagram](../assets/architectures/openai-decisions.svg)
+
+*Editorial input/output diagram · [Source](https://developers.openai.com/api/docs/guides/decisions)*
+
 <a id="openthai-systemone"></a>
 
 ### OpenThai-SystemOne
@@ -410,6 +450,18 @@ SII-Decision is a general decision-model family introduced alongside the JEVal b
 ![SII-Decision — Figure 9 (PDF p. 15)](../assets/architectures/sii-decision.png)
 
 *Figure 9 (PDF p. 15) · [Source](https://arxiv.org/abs/2610.03935)*
+
+<a id="solar-decide"></a>
+
+### Solar Decide
+
+Solar Decide is Upstage's beta hosted decision model, served on the System One endpoint with model name solar-decide. A request supplies a text or JSON state and one or more named typed questions, and the response supplies a choice, score, or yes/no answer with probabilities rather than generated prose. Upstage documents a 512K context window and says each question is answered in a single forward pass; its model page identifies Solar Mini 4 as the serving model but does not disclose the decision internals.
+
+[Architecture and figure](../models/api.md#solar-decide) · [Docs 1](https://console.upstage.ai/docs/models/solar-decide) · [Docs 2](https://console.upstage.ai/api/systemone)
+
+![Solar Decide — Editorial input/output diagram](../assets/architectures/solar-decide.svg)
+
+*Editorial input/output diagram · [Source](https://console.upstage.ai/api/systemone)*
 
 <a id="startlux-decision"></a>
 

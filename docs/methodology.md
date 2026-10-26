@@ -39,6 +39,8 @@ A hybrid is placed by its primary feature. For example, a small slot-head decode
 - **systemone:** the source documents a request format compatible with `/v1/systemone`.
 - **custom:** any other interface.
 
+Every card's notes state two facts from its sources: the calibration method (for example temperature scaling or training against a proper scoring rule), or that the sources describe none; and how questions are processed, that is, whether several questions can be sent in one request and whether they are answered independently or jointly. Calibration is recorded, not required: a probability that the sources do not call calibrated is still listed.
+
 Output sets summarize the family and list only question types the source documents. They do not promise all combinations for all variants. The readout mechanism, base model, whether the model was distilled from Jev outputs, the calibration method, maximum option count, context length, languages and caveats are described in the architecture sentence, notes and variants rather than as separate fields.
 
 ## Sources, dates, licenses and figures
