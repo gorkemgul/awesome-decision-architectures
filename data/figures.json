@@ -587,6 +587,231 @@
    "locator": "Figure 4 (PDF p. 7)",
    "sha256": "192ea736c82fa723b1a3dabf48a3d0901d4e58e025fdb96dd58a612164a2fd20"
   },
+  "clef": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/clef-architecture.svg",
+   "source_url": "https://huggingface.co/Cloudflare/clef",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Cloudflare/clef model card sections Model, Usage, and Input format (Qwen3.8-27B, joint schema head, per-question softmax).",
+    "width": 1200,
+    "height": 380,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 150,
+      "w": 180,
+      "h": 80,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.8-27B decoder",
+      "x": 280,
+      "y": 140,
+      "w": 180,
+      "h": 100,
+      "kind": "model",
+      "visual": "stack",
+      "layers": [
+       "decoder backbone"
+      ]
+     },
+     {
+      "id": "head",
+      "label": "Joint schema head\nscores all options",
+      "x": 530,
+      "y": 140,
+      "w": 200,
+      "h": 100,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "sm",
+      "label": "Softmax\nper question",
+      "x": 800,
+      "y": 140,
+      "w": 150,
+      "h": 100,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Option probabilities",
+      "x": 1020,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "clm": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/clm-architecture.svg",
+   "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Contrastive-LM/CLM-v0.1-8B model card sections What is CLM? and Encoder-locked (frozen Qwen3-8B last-token-pooled embeddings, separately trained state and action projection heads, dot-product scoring)",
+    "width": 1600,
+    "height": 460,
+    "nodes": [
+     {
+      "id": "state",
+      "label": "State",
+      "x": 30,
+      "y": 135,
+      "w": 170,
+      "h": 85,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "actions",
+      "label": "Candidate actions",
+      "x": 30,
+      "y": 285,
+      "w": 170,
+      "h": 85,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "senc",
+      "label": "Frozen Qwen3-8B\nlast-token pooling",
+      "x": 280,
+      "y": 115,
+      "w": 210,
+      "h": 125,
+      "kind": "encoder",
+      "visual": "encoder"
+     },
+     {
+      "id": "aenc",
+      "label": "Frozen Qwen3-8B\nlast-token pooling",
+      "x": 280,
+      "y": 265,
+      "w": 210,
+      "h": 125,
+      "kind": "encoder",
+      "visual": "encoder"
+     },
+     {
+      "id": "shead",
+      "label": "State projection\nhead",
+      "x": 570,
+      "y": 130,
+      "w": 185,
+      "h": 95,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "ahead",
+      "label": "Action projection\nhead",
+      "x": 570,
+      "y": 280,
+      "w": 185,
+      "h": 95,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "emb",
+      "label": "State and action\nembeddings",
+      "x": 835,
+      "y": 205,
+      "w": 190,
+      "h": 100,
+      "kind": "latent",
+      "visual": "tensor"
+     },
+     {
+      "id": "dot",
+      "label": "Dot-product\nscoring",
+      "x": 1105,
+      "y": 205,
+      "w": 170,
+      "h": 100,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Option probabilities",
+      "x": 1355,
+      "y": 205,
+      "w": 180,
+      "h": 100,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "state",
+      "to": "senc"
+     },
+     {
+      "from": "actions",
+      "to": "aenc"
+     },
+     {
+      "from": "senc",
+      "to": "shead"
+     },
+     {
+      "from": "aenc",
+      "to": "ahead"
+     },
+     {
+      "from": "shead",
+      "to": "emb"
+     },
+     {
+      "from": "ahead",
+      "to": "emb"
+     },
+     {
+      "from": "emb",
+      "to": "dot"
+     },
+     {
+      "from": "dot",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "d1-omni": {
    "kind": "source-figure",
    "path": "assets/architectures/d1-omni.png",
@@ -594,6 +819,154 @@
    "origin_url": "https://aypchzzf9pftwuto.public.blob.vercel-storage.com/d1-omni-600m-68cbEAAfx9hKxvQwZVlBMAWBCYlApJ.png",
    "locator": "Figure 3: d1-omni-600M architecture diagram",
    "sha256": "a01f8ce04ae7f6118c925b119fc00f5df0f528776e04e99e3b1ba34e8296cf92"
+  },
+  "decision-2": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/decision-2-architecture.svg",
+   "source_url": "https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "vllm-sr/Decision-2.0-Vega-27B model card, Model architecture and model-file documentation (Qwen3.8-27B backbone, LoRA adapter, separate decision-head weights)",
+    "width": 1260,
+    "height": 380,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State, typed questions\nand declared options",
+      "x": 30,
+      "y": 145,
+      "w": 205,
+      "h": 95,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.8-27B\nbackbone",
+      "x": 325,
+      "y": 130,
+      "w": 210,
+      "h": 125,
+      "kind": "decoder",
+      "visual": "decoder"
+     },
+     {
+      "id": "adapter",
+      "label": "LoRA\nadapter",
+      "x": 625,
+      "y": 145,
+      "w": 160,
+      "h": 95,
+      "kind": "model",
+      "visual": "plain"
+     },
+     {
+      "id": "head",
+      "label": "Decision\nhead weights",
+      "x": 875,
+      "y": 145,
+      "w": 165,
+      "h": 95,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Typed option\nprobabilities",
+      "x": 1110,
+      "y": 145,
+      "w": 140,
+      "h": 95,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "adapter"
+     },
+     {
+      "from": "adapter",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "dwight-4b": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/dwight-4b-architecture.svg",
+   "source_url": "https://huggingface.co/zime-ai/dwight-4b",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "zime-ai/dwight-4b model card sections Quick start: decisions and Training",
+    "width": 1200,
+    "height": 360,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Call transcript, typed\nquestion, option tokens",
+      "x": 30,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3-4B-Instruct\nLoRA fine-tune",
+      "x": 320,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "First generated-token\noption probabilities",
+      "x": 610,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Renormalized\nconfidence",
+      "x": 900,
+      "y": 140,
+      "w": 190,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
   },
   "embeddinggemma-2-typed-decision": {
    "kind": "architecture-diagram",
@@ -903,6 +1276,92 @@
     ]
    }
   },
+  "imajev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/imajev-architecture.svg",
+   "source_url": "https://huggingface.co/mohit67890/imajev-4b",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "mohit67890/imajev-4b model card sections This adapter and Technical specification (Qwen3.5-4B, rank-64 LoRA, 256-code readout, temperature).",
+    "width": 1200,
+    "height": 380,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text/image state + typed question",
+      "x": 30,
+      "y": 150,
+      "w": 180,
+      "h": 80,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-4B\nrank-64 LoRA",
+      "x": 280,
+      "y": 140,
+      "w": 180,
+      "h": 100,
+      "kind": "model",
+      "visual": "stack",
+      "layers": [
+       "language layers"
+      ]
+     },
+     {
+      "id": "head",
+      "label": "256-code\ndecision readout",
+      "x": 530,
+      "y": 140,
+      "w": 200,
+      "h": 100,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "temp",
+      "label": "Temperature\nscaling",
+      "x": 800,
+      "y": 140,
+      "w": 150,
+      "h": 100,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Option + unknown\nprobabilities",
+      "x": 1020,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "temp"
+     },
+     {
+      "from": "temp",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "intern-decision": {
    "kind": "source-figure",
    "path": "assets/architectures/intern-decision.png",
@@ -910,6 +1369,71 @@
    "origin_url": "https://arxiv.org/pdf/2610.22131v1",
    "locator": "Figure 2 (PDF p. 4)",
    "sha256": "b9c8bbb8b2dbb3b9b8c8956e46538448fe4e8d7af002b422d60a80d0984fbf30"
+  },
+  "jeeves": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/jeeves-architecture.svg",
+   "source_url": "https://github.com/PostHog/jeeves",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "PostHog/jeeves README, How it works and Training sections (Qwen3.5-9B, pointer scoring, temperatures and optional reasoning)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-9B\nLoRA",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Pointer head\n+ temperatures",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
   },
   "jev": {
    "kind": "io-diagram",
@@ -1182,6 +1706,71 @@
     ]
    }
   },
+  "jevos": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/jevos-architecture.svg",
+   "source_url": "https://github.com/feder-cr/jev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "feder-cr/jev README, API and benchmarks sections (state and typed questions, probabilities, zero output tokens and shared-state request)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "m",
+      "label": "Non-autoregressive\nCPU model",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "model"
+     },
+     {
+      "id": "r",
+      "label": "Probability readout",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Answers",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "m"
+     },
+     {
+      "from": "m",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "kev": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/kev-architecture.svg",
@@ -1444,6 +2033,71 @@
    "origin_url": "https://huggingface.co/interfaze-ai/lev/resolve/main/assets/how-it-works.png",
    "locator": "assets/how-it-works.png in model card",
    "sha256": "7ff4545190b68e40e2fe5e429340614d4a34bb478dac76afa959997cce4bdd1a"
+  },
+  "mapika-decider": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/mapika-decider-architecture.svg",
+   "source_url": "https://huggingface.co/Mapika/decider-2b",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Mapika/decider-2b model card sections decider family, Usage, Training, and Evaluation",
+    "width": 1200,
+    "height": 360,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text or image state\n+ typed option lists",
+      "x": 30,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5 / Gemma\ndecider family",
+      "x": 320,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Shared option\nreadout",
+      "x": 610,
+      "y": 140,
+      "w": 190,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "cal",
+      "label": "Per-type fitted\ntemperatures",
+      "x": 880,
+      "y": 140,
+      "w": 190,
+      "h": 80,
+      "kind": "calibration"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "cal"
+     }
+    ]
+   }
   },
   "matilda-jev": {
    "kind": "architecture-diagram",
@@ -1990,6 +2644,71 @@
    },
    "path": "assets/architectures/modernbert-ja-310m-jev-architecture.svg"
   },
+  "nanojev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/nanojev-architecture.svg",
+   "source_url": "https://github.com/TianyuCodings/NanoJev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "TianyuCodings/NanoJev README sections Parallel decisions and model description",
+    "width": 1200,
+    "height": 360,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State, question\nand candidates",
+      "x": 30,
+      "y": 140,
+      "w": 190,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "0.6B backbone\ncandidate paths",
+      "x": 300,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "encoder"
+     },
+     {
+      "id": "head",
+      "label": "Shared choice / boolean\n/ score heads",
+      "x": 590,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Set-attention softmax,\nsigmoid, or level distribution",
+      "x": 880,
+      "y": 140,
+      "w": 240,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "ndm": {
    "kind": "source-figure",
    "path": "assets/architectures/ndm.png",
@@ -2130,6 +2849,157 @@
      },
      {
       "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "nimble": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/nimble-architecture.svg",
+   "source_url": "https://github.com/bespokelabsai/nimble",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "bespokelabsai/nimble README sections Capabilities, Serving, and Finetuning (Qwen3.5-9B LoRA, candidate-token logits, softmax).",
+    "width": 1200,
+    "height": 380,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text state + flat schema",
+      "x": 30,
+      "y": 150,
+      "w": 180,
+      "h": 80,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5-9B\nLoRA adapter",
+      "x": 280,
+      "y": 140,
+      "w": 180,
+      "h": 100,
+      "kind": "model",
+      "visual": "stack",
+      "layers": [
+       "causal decoder"
+      ]
+     },
+     {
+      "id": "logits",
+      "label": "Candidate-token\nLM logits",
+      "x": 530,
+      "y": 140,
+      "w": 200,
+      "h": 100,
+      "kind": "latent",
+      "visual": "tokens"
+     },
+     {
+      "id": "sm",
+      "label": "Temperature +\nsoftmax",
+      "x": 800,
+      "y": 140,
+      "w": 150,
+      "h": 100,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Per-field\nprobabilities",
+      "x": 1020,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "logits"
+     },
+     {
+      "from": "logits",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "onejev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/onejev-architecture.svg",
+   "source_url": "https://github.com/OmniJev/OneJev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "OmniJev/OneJev README, opening description, API example and training section (Qwen-based multimodal family, typed probabilities and cross-entropy plus Brier loss)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text / image / video\n+ typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen-based model",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Typed option\nprobability readout",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
       "to": "out"
      }
     ]
@@ -2394,6 +3264,71 @@
    "locator": "Input/output diagram",
    "sha256": null
   },
+  "openjev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/openjev-architecture.svg",
+   "source_url": "https://huggingface.co/openjev/openjev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "openjev/openjev model card sections Typed decisions, How it works, and Calibration",
+    "width": 1200,
+    "height": 360,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed question\nwith option letters",
+      "x": 30,
+      "y": 140,
+      "w": 200,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "OpenJev\nlanguage model",
+      "x": 300,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "logit",
+      "label": "First output-position\nletter scores",
+      "x": 590,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "cal",
+      "label": "Fixed calibration\nprobabilities",
+      "x": 880,
+      "y": 140,
+      "w": 210,
+      "h": 80,
+      "kind": "calibration"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "logit"
+     },
+     {
+      "from": "logit",
+      "to": "cal"
+     }
+    ]
+   }
+  },
   "openthai-systemone": {
    "kind": "architecture-diagram",
    "path": "assets/architectures/openthai-systemone-architecture.svg",
@@ -2508,6 +3443,103 @@
      {
       "from": "hd",
       "to": "o"
+     }
+    ]
+   }
+  },
+  "phocinae-largha": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/phocinae-largha-architecture.svg",
+   "source_url": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Phocinae/Phocinae-Largha-150M-v1 model card sections Supported decision types and Training (mmBERT-small encoder, 2-layer decision head, 192-token head window, stored temperatures applied at inference)",
+    "width": 1480,
+    "height": 400,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State, typed questions\nand options",
+      "x": 30,
+      "y": 150,
+      "w": 195,
+      "h": 95,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "seq",
+      "label": "Rendered request\n(max_len 512)",
+      "x": 295,
+      "y": 150,
+      "w": 190,
+      "h": 95,
+      "kind": "latent",
+      "visual": "tokens"
+     },
+     {
+      "id": "enc",
+      "label": "mmBERT-small\nencoder",
+      "x": 555,
+      "y": 130,
+      "w": 200,
+      "h": 135,
+      "kind": "encoder",
+      "visual": "encoder"
+     },
+     {
+      "id": "head",
+      "label": "2-layer decision head\n(192-token window)",
+      "x": 825,
+      "y": 145,
+      "w": 205,
+      "h": 105,
+      "kind": "head",
+      "visual": "plain"
+     },
+     {
+      "id": "cal",
+      "label": "Stored\ntemperatures",
+      "x": 1100,
+      "y": 145,
+      "w": 150,
+      "h": 105,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Calibrated\ndecision output",
+      "x": 1320,
+      "y": 145,
+      "w": 140,
+      "h": 105,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "seq"
+     },
+     {
+      "from": "seq",
+      "to": "enc"
+     },
+     {
+      "from": "enc",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "cal"
+     },
+     {
+      "from": "cal",
+      "to": "out"
      }
     ]
    }
@@ -2649,6 +3681,71 @@
     ]
    }
   },
+  "pplx-decider": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/pplx-decider-architecture.svg",
+   "source_url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "pplx-decider-v1.1-27b model card sections Checkpoint format and serving and Usage",
+    "width": 1200,
+    "height": 360,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State, question\nand valid candidates",
+      "x": 30,
+      "y": 140,
+      "w": 190,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.8-27B\nnoncausal full-attention",
+      "x": 300,
+      "y": 140,
+      "w": 240,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Separate 255 × 5120\ndecision readout",
+      "x": 620,
+      "y": 140,
+      "w": 220,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "cal",
+      "label": "Saved temperature\nnormalize valid candidates",
+      "x": 920,
+      "y": 140,
+      "w": 220,
+      "h": 80,
+      "kind": "calibration"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "cal"
+     }
+    ]
+   }
+  },
   "qwen-audio-jev": {
    "kind": "source-figure",
    "path": "assets/architectures/qwen-audio-jev.png",
@@ -2656,6 +3753,71 @@
    "origin_url": "https://arxiv.org/pdf/2610.21614",
    "locator": "Figure 1 (PDF p. 4)",
    "sha256": "43c134b881931757b9d420297db39d2d5108d9a44ef78c43aa13e5fc02e9fc5c"
+  },
+  "rsi-jev": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/rsi-jev-architecture.svg",
+   "source_url": "https://github.com/Shanghua-Gao/RSI-Jev",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Shanghua-Gao/RSI-Jev README, What it builds and release table (Qwen backbones, option pooling, decision heads and calibrated early exits)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen decoder",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Layer decision heads\n+ exit policy",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
   },
   "sii-decision": {
    "kind": "source-figure",
@@ -2681,6 +3843,71 @@
    "locator": "Figure 2 (PDF p. 6)",
    "sha256": "793039b0445ee24b4306107d428f8db69b5640f379b9d6cd66c2050a21b4a5fe"
   },
+  "strands-decider": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/strands-decider-architecture.svg",
+   "source_url": "https://github.com/strands-labs/strands-decider",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "strands-labs/strands-decider README, Model Architecture section (decoder torso, LoRA, pointer head and masked-softmax question types)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Decoder torso\n+ LoRA",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Pointer head\nmasked softmax",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "ufakzeka-karar": {
    "kind": "io-diagram",
    "path": "assets/architectures/ufakzeka-karar.svg",
@@ -2689,6 +3916,71 @@
    "locator": "Input/output diagram",
    "sha256": null
   },
+  "valen": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/valen-architecture.svg",
+   "source_url": "https://github.com/Valen-Team/Valen",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "Valen-Team/Valen README, Evaluation results and Transformers sections (Qwen3.5 + Mixer, decision head, shared_state and text/image/video questions)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text / image / video\n+ typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "Qwen3.5 + Mixer",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "decoder"
+     },
+     {
+      "id": "head",
+      "label": "Native decision head",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
+  },
   "verdict": {
    "kind": "source-figure",
    "path": "assets/architectures/verdict.png",
@@ -2696,6 +3988,71 @@
    "origin_url": "https://arxiv.org/pdf/2610.20778",
    "locator": "Figure 1 (PDF p. 3)",
    "sha256": "329e2ea11782da6b9d2c050f0cf9b103649ac699f006931bb10164fca70f9896"
+  },
+  "von": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/von-architecture.svg",
+   "source_url": "https://github.com/wfzyx/von",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "wfzyx/von README, opening description and system_one example (ModernBERT encoder, option-marker scoring, calibrated probabilities and typed questions)",
+    "width": 850,
+    "height": 300,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "State + typed questions",
+      "x": 30,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "input"
+     },
+     {
+      "id": "bb",
+      "label": "ModernBERT encoder",
+      "x": 270,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "encoder"
+     },
+     {
+      "id": "head",
+      "label": "Option-marker head\n+ calibration map",
+      "x": 510,
+      "y": 130,
+      "w": 160,
+      "h": 80,
+      "kind": "head"
+     },
+     {
+      "id": "out",
+      "label": "Option probabilities",
+      "x": 700,
+      "y": 130,
+      "w": 140,
+      "h": 80,
+      "kind": "output"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "head"
+     },
+     {
+      "from": "head",
+      "to": "out"
+     }
+    ]
+   }
   },
   "w1-jev": {
    "kind": "architecture-diagram",
@@ -2810,6 +4167,203 @@
      },
      {
       "from": "sl",
+      "to": "sm"
+     },
+     {
+      "from": "sm",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "wald": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/wald-architecture.svg",
+   "source_url": "https://huggingface.co/org2ai/Wald-4B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "org2ai/Wald-4B model card section How it works and Details (unchanged Qwen3.5-4B vision tower, fully fine-tuned Qwen3.5-4B, option-letter logits, frozen temperature table)",
+    "width": 1660,
+    "height": 460,
+    "nodes": [
+     {
+      "id": "text",
+      "label": "Text state and\ntyped questions",
+      "x": 30,
+      "y": 130,
+      "w": 185,
+      "h": 90,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "media",
+      "label": "Image or video\nstate",
+      "x": 30,
+      "y": 290,
+      "w": 185,
+      "h": 90,
+      "kind": "input",
+      "visual": "image"
+     },
+     {
+      "id": "vision",
+      "label": "Unchanged Qwen3.5-4B\nvision tower",
+      "x": 290,
+      "y": 275,
+      "w": 220,
+      "h": 120,
+      "kind": "encoder",
+      "visual": "encoder"
+     },
+     {
+      "id": "model",
+      "label": "Fully fine-tuned\nQwen3.5-4B",
+      "x": 590,
+      "y": 165,
+      "w": 230,
+      "h": 125,
+      "kind": "decoder",
+      "visual": "decoder"
+     },
+     {
+      "id": "logits",
+      "label": "Option-letter\nlogits",
+      "x": 900,
+      "y": 180,
+      "w": 170,
+      "h": 95,
+      "kind": "latent",
+      "visual": "tensor"
+     },
+     {
+      "id": "cal",
+      "label": "Frozen temperature\ntable",
+      "x": 1150,
+      "y": 180,
+      "w": 185,
+      "h": 95,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Option\nprobabilities",
+      "x": 1415,
+      "y": 180,
+      "w": 180,
+      "h": 95,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "text",
+      "to": "model"
+     },
+     {
+      "from": "media",
+      "to": "vision"
+     },
+     {
+      "from": "vision",
+      "to": "model"
+     },
+     {
+      "from": "model",
+      "to": "logits"
+     },
+     {
+      "from": "logits",
+      "to": "cal"
+     },
+     {
+      "from": "cal",
+      "to": "out"
+     }
+    ]
+   }
+  },
+  "winnow": {
+   "kind": "architecture-diagram",
+   "path": "assets/architectures/winnow-architecture.svg",
+   "source_url": "https://huggingface.co/EldanRing/Winnow-12B",
+   "origin_url": null,
+   "locator": "Source-based architecture diagram",
+   "sha256": null,
+   "diagram": {
+    "evidence": "EldanRing/Winnow-12B model card sections Running the model and Training and limitations (Gemma 4 12B IT, rank-32 LoRA, option normalization).",
+    "width": 1200,
+    "height": 380,
+    "nodes": [
+     {
+      "id": "in",
+      "label": "Text/image state + typed questions",
+      "x": 30,
+      "y": 150,
+      "w": 180,
+      "h": 80,
+      "kind": "input",
+      "visual": "tokens"
+     },
+     {
+      "id": "bb",
+      "label": "Gemma 4 12B IT\nmerged rank-32 LoRA",
+      "x": 280,
+      "y": 140,
+      "w": 180,
+      "h": 100,
+      "kind": "model",
+      "visual": "stack",
+      "layers": [
+       "decoder backbone"
+      ]
+     },
+     {
+      "id": "scores",
+      "label": "Candidate\nscores",
+      "x": 530,
+      "y": 140,
+      "w": 200,
+      "h": 100,
+      "kind": "latent",
+      "visual": "tokens"
+     },
+     {
+      "id": "sm",
+      "label": "Option\nnormalization",
+      "x": 800,
+      "y": 140,
+      "w": 150,
+      "h": 100,
+      "kind": "calibration",
+      "visual": "plain"
+     },
+     {
+      "id": "out",
+      "label": "Option probabilities",
+      "x": 1020,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "kind": "output",
+      "visual": "plain"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "bb"
+     },
+     {
+      "from": "bb",
+      "to": "scores"
+     },
+     {
+      "from": "scores",
       "to": "sm"
      },
      {

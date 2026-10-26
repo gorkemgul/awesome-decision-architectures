@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**14 models · Reviewed 2026-10-21**
+**22 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -20,7 +20,11 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [AgentJev](#agentjev) | — | T → noul, choice, score | custom |
 | [AutoTrust JEV](#autotrust-jev) | — | T, I → noul, choice, score | custom |
 | [AutoTrust JEV-35B](#autotrust-jev-35b) | — | T, I → noul, choice, score | custom |
+| [Clef](#clef) | — | T, I, V → noul, choice, score | systemone |
+| [Decision 2.0](#decision-2) | — | T → noul, choice, score | custom |
 | [GEV-26B-Decide](#gev-26b-decide) | — | T, I → noul, choice, score | custom |
+| [imajev](#imajev) | — | T, I → noul, choice, score | systemone |
+| [Jeeves](#jeeves) | — | T → noul, choice, score | systemone |
 | [Jev-Omni](#jev-omni) | — | T, I, A, V → noul, choice, score | custom |
 | [Jeva](#jeva) | 2026-10-13 | T → noul, choice, score | custom |
 | [Kev](#kev) | — | T → noul, choice, score | systemone |
@@ -28,9 +32,13 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [NeoHorse-Jev](#neohorse-jev) | — | T, I → noul, choice, score | systemone |
 | [Open-Jev](#open-jev) | — | T → noul, choice, score | systemone |
 | [OpenThai-SystemOne](#openthai-systemone) | 2026-09-20 | T → noul, choice, score | systemone |
+| [pplx-decider](#pplx-decider) | — | T, I → noul, choice | custom |
 | [Qwen-Audio-Jev](#qwen-audio-jev) | 2026-10-15 | T, A → noul, choice, score | custom |
+| [RSI-Jev](#rsi-jev) | 2026-10-08 | T, I → noul, choice, score | systemone |
+| [Strands Decider](#strands-decider) | — | T, I → noul, choice, score | systemone |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | — | T → noul, choice, score | custom |
 | [ufakzeka-karar](#ufakzeka-karar) | 2026-10-05 | T → noul, choice, score | custom |
+| [Valen](#valen) | 2026-10-07 | T, I, V → noul, choice, score | systemone |
 
 </details>
 
@@ -117,6 +125,60 @@ JEV-35B is AutoTrust AI's decision-only open-weights model on Qwen3.5-35B-A3B (3
 
 </details>
 
+<a id="clef"></a>
+
+### Clef
+
+Qwen3.8-27B decoder with a joint-schema transformer head that routes state evidence to every question and emits one logit per allowed option, followed by a per-question softmax.
+
+Clef is Cloudflare's open typed-decision model. Its documented SystemOne-compatible request carries a state and typed noul, choice, or score questions, and the joint schema head scores all questions' allowed options in one forward pass without generating answer text. The model card reports Cloudflare's Decision Index and workflow evaluations.
+
+[Model card](https://huggingface.co/Cloudflare/clef)
+
+![Clef — Source-based architecture diagram](../assets/architectures/clef-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Cloudflare/clef)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
+
+2275 likes on 2026-10-26 for Cloudflare/clef (main repository reviewed); no paper. The card describes image and video state inputs, a Qwen3.8-27B base, and joint scoring of all options of all questions. Calibration: not described in the sources. Questions: several per request; all options of all questions are scored jointly.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** clef; clef-flash.
+
+</details>
+
+<a id="decision-2"></a>
+
+### Decision 2.0
+
+Qwen decoder backbones with a Decision 2 package: a LoRA adapter and separate decision-head weights produce typed option probabilities without generating text.
+
+Decision 2.0 is vLLM Semantic Router's family of structured-decision models. Its documented API takes text or JSON state plus one or more choice, yes/no, or score questions, answers all questions in one forward pass, and returns a probability for each answer. The Vega card documents the family package as a Qwen backbone plus adapter and decision-head weights and reports its own JevArena, transfer, and Decision Index results.
+
+[Model card](https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B)
+
+![Decision 2.0 — Source-based architecture diagram](../assets/architectures/decision-2-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+77 likes on 2026-10-26 for Decision-2.0-Vega-27B, the main family repository; no paper or technical report was found. Reviewed Vega documentation gives a 32,768-token input limit and 29.37B parameters. The collection also lists Lux-9B, Nox-4B, Sol-2B, Eos-0.8B, and Kai-0.6B variants; some are built on Decision 1.0 checkpoints. Calibration: null in the reviewed Vega config and not otherwise described in the card. Questions: multiple typed questions about one state are answered together in one forward pass.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** Vega-27B; Lux-9B; Nox-4B; Sol-2B; Eos-0.8B; Kai-0.6B.
+
+</details>
+
 <a id="gev-26b-decide"></a>
 
 ### GEV-26B-Decide
@@ -141,6 +203,60 @@ GEV-26B-Decide is AutoTrust AI's decision model on google/gemma-4-26B-A4B-it (26
 **License:** weights: apache-2.0.
 
 **Variants:** JEV-Gemma4-26B-A4B (earlier repository name of the same weights; 16 likes on 2026-10-21); GEV-26B-Decide-NVFP4 (quantized release; the card metadata marks it as quantized from GEV-26B-Decide; 40 likes on 2026-10-21).
+
+</details>
+
+<a id="imajev"></a>
+
+### imajev
+
+Qwen3.5-4B with a rank-64 LoRA adapter and a bias-free 256-code decision readout that scores option codes plus unknown, then applies a temperature-scaled distribution.
+
+imajev is Mohit Kumar's multimodal typed-decision family. The model card documents text and up to two image inputs, typed noul, choice, and score questions, and a probability distribution including an explicit unknown outcome; it uses a Jev-shaped SystemOne request and one forward pass per question. The card reports its own JevBench, Image JevBench, DecisionBench, and other evaluations.
+
+[Model card](https://huggingface.co/mohit67890/imajev-4b) · [GitHub](https://github.com/mohit67890/imajev)
+
+![imajev — Source-based architecture diagram](../assets/architectures/imajev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/mohit67890/imajev-4b)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+107 likes on 2026-10-26 for mohit67890/imajev-4b (main repository reviewed); its linked technical report is also available. The 4B adapter uses Qwen3.5-4B, a rank-64 LoRA, and a 256-code readout; 2B and 9B are family variants. English only; a request permits 1 to 8 questions, 2 to 255 choice options, and at most two images. Calibration: one temperature (1.305) fitted on 150 template-generated held-out items. Questions: one forward pass per question; the documented request permits several questions.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** imajev-2b; imajev-4b; imajev-9b.
+
+</details>
+
+<a id="jeeves"></a>
+
+### Jeeves
+
+Qwen3.5-9B with a rank-16 LoRA adapter and pointer head that scores option-end hidden states against a decide token, softmaxed with separate direct and reasoning temperatures.
+
+Jeeves is PostHog's Jev-like decision model, released with weights, training code and evaluation data. It accepts a state and noul, choice, and score questions in a Jev-compatible request and reads option probabilities without text generation; when calibrated direct confidence is below a threshold it can first generate a bounded reasoning trace and read the decision again.
+
+[GitHub](https://github.com/PostHog/jeeves)
+
+![Jeeves — Source-based architecture diagram](../assets/architectures/jeeves-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/PostHog/jeeves)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+431 GitHub stars on 2026-10-26. The README reports held-out and public JevBench evaluations, a block-4 diffusion drafter, and a 2,560-token default reasoning cap. Code is MIT; the reviewed repository does not separately establish the weights license. Calibration: two temperatures fitted on development data, separately for direct and post-reasoning answers. Questions: multiple questions per request; reasoning questions are documented as running in parallel.
+
+**License:** code: MIT.
+
+**Variants:** Jeeves v1 and v2; PostHog/jeeves-fp8 conversion.
 
 </details>
 
@@ -327,6 +443,33 @@ OpenThai-SystemOne is an open Thai and English System One decision model from iA
 
 </details>
 
+<a id="pplx-decider"></a>
+
+### pplx-decider
+
+Qwen3.8-27B with saved noncausal full-attention layers and a separate 255-by-5120 decision readout head whose candidate scores are temperature-normalized.
+
+pplx-decider-v1.1-27b is Perplexity's open decision checkpoint. Its card documents conversion of public human-labelled datasets into choice and noul decisions, native prediction through a separate decision head, image inputs, and a reported Decision Index score of 61.56. The supplied predict method applies the saved calibration temperature and returns probabilities over the valid candidates rather than using the language-model vocabulary head.
+
+[Model card](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b)
+
+![pplx-decider — Source-based architecture diagram](../assets/architectures/pplx-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice · **Interaction:** custom
+
+168 likes on 2026-10-26 for the main repository; no paper. The card documents an 8,192-token text-and-image decision limit and reports that evaluated behavior requires its saved noncausal attention mode. Calibration: the supplied predict method applies the saved calibration temperature once. Questions: the documented Python API predicts a batch of state-and-question rows; multi-question request behavior is not described.
+
+**License:** weights: apache-2.0.
+
+**Variants:** pplx-decider-v1-27b; pplx-decider-v1.1-27b.
+
+</details>
+
 <a id="qwen-audio-jev"></a>
 
 ### Qwen-Audio-Jev
@@ -347,6 +490,60 @@ Qwen-Audio-Jev is a question-conditioned audio decision model that turns an audi
 **Input → output:** T, A → noul, choice, score · **Interaction:** custom
 
 The experiment checkpoint uses a 40-layer MoE language decoder with a 2,048-wide hidden state. Choice supports 2 to 64 supplied candidates through a masked softmax; noul uses a sigmoid; score supports 2 to 10 ordered levels and returns their expected rating. The paper describes SFT followed by an RLCD stage; no repository link was established from the reviewed paper. Calibration: RLCD stage. Questions: multiple questions per request; processed separately.
+
+</details>
+
+<a id="rsi-jev"></a>
+
+### RSI-Jev
+
+Fine-tuned Qwen3.5 or Qwen3.8 decoder family with option pooling, decision heads at selected layers, and calibrated early-exit policies.
+
+RSI-Jev is a family of typed-decision models developed through a documented self-improving experiment loop. The official repository describes text and image states, a Jev-compatible typed-question API, one-pass calibrated option probabilities, own held-out evaluation, and public Decision Index measurements.
+
+[GitHub](https://github.com/Shanghua-Gao/RSI-Jev)
+
+![RSI-Jev — Source-based architecture diagram](../assets/architectures/rsi-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/Shanghua-Gao/RSI-Jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+124 GitHub stars on 2026-10-26. The v6.1-VL release announcement is dated 2026-10-08; its 4B and 27B variants expose layer-selected decision heads. Code is MIT; weights are Apache-2.0 following the base model, with source-data caveats on model cards. Calibration: one temperature per exit and exit policies fitted on held-out proxies. Questions: the documented API accepts a questions object; question batching is not otherwise described in the reviewed source.
+
+**License:** code: MIT; weights: Apache-2.0.
+
+**Variants:** v1.0 through v6.1-VL; 4B and 27B v6.1-VL.
+
+</details>
+
+<a id="strands-decider"></a>
+
+### Strands Decider
+
+Qwen3.5 or Gemma 4 decoder torso with its language-model head removed, a rank-16 LoRA adapter, and a pointer head that compares answer and option-token hidden states.
+
+Strands Decider is an open family of decision models for typed choices, yes/no questions, and ordinal scores. Its official README documents a single-pass masked-softmax pointer readout over declared options, a Jev-compatible server, several questions over a shared state, and its own benchmark and calibration results.
+
+[GitHub](https://github.com/strands-labs/strands-decider)
+
+![Strands Decider — Source-based architecture diagram](../assets/architectures/strands-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/strands-labs/strands-decider)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+711 GitHub stars on 2026-10-26. The reviewed README describes 1.9B Qwen3.5 and Gemma 4 variants, optional image inputs, JevBench and held-out evaluations, and soups of three training runs. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: calibrated after training; the README reports Brier and calibration results. Questions: multiple question types can be combined in one command and share a state.
+
+**License:** code: Apache-2.0.
+
+**Variants:** Qwen3.5 2B v1; Gemma 4 E2B, E4B, 12B and 26B-A4B v1.
 
 </details>
 
@@ -399,5 +596,32 @@ ufakzeka-karar is ufak AI's open Turkish typed-decision model. It accepts Turkis
 Built on ufakzeka-1-base with 24 layers and hidden size 768. The released model supports up to ten options per pass; the paper says larger lists are split without changing logits. Its reported final-run evaluation was shaped by earlier reads of the full test set, which the paper explicitly discloses. The paper links ufakai/ufakzeka-karar. Calibration: temperature-scaled option probabilities. Questions: not described in the sources.
 
 Editorial summary of documented inputs and outputs; internal architecture is not shown.
+
+</details>
+
+<a id="valen"></a>
+
+### Valen
+
+Qwen3.5 backbone with a Mixer and a native decision head for shared-state text, image and video typed-question inference.
+
+Valen is a multimodal System One family for text, image, and video states. The official repository documents noul, choice, and score request schemas with declared options, probability distributions, shared-state execution, native weights, and its own VisualDecisionBench and public JevBench evaluation results.
+
+[GitHub](https://github.com/Valen-Team/Valen)
+
+![Valen — Source-based architecture diagram](../assets/architectures/valen-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/Valen-Team/Valen)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
+
+882 GitHub stars on 2026-10-26. The repository announced the 0.8B, 2B and 4B release on 2026-10-07; it documents two-stage SFT and a decision head with Mixer shared-state inference. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: not described in the sources. Questions: multiple typed questions per request; shared_state or question execution is documented.
+
+**License:** code: Apache-2.0.
+
+**Variants:** Valen 0.8B, 2B and 4B; ONNX and GGUF conversions.
 
 </details>

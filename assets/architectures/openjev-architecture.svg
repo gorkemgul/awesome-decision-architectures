@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">OpenJev architecture</title>
+<desc id="desc">Source-based reconstruction. openjev/openjev model card sections Typed decisions, How it works, and Calibration</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="360" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">OpenJev</text>
+<polyline points="230.0,180.0 265.0,180.0 265.0,180.0 300.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="510.0,180.0 550.0,180.0 550.0,180.0 590.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800.0,180.0 840.0,180.0 840.0,180.0 880.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="140" width="200" height="80" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="130.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State + typed question</text>
+<text x="130.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">with option letters</text>
+<rect x="300" y="140" width="210" height="80" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.4"/>
+<text x="405.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">OpenJev</text>
+<text x="405.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">language model</text>
+<rect x="590" y="140" width="210" height="80" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="695.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">First output-position</text>
+<text x="695.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">letter scores</text>
+<rect x="880" y="140" width="210" height="80" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="985.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Fixed calibration</text>
+<text x="985.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">probabilities</text>
+</g></svg>

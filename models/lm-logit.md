@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**9 models · Reviewed 2026-10-21**
+**16 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -18,14 +18,21 @@ Dates refer to papers or announcements, not necessarily model releases.
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
 | [AutoTrust-JEV-27B v1.1](#autotrust-jev-27b-v1-1) | — | T → noul, choice | custom |
+| [Bespoke Nimble](#nimble) | — | T → noul, choice, score | custom |
+| [Dwight 4B](#dwight-4b) | — | T → noul, choice, score | custom |
 | [Intern-Decision](#intern-decision) | 2026-10-15 | T, I → noul, choice, score | custom |
 | [JevK5](#jevk5) | — | T → noul, choice, score | systemone |
 | [lev](#lev) | — | T → noul, choice, score | systemone |
+| [Mapika decider](#mapika-decider) | — | T, I → noul, choice, score | systemone |
 | [Matilda-Jev](#matilda-jev) | — | T, I → noul, choice, score | systemone |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | — | T → noul, choice, score | systemone |
+| [OneJev](#onejev) | 2026-10-17 | T, I, V → noul, choice, score | systemone |
+| [OpenJev](#openjev) | — | T, I → noul, choice, score | custom |
 | [SII-Decision](#sii-decision) | 2026-10-02 | T → noul, choice, score | custom |
 | [StartLux-Decision](#startlux-decision) | 2026-10-12 | T, I → noul, choice, score | systemone |
 | [W1-JEV](#w1-jev) | — | T → noul, choice, score | custom |
+| [Wald-Q4B](#wald) | — | T, I, V → noul, choice, score | systemone |
+| [Winnow-12B](#winnow) | — | T, I → noul, choice, score | systemone |
 
 </details>
 
@@ -53,6 +60,60 @@ AutoTrust-JEV-27B v1.1 is a text decision model from AutoTrust that assigns prob
 86 likes on 2026-10-21; the repository links no paper. This is a separate card from the AutoTrust JEV family because the card and code describe a different readout (restricted option-code tokens read from lm_head rows, prefix-bidirectional attention, StartLux plugin and a pinned StartLux-Decision package) rather than the 24-slot head. The NOTICE.base file of the repository reads d3 (Decision 3.0), copyright 2026 vLLM Semantic Router Team, built on Qwen/Qwen3.8-27B; the card does not state training data, parameter counts or the relationship to d3 beyond saying upstream attribution notices are retained, so whether this release is a derivative of that model is not established here. Self-reported results: public index 67.31 (raw index 75.62; no private or Full score); median latency 64.8 ms, p95 800.5 ms on one B300 with 16 concurrent clients; text only. The card itself notes the evaluation does not establish calibration or suitability for high-stakes use. Requires vLLM 0.31.0 with prefix caching and chunked prefill off and processed log-probabilities (up to 255). Calibration: not described in the sources. Questions: one per request; independence not described in the sources.
 
 **License:** weights: apache-2.0.
+
+</details>
+
+<a id="nimble"></a>
+
+### Bespoke Nimble
+
+Qwen3.5-9B with a LoRA adapter whose candidate answers are single-token codes read from LM logits and normalized with a softmax.
+
+Bespoke Nimble is Bespoke Labs' open typed-decision model and recipe. A flat schema of boolean, enum, or ordinal fields accompanies a text state; the scorer reads one-token candidate logits and returns probabilities instead of generated JSON. The README documents held-out and public evaluation, and each field is scored separately after shared context processing where available.
+
+[Model card](https://huggingface.co/bespokelabs/Bespoke-Nimble-9B) · [GitHub](https://github.com/bespokelabsai/nimble)
+
+![Bespoke Nimble — Source-based architecture diagram](../assets/architectures/nimble-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/bespokelabsai/nimble)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+244 likes on 2026-10-26 for bespokelabs/Bespoke-Nimble-9B (main repository reviewed); no paper. The current 9B release is a Qwen3.5-9B LoRA adapter with up to 255 enum choices and an 8,192-token prompt limit; training uses hard labels, not Jev outputs. Calibration: the current checkpoint uses T=1.0 with no separate temperature fit; the original release used a fitted temperature of 2.179. Questions: several schema fields may be sent; each is answered independently, with shared context processed once by the Mac scorer.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** Bespoke-Nimble-9B.
+
+</details>
+
+<a id="dwight-4b"></a>
+
+### Dwight 4B
+
+Qwen3-4B-Instruct-2507 fine-tuned with LoRA for sales-call decisions, read from first generated-token option probabilities and renormalized over the supplied options.
+
+Dwight 4B is Zime AI's sales-call decision model. The card documents typed yes/no, choice, and 0-to-10 score questions over a transcript, with a calibrated confidence from the first option token, and reports decision evaluation on held-out calls plus calibration-error estimates at scale. It also has a separate JSON-generating insight function, which is not the decision readout described here.
+
+[Model card](https://huggingface.co/zime-ai/dwight-4b)
+
+![Dwight 4B — Source-based architecture diagram](../assets/architectures/dwight-4b-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/zime-ai/dwight-4b)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+12 likes on 2026-10-26 for the main repository; no paper. The card documents 32,768 tokens of context, approximately 8,000 synthetic sales-call decision questions in training, and a sales-call-only limitation. Calibration: the card calls the renormalized option-token confidence calibrated but does not describe a fitting method. Questions: one typed question is documented per decision; later questions reuse cached transcript state.
+
+**License:** weights: Apache 2.0.
+
+**Variants:** Dwight 4B 1.0.
 
 </details>
 
@@ -133,6 +194,33 @@ lev is an open System One decision model released by Interfaze as a LoRA adapter
 
 </details>
 
+<a id="mapika-decider"></a>
+
+### Mapika decider
+
+A family of Qwen3.5 and Gemma-based decision models sharing an option readout and returning one probability distribution per explicit option list in one forward pass.
+
+Mapika decider is a family of open System One-style typed-decision models. The v12 2B card documents text and image state, explicit option lists, a /v1/systemone interface, fitted temperatures by question type, and evaluations on Decision Index, JevBench, held-out yes/no rows, and image question sets. The documented family includes 2B, 4B, 12B, 31B, and 35B-A3B variants.
+
+[Model card](https://huggingface.co/Mapika/decider-2b) · [GitHub](https://github.com/Mapika/decider)
+
+![Mapika decider — Source-based architecture diagram](../assets/architectures/mapika-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Mapika/decider-2b)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+111 likes on 2026-10-26 for Mapika/decider-2b; no paper. The v12 card says its default noul temperature is deliberately 0.05 for JevBench and is not calibrated; fitted temperatures are 2.465 choice, 2.833 score, and 3.185 noul. Calibration: temperatures are fitted on the authors' validation rows, with a non-calibrated default noul override. Questions: one or more typed questions with explicit option lists are answered in one forward pass.
+
+**License:** code: Apache-2.0; weights: apache-2.0.
+
+**Variants:** decider-2b v12; decider-4b v3; decider-12b v2; decider-12b-vision; decider-31b v2; decider-35b-a3b.
+
+</details>
+
 <a id="matilda-jev"></a>
 
 ### Matilda-Jev
@@ -182,6 +270,58 @@ MiniCPM5-2B-Jev is a System One decision model released by ytbai on top of OpenB
 12 likes on 2026-10-21 (no paper). Base openbmb/MiniCPM5-2B (subject to its upstream license terms), LoRA r=16 on all 42 layers with about 25.3M trainable parameters, readout matrix of shape 255 by 2304 initialized from lm_head.weight and trained jointly with the adapter, per-type temperatures from the card (choice 1.1314, noul 1.2338, score 0.4213), trained on a 18,604-record System 1 dataset (jev_s1_clean_v2) with a KL plus Brier plus ordinal-distance loss. Card results (own evaluation, compared with peer scores the card copies from published leaderboards): 78.79% overall on the 231-decision public JevBench suite (Hard tier 60.36%, ECE 0.0699), 86.41% accuracy and ECE 0.0307 on a 10-source decision-v7 evaluation (noul 94.97%, choice 87.10%, score 67.11%), 60.41% on a held-out-template compositional set, and 44.71% on DecisionBench Hard. The card's superlative claims about ranking among small models are not reproduced here. A deterministic date_facts preprocessor can append day-count differences to the state. Interface is the card's /v1/systemone server (serve.py, default port 8013). Calibration: per-type temperature fitted by NLL and Brier minimization on held-out records. Questions: multiple questions per request; answered independently.
 
 **License:** code: apache-2.0; weights: apache-2.0.
+
+</details>
+
+<a id="onejev"></a>
+
+### OneJev
+
+Qwen-based multimodal family trained with cross-entropy plus Brier loss and read through typed option probabilities in one forward pass.
+
+OneJev is a multimodal System One decision family for screenshots, photos, videos, and text. Its official repository documents a Jev-compatible state-plus-questions request containing noul, choice, and score questions, per-option probabilities in one forward pass, released training data, and its own public Decision Index and multimodal benchmark results.
+
+[GitHub](https://github.com/OmniJev/OneJev)
+
+![OneJev — Source-based architecture diagram](../assets/architectures/onejev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/OmniJev/OneJev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
+
+194 GitHub stars on 2026-10-26. OneJev 1.6 was announced on 2026-10-17, with 0.8B, 4B, 9B and 27B variants. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: training uses cross-entropy plus Brier loss; no separate post-hoc calibration is described in the reviewed source. Questions: multiple questions are sent in one request; the source reports one-versus-ten-question latency.
+
+**License:** code: Apache-2.0.
+
+**Variants:** OneJev 1.5; OneJev 1.6 0.8B, 4B, 9B and 27B.
+
+</details>
+
+<a id="openjev"></a>
+
+### OpenJev
+
+An open decision model that assigns option letters and reads their first-output-position language-model scores, then converts them to probabilities with fixed calibration settings.
+
+OpenJev is an open-weights model for typed decisions about text, web pages, and screenshots. Its card documents choice, yes/no, and score questions in one API request, with each question answered in one forward pass and no free-form answer parsing. It reports held-out and development evaluation rows, including comparison to its untuned base model and the hosted Jev API.
+
+[Model card](https://huggingface.co/openjev/openjev)
+
+![OpenJev — Source-based architecture diagram](../assets/architectures/openjev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/openjev/openjev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** custom
+
+173 likes on 2026-10-26 for the main repository; no paper. The card documents up to 52 options in one pass and grouped passes for longer lists. Calibration: fixed settings in the supplied helper convert first-position option scores to probabilities. Questions: several typed questions may be sent in one API request; one forward pass is documented per question.
+
+**License:** code: Apache 2.0; weights: CC BY-NC 4.0.
 
 </details>
 
@@ -259,5 +399,59 @@ W1-JEV is a decision model from WhaletechAI built on its W1 diffusion language m
 10 likes on 2026-10-21 (no paper; exactly the selection threshold). The repository's LICENSE file is Apache-2.0 and there is no license field in the card metadata; LICENSE.djev covers helper code taken from mmastrac/djev. Per the NOTICE file, model.py and the tokenizer originate from WhaletechAI/W1-4B-dLLM-Base and the djev schema and template helpers are reused; the card says output-format post-training was applied to the W1 base model. Publisher-reported results: 184/231 correct (79.65%) on the 231 matching public adaptation questions, 48/48 on the easy subset, 16 fewer correct than the Jev 1.13.0 public record (200/231); 33.13 ms p50 and 374.02 ms p95 request latency, 21.32 requests per second, 100% strict output-format validity, 7.45 GiB peak allocated VRAM, with 2 concurrent clients and batch size 2 on one RTX 5090 at a stated GPU rate of 0.435 dollars per hour (0.00567 dollars per 1,000 requests, GPU occupancy only). Runtime input limit 4,096 tokens (configurable); the README and usage page demonstrate choice questions only, while structured_server.py also builds noul and score answers from the same slot probabilities. Requires Linux, Python 3.12 and a CUDA GPU with BF16; the FP32 checkpoint is about 14.96 GB. The encoder group is chosen for the bidirectional attention and per-slot readout; the model is a diffusion transformer rather than a classic encoder. Calibration: not described in the sources. Questions: several can be sent in one request; independence is not described in the sources.
 
 **License:** code: Apache-2.0; weights: Apache-2.0.
+
+</details>
+
+<a id="wald"></a>
+
+### Wald-Q4B
+
+A fully fine-tuned Qwen3.5-4B decoder that reads calibrated probabilities from option-letter logits, with an optional confidence-gated native thought followed by a second readout.
+
+Wald-Q4B is an open typed-decision model served through a Jev-compatible System One API. The card documents choice and noul requests over text, images, and video, a single-pass option-letter-logit readout, and a fallback mode that reasons once only below a confidence threshold. Its authors report Decision Index, JevBench, transfer, and video results.
+
+[Model card](https://huggingface.co/org2ai/Wald-4B)
+
+![Wald-Q4B — Source-based architecture diagram](../assets/architectures/wald-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/org2ai/Wald-4B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
+
+12 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The reviewed v2.1 card documents up to 26 options per direct letter readout, a one-pass knockout for longer lists, a 0.7 default Auto gate, and a frozen temperature table. The vision tower is the unchanged Qwen3.5-4B tower; one video per request is supported by the documented server. Calibration: frozen temperature table. Questions: multiple typed questions can be sent in one request; their independence or joint processing is not described in the sources.
+
+**License:** code: apache-2.0; weights: apache-2.0.
+
+**Variants:** Wald-Q4B v1.0, v1.1, v1.2, v2.0, and v2.1; Wald-26B-A4B.
+
+</details>
+
+<a id="winnow"></a>
+
+### Winnow-12B
+
+Gemma 4 12B IT, a merged rank-32 LoRA fine-tune whose SystemOne server normalizes candidate scores over supplied options.
+
+Winnow-12B is EldanRing's local typed-decision model. Its card documents a shared text or image state with noul, choice, and score questions served through SystemOne without generating an explanation; questions can reuse a cached state prefill. The card provides its own frozen JevBench and Kev benchmark results and documents the fine-tune and runtime limitations.
+
+[Model card](https://huggingface.co/EldanRing/Winnow-12B) · [GitHub](https://github.com/EldanRing/winnow-inference)
+
+![Winnow-12B — Source-based architecture diagram](../assets/architectures/winnow-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/EldanRing/Winnow-12B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T, I → noul, choice, score · **Interaction:** systemone
+
+74 likes on 2026-10-26 for EldanRing/Winnow-12B (main repository reviewed); no paper. It is a merged rank-32, alpha-64 LoRA fine-tune of Gemma 4 12B IT; ordinary chat is also available from the loaded model. Calibration: default decision temperature is 1.0; no fitted calibration method is described. Questions: multiple questions share a state prefill and may reuse a cached prefix; whether they are inferred independently or jointly is not described.
+
+**License:** weights: apache-2.0.
+
+**Variants:** Winnow-12B.
 
 </details>

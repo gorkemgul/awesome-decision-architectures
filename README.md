@@ -6,7 +6,7 @@ A visual catalog of System One decision models: models that answer typed questio
 
 > Built on the structure of [Awesome Text-to-Image Architectures](https://github.com/gorkemgul/awesome-text-to-image-architectures), itself adapted from [Awesome TTS Architectures](https://github.com/kadirnar/awesome-tts-architectures) by [Kadir Nar](https://github.com/kadirnar). See [Acknowledgements](#acknowledgements).
 
-**39 models and families · Reviewed 2026-10-21**
+**59 models and families · Reviewed 2026-10-21**
 
 [Model list](#models) · [All diagrams](#model-figures) · [arXiv collection](docs/decision-arxiv-daily.md) · [Descriptions](docs/model-descriptions.md) · [Timeline](docs/timeline.md) · [Methodology](docs/methodology.md) · [Contribute](CONTRIBUTING.md)
 
@@ -15,10 +15,10 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 | Collection | Models |
 | --- | ---: |
 | [Label-as-input precursors](models/precursors.md) | 0 |
-| [Decoder backbones with decision heads](models/decoder-head.md) | 14 |
-| [Language-model logit readout](models/lm-logit.md) | 9 |
-| [Encoder and cross-encoder decision models](models/encoder.md) | 10 |
-| [Compact and on-device decision models](models/compact.md) | 1 |
+| [Decoder backbones with decision heads](models/decoder-head.md) | 22 |
+| [Language-model logit readout](models/lm-logit.md) | 16 |
+| [Encoder and cross-encoder decision models](models/encoder.md) | 12 |
+| [Compact and on-device decision models](models/compact.md) | 4 |
 | [Commercial decision interfaces](models/api.md) | 5 |
 
 ## Models
@@ -26,7 +26,7 @@ The [arXiv collection](docs/decision-arxiv-daily.md) screens every paper returne
 Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice · score. [Scope and labels](docs/methodology.md#inputs-outputs-and-interaction).
 
 <details>
-<summary>Alphabetical model list · 39 entries</summary>
+<summary>Alphabetical model list · 59 entries</summary>
 
 | Model | Group | Input → output |
 | --- | --- | --- |
@@ -36,39 +36,59 @@ Inputs: T text/JSON · I image · A audio · V video. Outputs: noul · choice ·
 | [AutoTrust JEV-35B](#autotrust-jev-35b) | Decoder head | T, I → noul, choice, score |
 | [AutoTrust-JEV-27B v1.1](#autotrust-jev-27b-v1-1) | LM logit | T → noul, choice |
 | [Bekko System One v0](#bekko-system-one) | Compact | T → noul, choice, score |
+| [Bespoke Nimble](#nimble) | LM logit | T → noul, choice, score |
 | [Bongard](#bongard) | Encoder | T, I → noul, choice, score |
 | [Chinese-Jev](#chinese-jev) | Encoder | T → noul, choice, score |
+| [Clef](#clef) | Decoder head | T, I, V → noul, choice, score |
+| [Contrastive Language Models (CLM)](#clm) | Encoder | T → noul, choice, score |
 | [d1-omni-600M](#d1-omni) | Encoder | T, I, A → noul, choice, score |
+| [Decision 2.0](#decision-2) | Decoder head | T → noul, choice, score |
+| [Dwight 4B](#dwight-4b) | LM logit | T → noul, choice, score |
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | Encoder | T → noul, choice, score |
 | [GEV-26B-Decide](#gev-26b-decide) | Decoder head | T, I → noul, choice, score |
+| [imajev](#imajev) | Decoder head | T, I → noul, choice, score |
 | [Intern-Decision](#intern-decision) | LM logit | T, I → noul, choice, score |
+| [Jeeves](#jeeves) | Decoder head | T → noul, choice, score |
 | [Jev](#jev) | API | T → noul, choice, score |
 | [Jev-Omni](#jev-omni) | Decoder head | T, I, A, V → noul, choice, score |
 | [Jeva](#jeva) | Decoder head | T → noul, choice, score |
 | [JevK5](#jevk5) | LM logit | T → noul, choice, score |
+| [jevos](#jevos) | Compact | T → noul, choice, score |
 | [Kev](#kev) | Decoder head | T → noul, choice, score |
 | [Laya](#laya) | Encoder | T → noul, choice, score |
 | [lev](#lev) | LM logit | T → noul, choice, score |
+| [Mapika decider](#mapika-decider) | LM logit | T, I → noul, choice, score |
 | [Matilda-Jev](#matilda-jev) | LM logit | T, I → noul, choice, score |
 | [meraGPT Decider 1](#meragpt-decider-1) | API | T → noul, choice, score |
 | [Microsoft-Decision-1](#microsoft-decision-1) | API | T → noul, choice, score |
 | [mini-Jev](#mini-jev) | Decoder head | T → noul, choice, score |
 | [MiniCPM5-2B-Jev](#minicpm5-2b-jev) | LM logit | T → noul, choice, score |
 | [modernbert-ja-310m-jev](#modernbert-ja-310m-jev) | Encoder | T → noul, choice, score |
+| [NanoJev](#nanojev) | Compact | T → noul, choice, score |
 | [Narrow Decision Models](#ndm) | Encoder | T → noul, choice, score |
 | [NeoHorse-Jev](#neohorse-jev) | Decoder head | T, I → noul, choice, score |
+| [OneJev](#onejev) | LM logit | T, I, V → noul, choice, score |
 | [Open-Jev](#open-jev) | Decoder head | T → noul, choice, score |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | Encoder | T → noul, choice, score |
 | [OpenAI Decisions API](#openai-decisions) | API | T, I → noul, choice, score |
+| [OpenJev](#openjev) | LM logit | T, I → noul, choice, score |
 | [OpenThai-SystemOne](#openthai-systemone) | Decoder head | T → noul, choice, score |
+| [Phocinae-Largha](#phocinae-largha) | Compact | T → noul, choice, score |
+| [pplx-decider](#pplx-decider) | Decoder head | T, I → noul, choice |
 | [Qwen-Audio-Jev](#qwen-audio-jev) | Decoder head | T, A → noul, choice, score |
+| [RSI-Jev](#rsi-jev) | Decoder head | T, I → noul, choice, score |
 | [SII-Decision](#sii-decision) | LM logit | T → noul, choice, score |
 | [Solar Decide](#solar-decide) | API | T → noul, choice, score |
 | [StartLux-Decision](#startlux-decision) | LM logit | T, I → noul, choice, score |
+| [Strands Decider](#strands-decider) | Decoder head | T, I → noul, choice, score |
 | [System One scorer (pngwn)](#pngwn-system-one-scorer) | Decoder head | T → noul, choice, score |
 | [ufakzeka-karar](#ufakzeka-karar) | Decoder head | T → noul, choice, score |
+| [Valen](#valen) | Decoder head | T, I, V → noul, choice, score |
 | [Verdict](#verdict) | Encoder | T → noul, choice, score |
+| [Von](#von) | Encoder | T → noul, choice, score |
 | [W1-JEV](#w1-jev) | LM logit | T → noul, choice, score |
+| [Wald-Q4B](#wald) | LM logit | T, I, V → noul, choice, score |
+| [Winnow-12B](#winnow) | LM logit | T, I → noul, choice, score |
 
 </details>
 
@@ -150,6 +170,18 @@ Bekko System One v0 is an experimental family of ultra-small English System One 
 
 *Source-based architecture diagram · [Source](https://huggingface.co/hotchpotch/bekko-system-one-v0-17m)*
 
+<a id="nimble"></a>
+
+### Bespoke Nimble
+
+Bespoke Nimble is Bespoke Labs' open typed-decision model and recipe. A flat schema of boolean, enum, or ordinal fields accompanies a text state; the scorer reads one-token candidate logits and returns probabilities instead of generated JSON. The README documents held-out and public evaluation, and each field is scored separately after shared context processing where available.
+
+[Model card](https://huggingface.co/bespokelabs/Bespoke-Nimble-9B) · [GitHub](https://github.com/bespokelabsai/nimble) · [Details](models/lm-logit.md#nimble)
+
+![Bespoke Nimble — Source-based architecture diagram](assets/architectures/nimble-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/bespokelabsai/nimble)*
+
 <a id="bongard"></a>
 
 ### Bongard
@@ -174,6 +206,30 @@ Chinese-Jev is a Chinese-language System One family trained first on a general 1
 
 *Figure 4 (PDF p. 7) · [Source](https://arxiv.org/abs/2609.36965)*
 
+<a id="clef"></a>
+
+### Clef
+
+Clef is Cloudflare's open typed-decision model. Its documented SystemOne-compatible request carries a state and typed noul, choice, or score questions, and the joint schema head scores all questions' allowed options in one forward pass without generating answer text. The model card reports Cloudflare's Decision Index and workflow evaluations.
+
+[Model card](https://huggingface.co/Cloudflare/clef) · [Details](models/decoder-head.md#clef)
+
+![Clef — Source-based architecture diagram](assets/architectures/clef-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Cloudflare/clef)*
+
+<a id="clm"></a>
+
+### Contrastive Language Models (CLM)
+
+CLM is a contrastive System One model that scores candidate actions against a state rather than generating text. Its documented client supports noul, choice, and score objects and returns option probabilities; it serves through a TypeSafe-compatible System One endpoint. The reference CLM-8B checkpoint is a pair of heads on Qwen3-8B embeddings, while task-specific verifier heads are separately fine-tuned variants.
+
+[Model card](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B) · [GitHub](https://github.com/Contrastive-LM/CLM) · [Details](models/encoder.md#clm)
+
+![Contrastive Language Models (CLM) — Source-based architecture diagram](assets/architectures/clm-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B)*
+
 <a id="d1-omni"></a>
 
 ### d1-omni-600M
@@ -185,6 +241,30 @@ d1-omni-600M is Liquid AI's first experimental open checkpoint of its d1 decisio
 ![d1-omni-600M — Figure 3: d1-omni-600M architecture diagram](assets/architectures/d1-omni.png)
 
 *Figure 3: d1-omni-600M architecture diagram · [Source](https://www.liquid.ai/blog/open-d1)*
+
+<a id="decision-2"></a>
+
+### Decision 2.0
+
+Decision 2.0 is vLLM Semantic Router's family of structured-decision models. Its documented API takes text or JSON state plus one or more choice, yes/no, or score questions, answers all questions in one forward pass, and returns a probability for each answer. The Vega card documents the family package as a Qwen backbone plus adapter and decision-head weights and reports its own JevArena, transfer, and Decision Index results.
+
+[Model card](https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B) · [Details](models/decoder-head.md#decision-2)
+
+![Decision 2.0 — Source-based architecture diagram](assets/architectures/decision-2-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/vllm-sr/Decision-2.0-Vega-27B)*
+
+<a id="dwight-4b"></a>
+
+### Dwight 4B
+
+Dwight 4B is Zime AI's sales-call decision model. The card documents typed yes/no, choice, and 0-to-10 score questions over a transcript, with a calibrated confidence from the first option token, and reports decision evaluation on held-out calls plus calibration-error estimates at scale. It also has a separate JSON-generating insight function, which is not the decision readout described here.
+
+[Model card](https://huggingface.co/zime-ai/dwight-4b) · [Details](models/lm-logit.md#dwight-4b)
+
+![Dwight 4B — Source-based architecture diagram](assets/architectures/dwight-4b-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/zime-ai/dwight-4b)*
 
 <a id="embeddinggemma-2-typed-decision"></a>
 
@@ -210,6 +290,18 @@ GEV-26B-Decide is AutoTrust AI's decision model on google/gemma-4-26B-A4B-it (26
 
 *Source-based architecture diagram · [Source](https://huggingface.co/autotrust/GEV-26B-Decide)*
 
+<a id="imajev"></a>
+
+### imajev
+
+imajev is Mohit Kumar's multimodal typed-decision family. The model card documents text and up to two image inputs, typed noul, choice, and score questions, and a probability distribution including an explicit unknown outcome; it uses a Jev-shaped SystemOne request and one forward pass per question. The card reports its own JevBench, Image JevBench, DecisionBench, and other evaluations.
+
+[Model card](https://huggingface.co/mohit67890/imajev-4b) · [GitHub](https://github.com/mohit67890/imajev) · [Details](models/decoder-head.md#imajev)
+
+![imajev — Source-based architecture diagram](assets/architectures/imajev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/mohit67890/imajev-4b)*
+
 <a id="intern-decision"></a>
 
 ### Intern-Decision
@@ -221,6 +313,18 @@ Intern-Decision is a 0.8B, 2B, and 4B family of multimodal decision models. A re
 ![Intern-Decision — Figure 2 (PDF p. 4)](assets/architectures/intern-decision.png)
 
 *Figure 2 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.22131)*
+
+<a id="jeeves"></a>
+
+### Jeeves
+
+Jeeves is PostHog's Jev-like decision model, released with weights, training code and evaluation data. It accepts a state and noul, choice, and score questions in a Jev-compatible request and reads option probabilities without text generation; when calibrated direct confidence is below a threshold it can first generate a bounded reasoning trace and read the decision again.
+
+[GitHub](https://github.com/PostHog/jeeves) · [Details](models/decoder-head.md#jeeves)
+
+![Jeeves — Source-based architecture diagram](assets/architectures/jeeves-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/PostHog/jeeves)*
 
 <a id="jev"></a>
 
@@ -270,6 +374,18 @@ JevK5 is an independent open-weight alternative to TypeSafe's Jev, released by a
 
 *Source-based architecture diagram · [Source](https://huggingface.co/alibiserikbay/JevK5)*
 
+<a id="jevos"></a>
+
+### jevos
+
+jevos is a local decision-model release from feder-cr. Its README documents a Jev-compatible request with a text or JSON state and noul, choice, and score questions; it returns the probability of every answer and can share one state across several questions. The repository reports latency and public comparison results.
+
+[GitHub](https://github.com/feder-cr/jev) · [Details](models/compact.md#jevos)
+
+![jevos — Source-based architecture diagram](assets/architectures/jevos-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/feder-cr/jev)*
+
 <a id="kev"></a>
 
 ### Kev
@@ -305,6 +421,18 @@ lev is an open System One decision model released by Interfaze as a LoRA adapter
 ![lev — assets/how-it-works.png in model card](assets/architectures/lev.png)
 
 *assets/how-it-works.png in model card · [Source](https://huggingface.co/interfaze-ai/lev)*
+
+<a id="mapika-decider"></a>
+
+### Mapika decider
+
+Mapika decider is a family of open System One-style typed-decision models. The v12 2B card documents text and image state, explicit option lists, a /v1/systemone interface, fitted temperatures by question type, and evaluations on Decision Index, JevBench, held-out yes/no rows, and image question sets. The documented family includes 2B, 4B, 12B, 31B, and 35B-A3B variants.
+
+[Model card](https://huggingface.co/Mapika/decider-2b) · [GitHub](https://github.com/Mapika/decider) · [Details](models/lm-logit.md#mapika-decider)
+
+![Mapika decider — Source-based architecture diagram](assets/architectures/mapika-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Mapika/decider-2b)*
 
 <a id="matilda-jev"></a>
 
@@ -378,6 +506,18 @@ modernbert-ja-310m-jev is an unofficial, Japanese-first typed-decision model by 
 
 *Source-based architecture diagram · [Source](https://huggingface.co/argos1111/modernbert-ja-310m-jev)*
 
+<a id="nanojev"></a>
+
+### NanoJev
+
+NanoJev is a 0.6B decision model from TianyuCodings. Its README describes state, question, and candidates as inputs; complete probability distributions as outputs without output-token decoding; and a shared-head architecture for choice, boolean, and ordered-score decisions. The release reports reproducible mixed-task and gameplay evaluation, including held-out episodes and replay checks.
+
+[GitHub](https://github.com/TianyuCodings/NanoJev) · [Model card](https://huggingface.co/C-Tianyu/NanoJev) · [Details](models/compact.md#nanojev)
+
+![NanoJev — Source-based architecture diagram](assets/architectures/nanojev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/TianyuCodings/NanoJev)*
+
 <a id="ndm"></a>
 
 ### Narrow Decision Models
@@ -401,6 +541,18 @@ NeoHorse-Jev-4B is TokenRhythm's structured decision model for agent workflows, 
 ![NeoHorse-Jev — Source-based architecture diagram](assets/architectures/neohorse-jev-architecture.svg)
 
 *Source-based architecture diagram · [Source](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B)*
+
+<a id="onejev"></a>
+
+### OneJev
+
+OneJev is a multimodal System One decision family for screenshots, photos, videos, and text. Its official repository documents a Jev-compatible state-plus-questions request containing noul, choice, and score questions, per-option probabilities in one forward pass, released training data, and its own public Decision Index and multimodal benchmark results.
+
+[GitHub](https://github.com/OmniJev/OneJev) · [Details](models/lm-logit.md#onejev)
+
+![OneJev — Source-based architecture diagram](assets/architectures/onejev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/OmniJev/OneJev)*
 
 <a id="open-jev"></a>
 
@@ -438,6 +590,18 @@ OpenAI's Decisions API is a hosted interface for gpt-6-luna that evaluates share
 
 *Editorial input/output diagram · [Source](https://developers.openai.com/api/docs/guides/decisions)*
 
+<a id="openjev"></a>
+
+### OpenJev
+
+OpenJev is an open-weights model for typed decisions about text, web pages, and screenshots. Its card documents choice, yes/no, and score questions in one API request, with each question answered in one forward pass and no free-form answer parsing. It reports held-out and development evaluation rows, including comparison to its untuned base model and the hosted Jev API.
+
+[Model card](https://huggingface.co/openjev/openjev) · [Details](models/lm-logit.md#openjev)
+
+![OpenJev — Source-based architecture diagram](assets/architectures/openjev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/openjev/openjev)*
+
 <a id="openthai-systemone"></a>
 
 ### OpenThai-SystemOne
@@ -450,6 +614,30 @@ OpenThai-SystemOne is an open Thai and English System One decision model from iA
 
 *Source-based architecture diagram · [Source](https://huggingface.co/iapp/OpenThai-SystemOne)*
 
+<a id="phocinae-largha"></a>
+
+### Phocinae-Largha
+
+Phocinae-Largha is a bilingual English/Chinese compact typed-decision model. Its documented protocol accepts a state and up to 64 noul, choice, or score questions and returns a calibrated answer without generated tokens. The repository supplies its own runtime because the standard sequence-classification head is not the released decision head.
+
+[Model card](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) · [GitHub](https://github.com/Phocinae/Phocinae-Largha-150M-v1) · [Details](models/compact.md#phocinae-largha)
+
+![Phocinae-Largha — Source-based architecture diagram](assets/architectures/phocinae-largha-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1)*
+
+<a id="pplx-decider"></a>
+
+### pplx-decider
+
+pplx-decider-v1.1-27b is Perplexity's open decision checkpoint. Its card documents conversion of public human-labelled datasets into choice and noul decisions, native prediction through a separate decision head, image inputs, and a reported Decision Index score of 61.56. The supplied predict method applies the saved calibration temperature and returns probabilities over the valid candidates rather than using the language-model vocabulary head.
+
+[Model card](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) · [Details](models/decoder-head.md#pplx-decider)
+
+![pplx-decider — Source-based architecture diagram](assets/architectures/pplx-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b)*
+
 <a id="qwen-audio-jev"></a>
 
 ### Qwen-Audio-Jev
@@ -461,6 +649,18 @@ Qwen-Audio-Jev is a question-conditioned audio decision model that turns an audi
 ![Qwen-Audio-Jev — Figure 1 (PDF p. 4)](assets/architectures/qwen-audio-jev.png)
 
 *Figure 1 (PDF p. 4) · [Source](https://arxiv.org/abs/2610.21614)*
+
+<a id="rsi-jev"></a>
+
+### RSI-Jev
+
+RSI-Jev is a family of typed-decision models developed through a documented self-improving experiment loop. The official repository describes text and image states, a Jev-compatible typed-question API, one-pass calibrated option probabilities, own held-out evaluation, and public Decision Index measurements.
+
+[GitHub](https://github.com/Shanghua-Gao/RSI-Jev) · [Details](models/decoder-head.md#rsi-jev)
+
+![RSI-Jev — Source-based architecture diagram](assets/architectures/rsi-jev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/Shanghua-Gao/RSI-Jev)*
 
 <a id="sii-decision"></a>
 
@@ -498,6 +698,18 @@ StartLux-Decision is a family of open decision models from StartLux Labs describ
 
 *Figure 2 (PDF p. 6) · [Source](https://arxiv.org/abs/2610.17309)*
 
+<a id="strands-decider"></a>
+
+### Strands Decider
+
+Strands Decider is an open family of decision models for typed choices, yes/no questions, and ordinal scores. Its official README documents a single-pass masked-softmax pointer readout over declared options, a Jev-compatible server, several questions over a shared state, and its own benchmark and calibration results.
+
+[GitHub](https://github.com/strands-labs/strands-decider) · [Details](models/decoder-head.md#strands-decider)
+
+![Strands Decider — Source-based architecture diagram](assets/architectures/strands-decider-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/strands-labs/strands-decider)*
+
 <a id="pngwn-system-one-scorer"></a>
 
 ### System One scorer (pngwn)
@@ -522,6 +734,18 @@ ufakzeka-karar is ufak AI's open Turkish typed-decision model. It accepts Turkis
 
 *Editorial input/output diagram · [Source](https://github.com/ufakai/ufakzeka-karar)*
 
+<a id="valen"></a>
+
+### Valen
+
+Valen is a multimodal System One family for text, image, and video states. The official repository documents noul, choice, and score request schemas with declared options, probability distributions, shared-state execution, native weights, and its own VisualDecisionBench and public JevBench evaluation results.
+
+[GitHub](https://github.com/Valen-Team/Valen) · [Details](models/decoder-head.md#valen)
+
+![Valen — Source-based architecture diagram](assets/architectures/valen-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/Valen-Team/Valen)*
+
 <a id="verdict"></a>
 
 ### Verdict
@@ -534,6 +758,18 @@ Verdict-MQ is an open typed-decision encoder designed to answer several independ
 
 *Figure 1 (PDF p. 3) · [Source](https://arxiv.org/abs/2610.20778)*
 
+<a id="von"></a>
+
+### Von
+
+Von is an open non-autoregressive System One decision model. Its documented API accepts a text or JSON state and typed noul, choice, and score questions, including several questions over one state, and returns a probability distribution without generating tokens. The repository reports benchmarks and a refitting tool for its shipped calibration.
+
+[GitHub](https://github.com/wfzyx/von) · [Details](models/encoder.md#von)
+
+![Von — Source-based architecture diagram](assets/architectures/von-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/wfzyx/von)*
+
 <a id="w1-jev"></a>
 
 ### W1-JEV
@@ -545,6 +781,30 @@ W1-JEV is a decision model from WhaletechAI built on its W1 diffusion language m
 ![W1-JEV — Source-based architecture diagram](assets/architectures/w1-jev-architecture.svg)
 
 *Source-based architecture diagram · [Source](https://huggingface.co/WhaletechAI/W1-JEV)*
+
+<a id="wald"></a>
+
+### Wald-Q4B
+
+Wald-Q4B is an open typed-decision model served through a Jev-compatible System One API. The card documents choice and noul requests over text, images, and video, a single-pass option-letter-logit readout, and a fallback mode that reasons once only below a confidence threshold. Its authors report Decision Index, JevBench, transfer, and video results.
+
+[Model card](https://huggingface.co/org2ai/Wald-4B) · [Details](models/lm-logit.md#wald)
+
+![Wald-Q4B — Source-based architecture diagram](assets/architectures/wald-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/org2ai/Wald-4B)*
+
+<a id="winnow"></a>
+
+### Winnow-12B
+
+Winnow-12B is EldanRing's local typed-decision model. Its card documents a shared text or image state with noul, choice, and score questions served through SystemOne without generating an explanation; questions can reuse a cached state prefill. The card provides its own frozen JevBench and Kev benchmark results and documents the fine-tune and runtime limitations.
+
+[Model card](https://huggingface.co/EldanRing/Winnow-12B) · [GitHub](https://github.com/EldanRing/winnow-inference) · [Details](models/lm-logit.md#winnow)
+
+![Winnow-12B — Source-based architecture diagram](assets/architectures/winnow-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/EldanRing/Winnow-12B)*
 
 
 ## Acknowledgements

@@ -4,19 +4,22 @@
 
 [← Model index](../README.md#models)
 
-Reviewed as of **2026-10-21**. 16 entries have a verified source date; 23 are undated in this catalog.
+Reviewed as of **2026-10-21**. 19 entries have a verified source date; 40 are undated in this catalog.
 
 These are dates of the linked paper or explicitly dated announcement. An arXiv submission can precede or follow model, weights or API availability. A paper's first submission date can also precede the release of variants discussed in later revisions. Repository updates, Hugging Face upload dates and API route aliases are not treated as release dates.
 
 | Source date | Model | Date type | Primary sources |
 | --- | --- | --- | --- |
 | 2026-10-18 | [Narrow Decision Models](../models/encoder.md#ndm) | paper | [Paper](https://arxiv.org/abs/2610.25553) · GitHub: no author-linked repository found |
+| 2026-10-17 | [OneJev](../models/lm-logit.md#onejev) | announcement | [GitHub](https://github.com/OmniJev/OneJev) |
 | 2026-10-15 | [Qwen-Audio-Jev](../models/decoder-head.md#qwen-audio-jev) | paper | [Paper](https://arxiv.org/abs/2610.21614) · GitHub: no author-linked repository found |
 | 2026-10-15 | [Intern-Decision](../models/lm-logit.md#intern-decision) | paper | [Paper](https://arxiv.org/abs/2610.22131) · [GitHub](https://github.com/InternLM/Intern-Decision) |
 | 2026-10-14 | [Verdict](../models/encoder.md#verdict) | paper | [Paper](https://arxiv.org/abs/2610.20778) · GitHub: no author-linked repository found |
 | 2026-10-14 | [ASOM](../models/encoder.md#asom) | paper | [Paper](https://arxiv.org/abs/2610.22401) · GitHub: no author-linked repository found |
 | 2026-10-13 | [Jeva](../models/decoder-head.md#jeva) | paper | [Paper](https://arxiv.org/abs/2610.18773) · [Model card](https://huggingface.co/LIQIIIII/Jeva-4B) · [GitHub](https://github.com/LiQiiiii/Jeva) |
 | 2026-10-12 | [StartLux-Decision](../models/lm-logit.md#startlux-decision) | paper | [Paper](https://arxiv.org/abs/2610.17309) · [Model card 1](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant) · [Model card 2](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-AutoThink) · [Model card 3](https://huggingface.co/startlux-models/StartLux-Decision-v1-4B) · [GitHub](https://github.com/StartLuxLabs/StartLux-Decision) |
+| 2026-10-08 | [RSI-Jev](../models/decoder-head.md#rsi-jev) | announcement | [GitHub](https://github.com/Shanghua-Gao/RSI-Jev) |
+| 2026-10-07 | [Valen](../models/decoder-head.md#valen) | announcement | [GitHub](https://github.com/Valen-Team/Valen) |
 | 2026-10-07 | [d1-omni-600M](../models/encoder.md#d1-omni) | announcement | [Model card](https://huggingface.co/LiquidAI/d1-omni-600M) · [Announcement](https://www.liquid.ai/blog/open-d1) |
 | 2026-10-06 | [OpenAI Decisions API](../models/api.md#openai-decisions) | announcement | [Announcement](https://community.openai.com/t/decisions-api-is-now-available-in-public-beta/1403877) · [Docs](https://developers.openai.com/api/docs/guides/decisions) |
 | 2026-10-05 | [ufakzeka-karar](../models/decoder-head.md#ufakzeka-karar) | paper | [Paper](https://arxiv.org/abs/2610.06744) · [GitHub](https://github.com/ufakai/ufakzeka-karar) |
@@ -35,22 +38,39 @@ These entries remain searchable without assigning a guessed publication or relea
 - [AutoTrust JEV](../models/decoder-head.md#autotrust-jev)
 - [AutoTrust JEV-35B](../models/decoder-head.md#autotrust-jev-35b)
 - [AutoTrust-JEV-27B v1.1](../models/lm-logit.md#autotrust-jev-27b-v1-1)
+- [Bespoke Nimble](../models/lm-logit.md#nimble)
+- [Clef](../models/decoder-head.md#clef)
+- [Contrastive Language Models (CLM)](../models/encoder.md#clm)
+- [Decision 2.0](../models/decoder-head.md#decision-2)
+- [Dwight 4B](../models/lm-logit.md#dwight-4b)
 - [EmbeddingGemma 2 typed decisions](../models/encoder.md#embeddinggemma-2-typed-decision)
 - [GEV-26B-Decide](../models/decoder-head.md#gev-26b-decide)
+- [imajev](../models/decoder-head.md#imajev)
+- [Jeeves](../models/decoder-head.md#jeeves)
 - [Jev-Omni](../models/decoder-head.md#jev-omni)
 - [JevK5](../models/lm-logit.md#jevk5)
+- [jevos](../models/compact.md#jevos)
 - [Kev](../models/decoder-head.md#kev)
 - [Laya](../models/encoder.md#laya)
 - [lev](../models/lm-logit.md#lev)
+- [Mapika decider](../models/lm-logit.md#mapika-decider)
 - [Matilda-Jev](../models/lm-logit.md#matilda-jev)
 - [meraGPT Decider 1](../models/api.md#meragpt-decider-1)
 - [Microsoft-Decision-1](../models/api.md#microsoft-decision-1)
 - [mini-Jev](../models/decoder-head.md#mini-jev)
 - [MiniCPM5-2B-Jev](../models/lm-logit.md#minicpm5-2b-jev)
 - [modernbert-ja-310m-jev](../models/encoder.md#modernbert-ja-310m-jev)
+- [NanoJev](../models/compact.md#nanojev)
 - [NeoHorse-Jev](../models/decoder-head.md#neohorse-jev)
 - [Open-Jev](../models/decoder-head.md#open-jev)
 - [open-jev-deberta-v3-large](../models/encoder.md#open-jev-deberta)
+- [OpenJev](../models/lm-logit.md#openjev)
+- [Phocinae-Largha](../models/compact.md#phocinae-largha)
+- [pplx-decider](../models/decoder-head.md#pplx-decider)
 - [Solar Decide](../models/api.md#solar-decide)
+- [Strands Decider](../models/decoder-head.md#strands-decider)
 - [System One scorer (pngwn)](../models/decoder-head.md#pngwn-system-one-scorer)
+- [Von](../models/encoder.md#von)
 - [W1-JEV](../models/lm-logit.md#w1-jev)
+- [Wald-Q4B](../models/lm-logit.md#wald)
+- [Winnow-12B](../models/lm-logit.md#winnow)

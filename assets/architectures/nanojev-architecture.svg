@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">NanoJev architecture</title>
+<desc id="desc">Source-based reconstruction. TianyuCodings/NanoJev README sections Parallel decisions and model description</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1200" height="360" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">NanoJev</text>
+<polyline points="220.0,180.0 260.0,180.0 260.0,180.0 300.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="510.0,180.0 550.0,180.0 550.0,180.0 590.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="800.0,180.0 840.0,180.0 840.0,180.0 880.0,180.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="140" width="190" height="80" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="125.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State, question</text>
+<text x="125.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">and candidates</text>
+<rect x="300" y="140" width="210" height="80" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="405.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">0.6B backbone</text>
+<text x="405.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">candidate paths</text>
+<rect x="590" y="140" width="210" height="80" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="695.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Shared choice / boolean</text>
+<text x="695.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">/ score heads</text>
+<rect x="880" y="140" width="240" height="80" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1000.0" y="176.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Set-attention softmax,</text>
+<text x="1000.0" y="194.0" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">sigmoid, or level distribution</text>
+</g></svg>

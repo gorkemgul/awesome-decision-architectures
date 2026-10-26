@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="400" viewBox="0 0 1480 400" role="img" aria-labelledby="title desc">
+<title id="title">Phocinae-Largha architecture</title>
+<desc id="desc">Source-based reconstruction. Phocinae/Phocinae-Largha-150M-v1 model card sections Supported decision types and Training (mmBERT-small encoder, 2-layer decision head, 192-token head window, stored temperatures applied at inference)</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#475569"/></marker></defs>
+<rect width="1480" height="400" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="67" font-size="12" fill="#64748b">Architecture reconstructed from the cited primary source</text>
+<text x="32" y="39" font-size="25" font-weight="700" fill="#0f172a">Phocinae-Largha</text>
+<polyline points="225.0,197.5 260.0,197.5 260.0,197.5 295.0,197.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="485.0,197.5 520.0,197.5 520.0,197.5 555.0,197.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="755.0,197.5 790.0,197.5 790.0,197.5 825.0,197.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1030.0,197.5 1065.0,197.5 1065.0,197.5 1100.0,197.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1250.0,197.5 1285.0,197.5 1285.0,197.5 1320.0,197.5" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40.0" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="70.16666666666667" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="100.33333333333334" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="112.41666666666667" y="180" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="130.5" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="142.58333333333334" y="180" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#0284c7">⋯</text>
+<rect x="160.66666666666669" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<rect x="190.83333333333334" y="160" width="24.166666666666668" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+<text x="127.5" y="215" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">State, typed questions</text>
+<text x="127.5" y="233" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">and options</text>
+<rect x="305.0" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="334.3333333333333" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="363.6666666666667" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="375.33333333333337" y="180" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="393.0" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="404.6666666666667" y="180" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#d97706">⋯</text>
+<rect x="422.3333333333333" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<rect x="451.66666666666663" y="160" width="23.333333333333332" height="30" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="390.0" y="215" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Rendered request</text>
+<text x="390.0" y="233" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(max_len 512)</text>
+<polygon points="563,136 747,136 699.0,205 611.0,205" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="655.0" y="228" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">mmBERT-small</text>
+<text x="655.0" y="246" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">encoder</text>
+<rect x="825" y="145" width="205" height="105" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="1.4"/>
+<text x="927.5" y="193.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">2-layer decision head</text>
+<text x="927.5" y="211.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">(192-token window)</text>
+<rect x="1100" y="145" width="150" height="105" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1175.0" y="193.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Stored</text>
+<text x="1175.0" y="211.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">temperatures</text>
+<rect x="1320" y="145" width="140" height="105" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="1390.0" y="193.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">Calibrated</text>
+<text x="1390.0" y="211.5" text-anchor="middle" font-size="14" font-weight="500" fill="#111827">decision output</text>
+</g></svg>

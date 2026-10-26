@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**1 model · Reviewed 2026-10-21**
+**4 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -18,6 +18,9 @@ Dates refer to papers or announcements, not necessarily model releases.
 | Model | Source date | Input → output | Interaction |
 | --- | --- | --- | --- |
 | [Bekko System One v0](#bekko-system-one) | 2026-09-30 | T → noul, choice, score | custom |
+| [jevos](#jevos) | — | T → noul, choice, score | systemone |
+| [NanoJev](#nanojev) | — | T → noul, choice, score | custom |
+| [Phocinae-Largha](#phocinae-largha) | — | T → noul, choice, score | custom |
 
 </details>
 
@@ -47,5 +50,84 @@ Likes on 2026-10-21: 400M 15, 17M 14, 68M 3 (no designated main repository; the 
 **License:** code: MIT.
 
 **Variants:** bekko-system-one-v0-17m (cross-encoder/ettin-reranker-17m-v1, 7 layers, hidden size 256, 16.80M parameters, 3.90M active); bekko-system-one-v0-68m (cross-encoder/ettin-reranker-68m-v1, 19 layers, hidden size 512, 68M parameters, 42M active); bekko-system-one-v0-400m (cross-encoder/ettin-reranker-400m-v1, 28 layers, hidden size 1024, 395M parameters, 343M active).
+
+</details>
+
+<a id="jevos"></a>
+
+### jevos
+
+CPU-served non-autoregressive decision model whose documented System One API returns per-answer probabilities without output tokens.
+
+jevos is a local decision-model release from feder-cr. Its README documents a Jev-compatible request with a text or JSON state and noul, choice, and score questions; it returns the probability of every answer and can share one state across several questions. The repository reports latency and public comparison results.
+
+[GitHub](https://github.com/feder-cr/jev)
+
+![jevos — Source-based architecture diagram](../assets/architectures/jevos-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/feder-cr/jev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+916 GitHub stars on 2026-10-26. The README documents a 512-token context, CPU-only packaged inference and GGUF variants. Code is MIT; the weight license is not established by the reviewed repository. Calibration: not described in the sources. Questions: multiple questions per request; the shared state is read once.
+
+**License:** code: MIT.
+
+**Variants:** jevos-v5; OpenVINO INT8 and GGUF builds.
+
+</details>
+
+<a id="nanojev"></a>
+
+### NanoJev
+
+A 0.6B parallel decision model whose backbone encodes candidate paths and whose shared heads use set-attention plus softmax for choice, sigmoid for boolean, and a level distribution for score.
+
+NanoJev is a 0.6B decision model from TianyuCodings. Its README describes state, question, and candidates as inputs; complete probability distributions as outputs without output-token decoding; and a shared-head architecture for choice, boolean, and ordered-score decisions. The release reports reproducible mixed-task and gameplay evaluation, including held-out episodes and replay checks.
+
+[GitHub](https://github.com/TianyuCodings/NanoJev) · [Model card](https://huggingface.co/C-Tianyu/NanoJev)
+
+![NanoJev — Source-based architecture diagram](../assets/architectures/nanojev-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/TianyuCodings/NanoJev)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+88 likes on 2026-10-26 for C-Tianyu/NanoJev; no NanoJev paper or technical report was located. Choice accepts 2 to 255 supplied candidates and score supports 2 to 10 ordered levels. Calibration: not described in the sources. Questions: the source describes parallel independent states, questions, and candidate paths; multi-question behavior for one state is not described.
+
+**License:** code: MIT License.
+
+</details>
+
+<a id="phocinae-largha"></a>
+
+### Phocinae-Largha
+
+A 144.3M mmBERT-small encoder with a two-layer typed decision head that scores declared options in one non-generative pass.
+
+Phocinae-Largha is a bilingual English/Chinese compact typed-decision model. Its documented protocol accepts a state and up to 64 noul, choice, or score questions and returns a calibrated answer without generated tokens. The repository supplies its own runtime because the standard sequence-classification head is not the released decision head.
+
+[Model card](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) · [GitHub](https://github.com/Phocinae/Phocinae-Largha-150M-v1)
+
+![Phocinae-Largha — Source-based architecture diagram](../assets/architectures/phocinae-largha-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** custom
+
+28 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The card documents a 512-token default maximum length, a 192-token head budget, up to 255 choice options, and CPU inference. Its reported typed-decisions evaluation was re-scored by the benchmark maintainers after the authors disclosed partial split exposure. Weights and model-card files are Apache-2.0; the GitHub documentation repository is also Apache-2.0. Calibration: the training recipe uses CE plus Brier loss and the release includes calibration files; no fitting procedure is described in the reviewed card. Questions: up to 64 questions per request; whether they are answered independently or jointly is not described in the sources.
+
+**License:** code: Apache-2.0; weights: apache-2.0.
+
+**Variants:** Phocinae-Largha-150M-v1 (144.3M, English and Chinese).
 
 </details>

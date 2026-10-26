@@ -4,7 +4,7 @@
 
 [← All models](../README.md#models)
 
-**10 models · Reviewed 2026-10-21**
+**12 models · Reviewed 2026-10-21**
 
 Primary-source figures and labeled input/output diagrams. [Figure credits](../assets/architectures/CREDITS.md).
 
@@ -20,6 +20,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [ASOM](#asom) | 2026-10-14 | T, A → noul, choice, score | custom |
 | [Bongard](#bongard) | 2026-09-30 | T, I → noul, choice, score | systemone |
 | [Chinese-Jev](#chinese-jev) | 2026-09-29 | T → noul, choice, score | custom |
+| [Contrastive Language Models (CLM)](#clm) | — | T → noul, choice, score | systemone |
 | [d1-omni-600M](#d1-omni) | 2026-10-07 | T, I, A → noul, choice, score | custom |
 | [EmbeddingGemma 2 typed decisions](#embeddinggemma-2-typed-decision) | — | T → noul, choice, score | custom |
 | [Laya](#laya) | — | T → noul, choice, score | systemone |
@@ -27,6 +28,7 @@ Dates refer to papers or announcements, not necessarily model releases.
 | [Narrow Decision Models](#ndm) | 2026-10-18 | T → noul, choice, score | custom |
 | [open-jev-deberta-v3-large](#open-jev-deberta) | — | T → noul, choice, score | custom |
 | [Verdict](#verdict) | 2026-10-14 | T → noul, choice, score | custom |
+| [Von](#von) | — | T → noul, choice, score | systemone |
 
 </details>
 
@@ -104,6 +106,33 @@ Chinese-Jev is a Chinese-language System One family trained first on a general 1
 The model is initialized from Laya Multilingual's mmBERT-base encoder and decision head, then fine-tuned with a two-layer decision Transformer and shared scorer. The paper describes model and data release as future work and links a project page, but no author-linked GitHub repository. Calibration: RLCD with log, spherical, and ranked probability scores. Questions: not described in the sources.
 
 **Variants:** Chinese-Jev General; Chinese-Jev Medical; Chinese-Jev Legal; Chinese-Jev Financial.
+
+</details>
+
+<a id="clm"></a>
+
+### Contrastive Language Models (CLM)
+
+Frozen Qwen3-8B last-token-pooled encoder with separate 20M-parameter state and action projection heads trained by bidirectional InfoNCE, scoring state/action embeddings by dot product.
+
+CLM is a contrastive System One model that scores candidate actions against a state rather than generating text. Its documented client supports noul, choice, and score objects and returns option probabilities; it serves through a TypeSafe-compatible System One endpoint. The reference CLM-8B checkpoint is a pair of heads on Qwen3-8B embeddings, while task-specific verifier heads are separately fine-tuned variants.
+
+[Model card](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B) · [GitHub](https://github.com/Contrastive-LM/CLM)
+
+![Contrastive Language Models (CLM) — Source-based architecture diagram](../assets/architectures/clm-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+786 likes on 2026-10-26 for Contrastive-LM/CLM-v0.1-8B, the reference checkpoint; no paper or technical report was found. The repository documents cached state and action embeddings, an embedding-server requirement, and a 2,048-token serving example. Reported agentic verifier results use fine-tuned heads rather than the reviewed zero-shot reference checkpoint. Calibration: not described in the sources. Questions: several typed questions can be supplied in one request; the sources do not state whether their scores are computed independently or jointly.
+
+**License:** code: Apache-2.0; weights: Apache-2.0.
+
+**Variants:** CLM-v0.1-8B (reference state and action heads on Qwen3-8B); CLM-35B (announced future multimodal rung).
 
 </details>
 
@@ -279,5 +308,32 @@ Verdict-MQ is an open typed-decision encoder designed to answer several independ
 The paper initializes Verdict-MQ from ModernBERT and reports a 395M model. It packs all question blocks after the state, while each block attends only to the state and itself; an optional position-free option mixer can compare the options of one question. No code repository link was established from the reviewed paper. Calibration: temperature scaling fitted on held-out cases. Questions: multiple questions per request; answered independently.
 
 **Variants:** Verdict-MQ (packed multi-question encoder); Verdict-CE (per-question cross-encoder control).
+
+</details>
+
+<a id="von"></a>
+
+### Von
+
+ModernBERT encoder with an option-marker decision head that scores declared options and normalizes them with a calibrated probability map.
+
+Von is an open non-autoregressive System One decision model. Its documented API accepts a text or JSON state and typed noul, choice, and score questions, including several questions over one state, and returns a probability distribution without generating tokens. The repository reports benchmarks and a refitting tool for its shipped calibration.
+
+[GitHub](https://github.com/wfzyx/von)
+
+![Von — Source-based architecture diagram](../assets/architectures/von-architecture.svg)
+
+*Source-based architecture diagram · [Source](https://github.com/wfzyx/von)*
+
+<details>
+<summary>Details</summary>
+
+**Input → output:** T → noul, choice, score · **Interaction:** systemone
+
+919 GitHub stars on 2026-10-26. The README describes a 395M ModernBERT encoder, an 8,192-token state limit, CPU and GPU serving, and published benchmark results. Code and weights are Apache-2.0. Calibration: a shipped marker calibration map; the CLI can select and refit a scalar or feature map by k-fold CV. Questions: multiple questions per state; documented as costing one forward pass.
+
+**License:** code: Apache-2.0; weights: Apache-2.0.
+
+**Variants:** Von 1.3.0; CPU/OpenVINO, CUDA, ROCm and Apple MPS serving.
 
 </details>
