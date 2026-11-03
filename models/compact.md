@@ -72,7 +72,7 @@ jevos is a local decision-model release from feder-cr. Its README documents a Je
 
 **Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-916 GitHub stars on 2026-10-26. The README documents a 512-token context, CPU-only packaged inference and GGUF variants. Code is MIT; the weight license is not established by the reviewed repository. Calibration: not described in the sources. Questions: multiple questions per request; the shared state is read once.
+951 GitHub stars on 2026-11-03. The README documents a 512-token context, CPU-only packaged inference and GGUF variants. Code is MIT; the weight license is not established by the reviewed repository. Calibration: not described in the sources. Questions: multiple questions per request; the shared state is read once.
 
 **License:** code: MIT.
 
@@ -99,7 +99,7 @@ NanoJev is a 0.6B decision model from TianyuCodings. Its README describes state,
 
 **Input → output:** T → noul, choice, score · **Interaction:** custom
 
-88 likes on 2026-10-26 for C-Tianyu/NanoJev; no NanoJev paper or technical report was located. Choice accepts 2 to 255 supplied candidates and score supports 2 to 10 ordered levels. Calibration: not described in the sources. Questions: the source describes parallel independent states, questions, and candidate paths; multi-question behavior for one state is not described.
+2578 GitHub stars on 2026-11-03 for C-Tianyu/NanoJev; no NanoJev paper or technical report was located. Choice accepts 2 to 255 supplied candidates and score supports 2 to 10 ordered levels. Calibration: not described in the sources. Questions: the source describes parallel independent states, questions, and candidate paths; multi-question behavior for one state is not described.
 
 **License:** code: MIT License.
 
@@ -124,7 +124,7 @@ Phocinae-Largha is a bilingual English/Chinese compact typed-decision model. Its
 
 **Input → output:** T → noul, choice, score · **Interaction:** custom
 
-28 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The card documents a 512-token default maximum length, a 192-token head budget, up to 255 choice options, and CPU inference. Its reported typed-decisions evaluation was re-scored by the benchmark maintainers after the authors disclosed partial split exposure. Weights and model-card files are Apache-2.0; the GitHub documentation repository is also Apache-2.0. Calibration: the training recipe uses CE plus Brier loss and the release includes calibration files; no fitting procedure is described in the reviewed card. Questions: up to 64 questions per request; whether they are answered independently or jointly is not described in the sources.
+28 likes on 2026-11-03 for the main Hugging Face repository; no paper or technical report was found. The card documents a 512-token default maximum length, a 192-token head budget, up to 255 choice options, and CPU inference. Its reported typed-decisions evaluation was re-scored by the benchmark maintainers after the authors disclosed partial split exposure. Weights and model-card files are Apache-2.0; the GitHub documentation repository is also Apache-2.0. Calibration: the training recipe uses CE plus Brier loss and the release includes calibration files; no fitting procedure is described in the reviewed card. Questions: up to 64 questions per request; whether they are answered independently or jointly is not described in the sources.
 
 **License:** code: Apache-2.0; weights: apache-2.0.
 

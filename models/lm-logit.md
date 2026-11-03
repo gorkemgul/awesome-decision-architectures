@@ -82,7 +82,7 @@ Bespoke Nimble is Bespoke Labs' open typed-decision model and recipe. A flat sch
 
 **Input → output:** T → noul, choice, score · **Interaction:** custom
 
-244 likes on 2026-10-26 for bespokelabs/Bespoke-Nimble-9B (main repository reviewed); no paper. The current 9B release is a Qwen3.5-9B LoRA adapter with up to 255 enum choices and an 8,192-token prompt limit; training uses hard labels, not Jev outputs. Calibration: the current checkpoint uses T=1.0 with no separate temperature fit; the original release used a fitted temperature of 2.179. Questions: several schema fields may be sent; each is answered independently, with shared context processed once by the Mac scorer.
+250 likes on 2026-11-03 for bespokelabs/Bespoke-Nimble-9B (main repository reviewed); no paper. The current 9B release is a Qwen3.5-9B LoRA adapter with up to 255 enum choices and an 8,192-token prompt limit; training uses hard labels, not Jev outputs. Calibration: the current checkpoint uses T=1.0 with no separate temperature fit; the original release used a fitted temperature of 2.179. Questions: several schema fields may be sent; each is answered independently, with shared context processed once by the Mac scorer.
 
 **License:** code: apache-2.0; weights: apache-2.0.
 
@@ -109,7 +109,7 @@ Dwight 4B is Zime AI's sales-call decision model. The card documents typed yes/n
 
 **Input → output:** T → noul, choice, score · **Interaction:** custom
 
-12 likes on 2026-10-26 for the main repository; no paper. The card documents 32,768 tokens of context, approximately 8,000 synthetic sales-call decision questions in training, and a sales-call-only limitation. Calibration: the card calls the renormalized option-token confidence calibrated but does not describe a fitting method. Questions: one typed question is documented per decision; later questions reuse cached transcript state.
+12 likes on 2026-11-03 for the main repository; no paper. The card documents 32,768 tokens of context, approximately 8,000 synthetic sales-call decision questions in training, and a sales-call-only limitation. Calibration: the card calls the renormalized option-token confidence calibrated but does not describe a fitting method. Questions: one typed question is documented per decision; later questions reuse cached transcript state.
 
 **License:** weights: Apache 2.0.
 
@@ -213,7 +213,7 @@ Mapika decider is a family of open System One-style typed-decision models. The v
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** systemone
 
-111 likes on 2026-10-26 for Mapika/decider-2b; no paper. The v12 card says its default noul temperature is deliberately 0.05 for JevBench and is not calibrated; fitted temperatures are 2.465 choice, 2.833 score, and 3.185 noul. Calibration: temperatures are fitted on the authors' validation rows, with a non-calibrated default noul override. Questions: one or more typed questions with explicit option lists are answered in one forward pass.
+113 likes on 2026-11-03 for Mapika/decider-2b; no paper. The v12 card says its default noul temperature is deliberately 0.05 for JevBench and is not calibrated; fitted temperatures are 2.465 choice, 2.833 score, and 3.185 noul. Calibration: temperatures are fitted on the authors' validation rows, with a non-calibrated default noul override. Questions: one or more typed questions with explicit option lists are answered in one forward pass.
 
 **License:** code: Apache-2.0; weights: apache-2.0.
 
@@ -292,7 +292,7 @@ OneJev is a multimodal System One decision family for screenshots, photos, video
 
 **Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
 
-194 GitHub stars on 2026-10-26. OneJev 1.6 was announced on 2026-10-17, with 0.8B, 4B, 9B and 27B variants. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: training uses cross-entropy plus Brier loss; no separate post-hoc calibration is described in the reviewed source. Questions: multiple questions are sent in one request; the source reports one-versus-ten-question latency.
+222 GitHub stars on 2026-11-03. OneJev 1.6 was announced on 2026-10-17, with 0.8B, 4B, 9B and 27B variants. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: training uses cross-entropy plus Brier loss; no separate post-hoc calibration is described in the reviewed source. Questions: multiple questions are sent in one request; the source reports one-versus-ten-question latency.
 
 **License:** code: Apache-2.0.
 
@@ -319,7 +319,7 @@ OpenJev is an open-weights model for typed decisions about text, web pages, and 
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** custom
 
-173 likes on 2026-10-26 for the main repository; no paper. The card documents up to 52 options in one pass and grouped passes for longer lists. Calibration: fixed settings in the supplied helper convert first-position option scores to probabilities. Questions: several typed questions may be sent in one API request; one forward pass is documented per question.
+186 likes on 2026-11-03 for the main repository; no paper. The card documents up to 52 options in one pass and grouped passes for longer lists. Calibration: fixed settings in the supplied helper convert first-position option scores to probabilities. Questions: several typed questions may be sent in one API request; one forward pass is documented per question.
 
 **License:** code: Apache 2.0; weights: CC BY-NC 4.0.
 
@@ -421,7 +421,7 @@ Wald-Q4B is an open typed-decision model served through a Jev-compatible System 
 
 **Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
 
-12 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The reviewed v2.1 card documents up to 26 options per direct letter readout, a one-pass knockout for longer lists, a 0.7 default Auto gate, and a frozen temperature table. The vision tower is the unchanged Qwen3.5-4B tower; one video per request is supported by the documented server. Calibration: frozen temperature table. Questions: multiple typed questions can be sent in one request; their independence or joint processing is not described in the sources.
+13 likes on 2026-11-03 for the main Hugging Face repository; no paper or technical report was found. The reviewed v2.1 card documents up to 26 options per direct letter readout, a one-pass knockout for longer lists, a 0.7 default Auto gate, and a frozen temperature table. The vision tower is the unchanged Qwen3.5-4B tower; one video per request is supported by the documented server. Calibration: frozen temperature table. Questions: multiple typed questions can be sent in one request; their independence or joint processing is not described in the sources.
 
 **License:** code: apache-2.0; weights: apache-2.0.
 
@@ -448,7 +448,7 @@ Winnow-12B is EldanRing's local typed-decision model. Its card documents a share
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** systemone
 
-74 likes on 2026-10-26 for EldanRing/Winnow-12B (main repository reviewed); no paper. It is a merged rank-32, alpha-64 LoRA fine-tune of Gemma 4 12B IT; ordinary chat is also available from the loaded model. Calibration: default decision temperature is 1.0; no fitted calibration method is described. Questions: multiple questions share a state prefill and may reuse a cached prefix; whether they are inferred independently or jointly is not described.
+80 likes on 2026-11-03 for EldanRing/Winnow-12B (main repository reviewed); no paper. It is a merged rank-32, alpha-64 LoRA fine-tune of Gemma 4 12B IT; ordinary chat is also available from the loaded model. Calibration: default decision temperature is 1.0; no fitted calibration method is described. Questions: multiple questions share a state prefill and may reuse a cached prefix; whether they are inferred independently or jointly is not described.
 
 **License:** weights: apache-2.0.
 

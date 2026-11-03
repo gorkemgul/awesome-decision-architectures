@@ -144,7 +144,7 @@ Clef is Cloudflare's open typed-decision model. Its documented SystemOne-compati
 
 **Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
 
-2275 likes on 2026-10-26 for Cloudflare/clef (main repository reviewed); no paper. The card describes image and video state inputs, a Qwen3.8-27B base, and joint scoring of all options of all questions. Calibration: not described in the sources. Questions: several per request; all options of all questions are scored jointly.
+2335 likes on 2026-11-03 for Cloudflare/clef (main repository reviewed); no paper. The card describes image and video state inputs, a Qwen3.8-27B base, and joint scoring of all options of all questions. Calibration: not described in the sources. Questions: several per request; all options of all questions are scored jointly.
 
 **License:** code: apache-2.0; weights: apache-2.0.
 
@@ -171,7 +171,7 @@ Decision 2.0 is vLLM Semantic Router's family of structured-decision models. Its
 
 **Input → output:** T → noul, choice, score · **Interaction:** custom
 
-77 likes on 2026-10-26 for Decision-2.0-Vega-27B, the main family repository; no paper or technical report was found. Reviewed Vega documentation gives a 32,768-token input limit and 29.37B parameters. The collection also lists Lux-9B, Nox-4B, Sol-2B, Eos-0.8B, and Kai-0.6B variants; some are built on Decision 1.0 checkpoints. Calibration: null in the reviewed Vega config and not otherwise described in the card. Questions: multiple typed questions about one state are answered together in one forward pass.
+78 likes on 2026-11-03 for Decision-2.0-Vega-27B, the main family repository; no paper or technical report was found. Reviewed Vega documentation gives a 32,768-token input limit and 29.37B parameters. The collection also lists Lux-9B, Nox-4B, Sol-2B, Eos-0.8B, and Kai-0.6B variants; some are built on Decision 1.0 checkpoints. Calibration: null in the reviewed Vega config and not otherwise described in the card. Questions: multiple typed questions about one state are answered together in one forward pass.
 
 **License:** code: apache-2.0; weights: apache-2.0.
 
@@ -225,7 +225,7 @@ imajev is Mohit Kumar's multimodal typed-decision family. The model card documen
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** systemone
 
-107 likes on 2026-10-26 for mohit67890/imajev-4b (main repository reviewed); its linked technical report is also available. The 4B adapter uses Qwen3.5-4B, a rank-64 LoRA, and a 256-code readout; 2B and 9B are family variants. English only; a request permits 1 to 8 questions, 2 to 255 choice options, and at most two images. Calibration: one temperature (1.305) fitted on 150 template-generated held-out items. Questions: one forward pass per question; the documented request permits several questions.
+109 likes on 2026-11-03 for mohit67890/imajev-4b (main repository reviewed); its linked technical report is also available. The 4B adapter uses Qwen3.5-4B, a rank-64 LoRA, and a 256-code readout; 2B and 9B are family variants. English only; a request permits 1 to 8 questions, 2 to 255 choice options, and at most two images. Calibration: one temperature (1.305) fitted on 150 template-generated held-out items. Questions: one forward pass per question; the documented request permits several questions.
 
 **License:** code: apache-2.0; weights: apache-2.0.
 
@@ -252,7 +252,7 @@ Jeeves is PostHog's Jev-like decision model, released with weights, training cod
 
 **Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-431 GitHub stars on 2026-10-26. The README reports held-out and public JevBench evaluations, a block-4 diffusion drafter, and a 2,560-token default reasoning cap. Code is MIT; the reviewed repository does not separately establish the weights license. Calibration: two temperatures fitted on development data, separately for direct and post-reasoning answers. Questions: multiple questions per request; reasoning questions are documented as running in parallel.
+432 GitHub stars on 2026-11-03. The README reports held-out and public JevBench evaluations, a block-4 diffusion drafter, and a 2,560-token default reasoning cap. Code is MIT; the reviewed repository does not separately establish the weights license. Calibration: two temperatures fitted on development data, separately for direct and post-reasoning answers. Questions: multiple questions per request; reasoning questions are documented as running in parallel.
 
 **License:** code: MIT.
 
@@ -462,7 +462,7 @@ pplx-decider-v1.1-27b is Perplexity's open decision checkpoint. Its card documen
 
 **Input → output:** T, I → noul, choice · **Interaction:** custom
 
-168 likes on 2026-10-26 for the main repository; no paper. The card documents an 8,192-token text-and-image decision limit and reports that evaluated behavior requires its saved noncausal attention mode. Calibration: the supplied predict method applies the saved calibration temperature once. Questions: the documented Python API predicts a batch of state-and-question rows; multi-question request behavior is not described.
+175 likes on 2026-11-03 for the main repository; no paper. The card documents an 8,192-token text-and-image decision limit and reports that evaluated behavior requires its saved noncausal attention mode. Calibration: the supplied predict method applies the saved calibration temperature once. Questions: the documented Python API predicts a batch of state-and-question rows; multi-question request behavior is not described.
 
 **License:** weights: apache-2.0.
 
@@ -512,7 +512,7 @@ RSI-Jev is a family of typed-decision models developed through a documented self
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** systemone
 
-124 GitHub stars on 2026-10-26. The v6.1-VL release announcement is dated 2026-10-08; its 4B and 27B variants expose layer-selected decision heads. Code is MIT; weights are Apache-2.0 following the base model, with source-data caveats on model cards. Calibration: one temperature per exit and exit policies fitted on held-out proxies. Questions: the documented API accepts a questions object; question batching is not otherwise described in the reviewed source.
+130 GitHub stars on 2026-11-03. The v6.1-VL release announcement is dated 2026-10-08; its 4B and 27B variants expose layer-selected decision heads. Code is MIT; weights are Apache-2.0 following the base model, with source-data caveats on model cards. Calibration: one temperature per exit and exit policies fitted on held-out proxies. Questions: the documented API accepts a questions object; question batching is not otherwise described in the reviewed source.
 
 **License:** code: MIT; weights: Apache-2.0.
 
@@ -539,7 +539,7 @@ Strands Decider is an open family of decision models for typed choices, yes/no q
 
 **Input → output:** T, I → noul, choice, score · **Interaction:** systemone
 
-711 GitHub stars on 2026-10-26. The reviewed README describes 1.9B Qwen3.5 and Gemma 4 variants, optional image inputs, JevBench and held-out evaluations, and soups of three training runs. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: calibrated after training; the README reports Brier and calibration results. Questions: multiple question types can be combined in one command and share a state.
+752 GitHub stars on 2026-11-03. The reviewed README describes 1.9B Qwen3.5 and Gemma 4 variants, optional image inputs, JevBench and held-out evaluations, and soups of three training runs. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: calibrated after training; the README reports Brier and calibration results. Questions: multiple question types can be combined in one command and share a state.
 
 **License:** code: Apache-2.0.
 
@@ -618,7 +618,7 @@ Valen is a multimodal System One family for text, image, and video states. The o
 
 **Input → output:** T, I, V → noul, choice, score · **Interaction:** systemone
 
-882 GitHub stars on 2026-10-26. The repository announced the 0.8B, 2B and 4B release on 2026-10-07; it documents two-stage SFT and a decision head with Mixer shared-state inference. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: not described in the sources. Questions: multiple typed questions per request; shared_state or question execution is documented.
+901 GitHub stars on 2026-11-03. The repository announced the 0.8B, 2B and 4B release on 2026-10-07; it documents two-stage SFT and a decision head with Mixer shared-state inference. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: not described in the sources. Questions: multiple typed questions per request; shared_state or question execution is documented.
 
 **License:** code: Apache-2.0.
 

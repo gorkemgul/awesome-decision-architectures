@@ -351,7 +351,7 @@
    "interaction": "systemone",
    "architecture": "Qwen3.8-27B decoder with a joint-schema transformer head that routes state evidence to every question and emits one logit per allowed option, followed by a per-question softmax",
    "description": "Clef is Cloudflare's open typed-decision model. Its documented SystemOne-compatible request carries a state and typed noul, choice, or score questions, and the joint schema head scores all questions' allowed options in one forward pass without generating answer text. The model card reports Cloudflare's Decision Index and workflow evaluations.",
-   "notes": "2275 likes on 2026-10-26 for Cloudflare/clef (main repository reviewed); no paper. The card describes image and video state inputs, a Qwen3.8-27B base, and joint scoring of all options of all questions. Calibration: not described in the sources. Questions: several per request; all options of all questions are scored jointly.",
+   "notes": "2335 likes on 2026-11-03 for Cloudflare/clef (main repository reviewed); no paper. The card describes image and video state inputs, a Qwen3.8-27B base, and joint scoring of all options of all questions. Calibration: not described in the sources. Questions: several per request; all options of all questions are scored jointly.",
    "variants": [
     "clef",
     "clef-flash"
@@ -387,7 +387,7 @@
    "interaction": "systemone",
    "architecture": "Frozen Qwen3-8B last-token-pooled encoder with separate 20M-parameter state and action projection heads trained by bidirectional InfoNCE, scoring state/action embeddings by dot product",
    "description": "CLM is a contrastive System One model that scores candidate actions against a state rather than generating text. Its documented client supports noul, choice, and score objects and returns option probabilities; it serves through a TypeSafe-compatible System One endpoint. The reference CLM-8B checkpoint is a pair of heads on Qwen3-8B embeddings, while task-specific verifier heads are separately fine-tuned variants.",
-   "notes": "786 likes on 2026-10-26 for Contrastive-LM/CLM-v0.1-8B, the reference checkpoint; no paper or technical report was found. The repository documents cached state and action embeddings, an embedding-server requirement, and a 2,048-token serving example. Reported agentic verifier results use fine-tuned heads rather than the reviewed zero-shot reference checkpoint. Calibration: not described in the sources. Questions: several typed questions can be supplied in one request; the sources do not state whether their scores are computed independently or jointly.",
+   "notes": "790 likes on 2026-11-03 for Contrastive-LM/CLM-v0.1-8B, the reference checkpoint; no paper or technical report was found. The repository documents cached state and action embeddings, an embedding-server requirement, and a 2,048-token serving example. Reported agentic verifier results use fine-tuned heads rather than the reviewed zero-shot reference checkpoint. Calibration: not described in the sources. Questions: several typed questions can be supplied in one request; the sources do not state whether their scores are computed independently or jointly.",
    "variants": [
     "CLM-v0.1-8B (reference state and action heads on Qwen3-8B)",
     "CLM-35B (announced future multimodal rung)"
@@ -472,7 +472,7 @@
    "interaction": "custom",
    "architecture": "Qwen decoder backbones with a Decision 2 package: a LoRA adapter and separate decision-head weights produce typed option probabilities without generating text",
    "description": "Decision 2.0 is vLLM Semantic Router's family of structured-decision models. Its documented API takes text or JSON state plus one or more choice, yes/no, or score questions, answers all questions in one forward pass, and returns a probability for each answer. The Vega card documents the family package as a Qwen backbone plus adapter and decision-head weights and reports its own JevArena, transfer, and Decision Index results.",
-   "notes": "77 likes on 2026-10-26 for Decision-2.0-Vega-27B, the main family repository; no paper or technical report was found. Reviewed Vega documentation gives a 32,768-token input limit and 29.37B parameters. The collection also lists Lux-9B, Nox-4B, Sol-2B, Eos-0.8B, and Kai-0.6B variants; some are built on Decision 1.0 checkpoints. Calibration: null in the reviewed Vega config and not otherwise described in the card. Questions: multiple typed questions about one state are answered together in one forward pass.",
+   "notes": "78 likes on 2026-11-03 for Decision-2.0-Vega-27B, the main family repository; no paper or technical report was found. Reviewed Vega documentation gives a 32,768-token input limit and 29.37B parameters. The collection also lists Lux-9B, Nox-4B, Sol-2B, Eos-0.8B, and Kai-0.6B variants; some are built on Decision 1.0 checkpoints. Calibration: null in the reviewed Vega config and not otherwise described in the card. Questions: multiple typed questions about one state are answered together in one forward pass.",
    "variants": [
     "Vega-27B",
     "Lux-9B",
@@ -512,7 +512,7 @@
    "interaction": "custom",
    "architecture": "Qwen3-4B-Instruct-2507 fine-tuned with LoRA for sales-call decisions, read from first generated-token option probabilities and renormalized over the supplied options",
    "description": "Dwight 4B is Zime AI's sales-call decision model. The card documents typed yes/no, choice, and 0-to-10 score questions over a transcript, with a calibrated confidence from the first option token, and reports decision evaluation on held-out calls plus calibration-error estimates at scale. It also has a separate JSON-generating insight function, which is not the decision readout described here.",
-   "notes": "12 likes on 2026-10-26 for the main repository; no paper. The card documents 32,768 tokens of context, approximately 8,000 synthetic sales-call decision questions in training, and a sales-call-only limitation. Calibration: the card calls the renormalized option-token confidence calibrated but does not describe a fitting method. Questions: one typed question is documented per decision; later questions reuse cached transcript state.",
+   "notes": "12 likes on 2026-11-03 for the main repository; no paper. The card documents 32,768 tokens of context, approximately 8,000 synthetic sales-call decision questions in training, and a sales-call-only limitation. Calibration: the card calls the renormalized option-token confidence calibrated but does not describe a fitting method. Questions: one typed question is documented per decision; later questions reuse cached transcript state.",
    "variants": [
     "Dwight 4B 1.0"
    ],
@@ -625,7 +625,7 @@
    "interaction": "systemone",
    "architecture": "Qwen3.5-4B with a rank-64 LoRA adapter and a bias-free 256-code decision readout that scores option codes plus unknown, then applies a temperature-scaled distribution",
    "description": "imajev is Mohit Kumar's multimodal typed-decision family. The model card documents text and up to two image inputs, typed noul, choice, and score questions, and a probability distribution including an explicit unknown outcome; it uses a Jev-shaped SystemOne request and one forward pass per question. The card reports its own JevBench, Image JevBench, DecisionBench, and other evaluations.",
-   "notes": "107 likes on 2026-10-26 for mohit67890/imajev-4b (main repository reviewed); its linked technical report is also available. The 4B adapter uses Qwen3.5-4B, a rank-64 LoRA, and a 256-code readout; 2B and 9B are family variants. English only; a request permits 1 to 8 questions, 2 to 255 choice options, and at most two images. Calibration: one temperature (1.305) fitted on 150 template-generated held-out items. Questions: one forward pass per question; the documented request permits several questions.",
+   "notes": "109 likes on 2026-11-03 for mohit67890/imajev-4b (main repository reviewed); its linked technical report is also available. The 4B adapter uses Qwen3.5-4B, a rank-64 LoRA, and a 256-code readout; 2B and 9B are family variants. English only; a request permits 1 to 8 questions, 2 to 255 choice options, and at most two images. Calibration: one temperature (1.305) fitted on 150 template-generated held-out items. Questions: one forward pass per question; the documented request permits several questions.",
    "variants": [
     "imajev-2b",
     "imajev-4b",
@@ -712,7 +712,7 @@
    "interaction": "systemone",
    "architecture": "Qwen3.5-9B with a rank-16 LoRA adapter and pointer head that scores option-end hidden states against a decide token, softmaxed with separate direct and reasoning temperatures",
    "description": "Jeeves is PostHog's Jev-like decision model, released with weights, training code and evaluation data. It accepts a state and noul, choice, and score questions in a Jev-compatible request and reads option probabilities without text generation; when calibrated direct confidence is below a threshold it can first generate a bounded reasoning trace and read the decision again.",
-   "notes": "431 GitHub stars on 2026-10-26. The README reports held-out and public JevBench evaluations, a block-4 diffusion drafter, and a 2,560-token default reasoning cap. Code is MIT; the reviewed repository does not separately establish the weights license. Calibration: two temperatures fitted on development data, separately for direct and post-reasoning answers. Questions: multiple questions per request; reasoning questions are documented as running in parallel.",
+   "notes": "432 GitHub stars on 2026-11-03. The README reports held-out and public JevBench evaluations, a block-4 diffusion drafter, and a 2,560-token default reasoning cap. Code is MIT; the reviewed repository does not separately establish the weights license. Calibration: two temperatures fitted on development data, separately for direct and post-reasoning answers. Questions: multiple questions per request; reasoning questions are documented as running in parallel.",
    "variants": [
     "Jeeves v1 and v2",
     "PostHog/jeeves-fp8 conversion"
@@ -953,7 +953,7 @@
    "interaction": "systemone",
    "architecture": "CPU-served non-autoregressive decision model whose documented System One API returns per-answer probabilities without output tokens",
    "description": "jevos is a local decision-model release from feder-cr. Its README documents a Jev-compatible request with a text or JSON state and noul, choice, and score questions; it returns the probability of every answer and can share one state across several questions. The repository reports latency and public comparison results.",
-   "notes": "916 GitHub stars on 2026-10-26. The README documents a 512-token context, CPU-only packaged inference and GGUF variants. Code is MIT; the weight license is not established by the reviewed repository. Calibration: not described in the sources. Questions: multiple questions per request; the shared state is read once.",
+   "notes": "951 GitHub stars on 2026-11-03. The README documents a 512-token context, CPU-only packaged inference and GGUF variants. Code is MIT; the weight license is not established by the reviewed repository. Calibration: not described in the sources. Questions: multiple questions per request; the shared state is read once.",
    "variants": [
     "jevos-v5",
     "OpenVINO INT8 and GGUF builds"
@@ -1036,7 +1036,7 @@
    "interaction": "systemone",
    "architecture": "ModernBERT-large bidirectional encoder with a decision head trained from scratch (2 transformer layers, an option-marker scorer and an act/escalate head) that scores every option at its own [MASK] token and applies a softmax over each question's options",
    "description": "Laya is a multilingual, non-autoregressive System One decision model from Convai Innovations, trained with reinforcement learning against strictly proper scoring rules (RLCD). A state (text, email, ticket or JSON) and typed questions of the kinds noul, choice and score go into one forward pass; every option is scored at its own [MASK] token, so the answer space is defined at request time and new schemas need no retraining. The root checkpoint of the Hugging Face repository is the English model, with sibling checkpoints for 100+ languages and for typed-decisions workflows bundled as subfolders, and a Router in the laya package picks a checkpoint from the detected script and language. The laya-serve server exposes the same POST /v1/systemone request shape as TypeSafe's Jev. The card itself states that the base checkpoints are near chance on its typed-decisions benchmark zero-shot and are meant to be fine-tuned and temperature-calibrated on domain data.",
-   "notes": "Card limits: the root checkpoint reads 512 tokens (head budget 192), and options share a fixed head token budget, so accuracy falls on high-cardinality choice questions (77 options on Banking77: 0.425). Ordinal score is the weakest question type, noul can follow its false/true option labels instead of the state, and the act probability carries no usable signal. Checkpoints ship over-confident, and the card reports that per-question-type and option-count temperatures fitted on own data lower ECE. Comparisons with Jev on the card use third-party published Jev figures and are not reproduced here. The package is installed with pip install laya. Calibration: per-question-type and option-count temperatures fitted on own data. Questions: multiple questions per request; interaction not described in the sources.",
+   "notes": "5,890 likes on 2026-11-03; the repository links no paper. Card limits: the root checkpoint reads 512 tokens (head budget 192), and options share a fixed head token budget, so accuracy falls on high-cardinality choice questions (77 options on Banking77: 0.425). Ordinal score is the weakest question type, noul can follow its false/true option labels instead of the state, and the act probability carries no usable signal. Checkpoints ship over-confident, and the card reports that per-question-type and option-count temperatures fitted on own data lower ECE. Comparisons with Jev on the card use third-party published Jev figures and are not reproduced here. The package is installed with pip install laya. Calibration: per-question-type and option-count temperatures fitted on own data. Questions: multiple questions per request; interaction not described in the sources.",
    "variants": [
     "laya-multilingual (mmBERT-base encoder, 100+ languages, 1,024-token default context, up to 8,192 with max_len)",
     "laya-typed-decisions (ModernBERT-large, fine-tuned on the typed-decisions workflows, 1,024-token context)"
@@ -1114,7 +1114,7 @@
    "interaction": "systemone",
    "architecture": "A family of Qwen3.5 and Gemma-based decision models sharing an option readout and returning one probability distribution per explicit option list in one forward pass",
    "description": "Mapika decider is a family of open System One-style typed-decision models. The v12 2B card documents text and image state, explicit option lists, a /v1/systemone interface, fitted temperatures by question type, and evaluations on Decision Index, JevBench, held-out yes/no rows, and image question sets. The documented family includes 2B, 4B, 12B, 31B, and 35B-A3B variants.",
-   "notes": "111 likes on 2026-10-26 for Mapika/decider-2b; no paper. The v12 card says its default noul temperature is deliberately 0.05 for JevBench and is not calibrated; fitted temperatures are 2.465 choice, 2.833 score, and 3.185 noul. Calibration: temperatures are fitted on the authors' validation rows, with a non-calibrated default noul override. Questions: one or more typed questions with explicit option lists are answered in one forward pass.",
+   "notes": "113 likes on 2026-11-03 for Mapika/decider-2b; no paper. The v12 card says its default noul temperature is deliberately 0.05 for JevBench and is not calibrated; fitted temperatures are 2.465 choice, 2.833 score, and 3.185 noul. Calibration: temperatures are fitted on the authors' validation rows, with a non-calibrated default noul override. Questions: one or more typed questions with explicit option lists are answered in one forward pass.",
    "variants": [
     "decider-2b v12",
     "decider-4b v3",
@@ -1387,7 +1387,7 @@
    "interaction": "custom",
    "architecture": "A 0.6B parallel decision model whose backbone encodes candidate paths and whose shared heads use set-attention plus softmax for choice, sigmoid for boolean, and a level distribution for score",
    "description": "NanoJev is a 0.6B decision model from TianyuCodings. Its README describes state, question, and candidates as inputs; complete probability distributions as outputs without output-token decoding; and a shared-head architecture for choice, boolean, and ordered-score decisions. The release reports reproducible mixed-task and gameplay evaluation, including held-out episodes and replay checks.",
-   "notes": "88 likes on 2026-10-26 for C-Tianyu/NanoJev; no NanoJev paper or technical report was located. Choice accepts 2 to 255 supplied candidates and score supports 2 to 10 ordered levels. Calibration: not described in the sources. Questions: the source describes parallel independent states, questions, and candidate paths; multi-question behavior for one state is not described.",
+   "notes": "2578 GitHub stars on 2026-11-03 for C-Tianyu/NanoJev; no NanoJev paper or technical report was located. Choice accepts 2 to 255 supplied candidates and score supports 2 to 10 ordered levels. Calibration: not described in the sources. Questions: the source describes parallel independent states, questions, and candidate paths; multi-question behavior for one state is not described.",
    "variants": [],
    "source_date": null,
    "source_date_kind": null,
@@ -1514,7 +1514,7 @@
    "interaction": "custom",
    "architecture": "Qwen3.5-9B with a LoRA adapter whose candidate answers are single-token codes read from LM logits and normalized with a softmax",
    "description": "Bespoke Nimble is Bespoke Labs' open typed-decision model and recipe. A flat schema of boolean, enum, or ordinal fields accompanies a text state; the scorer reads one-token candidate logits and returns probabilities instead of generated JSON. The README documents held-out and public evaluation, and each field is scored separately after shared context processing where available.",
-   "notes": "244 likes on 2026-10-26 for bespokelabs/Bespoke-Nimble-9B (main repository reviewed); no paper. The current 9B release is a Qwen3.5-9B LoRA adapter with up to 255 enum choices and an 8,192-token prompt limit; training uses hard labels, not Jev outputs. Calibration: the current checkpoint uses T=1.0 with no separate temperature fit; the original release used a fitted temperature of 2.179. Questions: several schema fields may be sent; each is answered independently, with shared context processed once by the Mac scorer.",
+   "notes": "250 likes on 2026-11-03 for bespokelabs/Bespoke-Nimble-9B (main repository reviewed); no paper. The current 9B release is a Qwen3.5-9B LoRA adapter with up to 255 enum choices and an 8,192-token prompt limit; training uses hard labels, not Jev outputs. Calibration: the current checkpoint uses T=1.0 with no separate temperature fit; the original release used a fitted temperature of 2.179. Questions: several schema fields may be sent; each is answered independently, with shared context processed once by the Mac scorer.",
    "variants": [
     "Bespoke-Nimble-9B"
    ],
@@ -1559,7 +1559,7 @@
    "interaction": "systemone",
    "architecture": "Qwen-based multimodal family trained with cross-entropy plus Brier loss and read through typed option probabilities in one forward pass",
    "description": "OneJev is a multimodal System One decision family for screenshots, photos, videos, and text. Its official repository documents a Jev-compatible state-plus-questions request containing noul, choice, and score questions, per-option probabilities in one forward pass, released training data, and its own public Decision Index and multimodal benchmark results.",
-   "notes": "194 GitHub stars on 2026-10-26. OneJev 1.6 was announced on 2026-10-17, with 0.8B, 4B, 9B and 27B variants. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: training uses cross-entropy plus Brier loss; no separate post-hoc calibration is described in the reviewed source. Questions: multiple questions are sent in one request; the source reports one-versus-ten-question latency.",
+   "notes": "222 GitHub stars on 2026-11-03. OneJev 1.6 was announced on 2026-10-17, with 0.8B, 4B, 9B and 27B variants. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: training uses cross-entropy plus Brier loss; no separate post-hoc calibration is described in the reviewed source. Questions: multiple questions are sent in one request; the source reports one-versus-ten-question latency.",
    "variants": [
     "OneJev 1.5",
     "OneJev 1.6 0.8B, 4B, 9B and 27B"
@@ -1735,7 +1735,7 @@
    "interaction": "custom",
    "architecture": "An open decision model that assigns option letters and reads their first-output-position language-model scores, then converts them to probabilities with fixed calibration settings",
    "description": "OpenJev is an open-weights model for typed decisions about text, web pages, and screenshots. Its card documents choice, yes/no, and score questions in one API request, with each question answered in one forward pass and no free-form answer parsing. It reports held-out and development evaluation rows, including comparison to its untuned base model and the hosted Jev API.",
-   "notes": "173 likes on 2026-10-26 for the main repository; no paper. The card documents up to 52 options in one pass and grouped passes for longer lists. Calibration: fixed settings in the supplied helper convert first-position option scores to probabilities. Questions: several typed questions may be sent in one API request; one forward pass is documented per question.",
+   "notes": "186 likes on 2026-11-03 for the main repository; no paper. The card documents up to 52 options in one pass and grouped passes for longer lists. Calibration: fixed settings in the supplied helper convert first-position option scores to probabilities. Questions: several typed questions may be sent in one API request; one forward pass is documented per question.",
    "variants": [],
    "source_date": null,
    "source_date_kind": null,
@@ -1812,7 +1812,7 @@
    "interaction": "custom",
    "architecture": "A 144.3M mmBERT-small encoder with a two-layer typed decision head that scores declared options in one non-generative pass",
    "description": "Phocinae-Largha is a bilingual English/Chinese compact typed-decision model. Its documented protocol accepts a state and up to 64 noul, choice, or score questions and returns a calibrated answer without generated tokens. The repository supplies its own runtime because the standard sequence-classification head is not the released decision head.",
-   "notes": "28 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The card documents a 512-token default maximum length, a 192-token head budget, up to 255 choice options, and CPU inference. Its reported typed-decisions evaluation was re-scored by the benchmark maintainers after the authors disclosed partial split exposure. Weights and model-card files are Apache-2.0; the GitHub documentation repository is also Apache-2.0. Calibration: the training recipe uses CE plus Brier loss and the release includes calibration files; no fitting procedure is described in the reviewed card. Questions: up to 64 questions per request; whether they are answered independently or jointly is not described in the sources.",
+   "notes": "28 likes on 2026-11-03 for the main Hugging Face repository; no paper or technical report was found. The card documents a 512-token default maximum length, a 192-token head budget, up to 255 choice options, and CPU inference. Its reported typed-decisions evaluation was re-scored by the benchmark maintainers after the authors disclosed partial split exposure. Weights and model-card files are Apache-2.0; the GitHub documentation repository is also Apache-2.0. Calibration: the training recipe uses CE plus Brier loss and the release includes calibration files; no fitting procedure is described in the reviewed card. Questions: up to 64 questions per request; whether they are answered independently or jointly is not described in the sources.",
    "variants": [
     "Phocinae-Largha-150M-v1 (144.3M, English and Chinese)"
    ],
@@ -1897,7 +1897,7 @@
    "interaction": "custom",
    "architecture": "Qwen3.8-27B with saved noncausal full-attention layers and a separate 255-by-5120 decision readout head whose candidate scores are temperature-normalized",
    "description": "pplx-decider-v1.1-27b is Perplexity's open decision checkpoint. Its card documents conversion of public human-labelled datasets into choice and noul decisions, native prediction through a separate decision head, image inputs, and a reported Decision Index score of 61.56. The supplied predict method applies the saved calibration temperature and returns probabilities over the valid candidates rather than using the language-model vocabulary head.",
-   "notes": "168 likes on 2026-10-26 for the main repository; no paper. The card documents an 8,192-token text-and-image decision limit and reports that evaluated behavior requires its saved noncausal attention mode. Calibration: the supplied predict method applies the saved calibration temperature once. Questions: the documented Python API predicts a batch of state-and-question rows; multi-question request behavior is not described.",
+   "notes": "175 likes on 2026-11-03 for the main repository; no paper. The card documents an 8,192-token text-and-image decision limit and reports that evaluated behavior requires its saved noncausal attention mode. Calibration: the supplied predict method applies the saved calibration temperature once. Questions: the documented Python API predicts a batch of state-and-question rows; multi-question request behavior is not described.",
    "variants": [
     "pplx-decider-v1-27b",
     "pplx-decider-v1.1-27b"
@@ -1965,7 +1965,7 @@
    "interaction": "systemone",
    "architecture": "Fine-tuned Qwen3.5 or Qwen3.8 decoder family with option pooling, decision heads at selected layers, and calibrated early-exit policies",
    "description": "RSI-Jev is a family of typed-decision models developed through a documented self-improving experiment loop. The official repository describes text and image states, a Jev-compatible typed-question API, one-pass calibrated option probabilities, own held-out evaluation, and public Decision Index measurements.",
-   "notes": "124 GitHub stars on 2026-10-26. The v6.1-VL release announcement is dated 2026-10-08; its 4B and 27B variants expose layer-selected decision heads. Code is MIT; weights are Apache-2.0 following the base model, with source-data caveats on model cards. Calibration: one temperature per exit and exit policies fitted on held-out proxies. Questions: the documented API accepts a questions object; question batching is not otherwise described in the reviewed source.",
+   "notes": "130 GitHub stars on 2026-11-03. The v6.1-VL release announcement is dated 2026-10-08; its 4B and 27B variants expose layer-selected decision heads. Code is MIT; weights are Apache-2.0 following the base model, with source-data caveats on model cards. Calibration: one temperature per exit and exit policies fitted on held-out proxies. Questions: the documented API accepts a questions object; question batching is not otherwise described in the reviewed source.",
    "variants": [
     "v1.0 through v6.1-VL",
     "4B and 27B v6.1-VL"
@@ -2156,7 +2156,7 @@
    "interaction": "systemone",
    "architecture": "Qwen3.5 or Gemma 4 decoder torso with its language-model head removed, a rank-16 LoRA adapter, and a pointer head that compares answer and option-token hidden states",
    "description": "Strands Decider is an open family of decision models for typed choices, yes/no questions, and ordinal scores. Its official README documents a single-pass masked-softmax pointer readout over declared options, a Jev-compatible server, several questions over a shared state, and its own benchmark and calibration results.",
-   "notes": "711 GitHub stars on 2026-10-26. The reviewed README describes 1.9B Qwen3.5 and Gemma 4 variants, optional image inputs, JevBench and held-out evaluations, and soups of three training runs. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: calibrated after training; the README reports Brier and calibration results. Questions: multiple question types can be combined in one command and share a state.",
+   "notes": "752 GitHub stars on 2026-11-03. The reviewed README describes 1.9B Qwen3.5 and Gemma 4 variants, optional image inputs, JevBench and held-out evaluations, and soups of three training runs. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: calibrated after training; the README reports Brier and calibration results. Questions: multiple question types can be combined in one command and share a state.",
    "variants": [
     "Qwen3.5 2B v1",
     "Gemma 4 E2B, E4B, 12B and 26B-A4B v1"
@@ -2232,7 +2232,7 @@
    "interaction": "systemone",
    "architecture": "Qwen3.5 backbone with a Mixer and a native decision head for shared-state text, image and video typed-question inference",
    "description": "Valen is a multimodal System One family for text, image, and video states. The official repository documents noul, choice, and score request schemas with declared options, probability distributions, shared-state execution, native weights, and its own VisualDecisionBench and public JevBench evaluation results.",
-   "notes": "882 GitHub stars on 2026-10-26. The repository announced the 0.8B, 2B and 4B release on 2026-10-07; it documents two-stage SFT and a decision head with Mixer shared-state inference. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: not described in the sources. Questions: multiple typed questions per request; shared_state or question execution is documented.",
+   "notes": "901 GitHub stars on 2026-11-03. The repository announced the 0.8B, 2B and 4B release on 2026-10-07; it documents two-stage SFT and a decision head with Mixer shared-state inference. Code is Apache-2.0; model-card terms for weights were not separately established. Calibration: not described in the sources. Questions: multiple typed questions per request; shared_state or question execution is documented.",
    "variants": [
     "Valen 0.8B, 2B and 4B",
     "ONNX and GGUF conversions"
@@ -2302,7 +2302,7 @@
    "interaction": "systemone",
    "architecture": "ModernBERT encoder with an option-marker decision head that scores declared options and normalizes them with a calibrated probability map",
    "description": "Von is an open non-autoregressive System One decision model. Its documented API accepts a text or JSON state and typed noul, choice, and score questions, including several questions over one state, and returns a probability distribution without generating tokens. The repository reports benchmarks and a refitting tool for its shipped calibration.",
-   "notes": "919 GitHub stars on 2026-10-26. The README describes a 395M ModernBERT encoder, an 8,192-token state limit, CPU and GPU serving, and published benchmark results. Code and weights are Apache-2.0. Calibration: a shipped marker calibration map; the CLI can select and refit a scalar or feature map by k-fold CV. Questions: multiple questions per state; documented as costing one forward pass.",
+   "notes": "923 GitHub stars on 2026-11-03. The README describes a 395M ModernBERT encoder, an 8,192-token state limit, CPU and GPU serving, and published benchmark results. Code and weights are Apache-2.0. Calibration: a shipped marker calibration map; the CLI can select and refit a scalar or feature map by k-fold CV. Questions: multiple questions per state; documented as costing one forward pass.",
    "variants": [
     "Von 1.3.0",
     "CPU/OpenVINO, CUDA, ROCm and Apple MPS serving"
@@ -2381,7 +2381,7 @@
    "interaction": "systemone",
    "architecture": "A fully fine-tuned Qwen3.5-4B decoder that reads calibrated probabilities from option-letter logits, with an optional confidence-gated native thought followed by a second readout",
    "description": "Wald-Q4B is an open typed-decision model served through a Jev-compatible System One API. The card documents choice and noul requests over text, images, and video, a single-pass option-letter-logit readout, and a fallback mode that reasons once only below a confidence threshold. Its authors report Decision Index, JevBench, transfer, and video results.",
-   "notes": "12 likes on 2026-10-26 for the main Hugging Face repository; no paper or technical report was found. The reviewed v2.1 card documents up to 26 options per direct letter readout, a one-pass knockout for longer lists, a 0.7 default Auto gate, and a frozen temperature table. The vision tower is the unchanged Qwen3.5-4B tower; one video per request is supported by the documented server. Calibration: frozen temperature table. Questions: multiple typed questions can be sent in one request; their independence or joint processing is not described in the sources.",
+   "notes": "13 likes on 2026-11-03 for the main Hugging Face repository; no paper or technical report was found. The reviewed v2.1 card documents up to 26 options per direct letter readout, a one-pass knockout for longer lists, a 0.7 default Auto gate, and a frozen temperature table. The vision tower is the unchanged Qwen3.5-4B tower; one video per request is supported by the documented server. Calibration: frozen temperature table. Questions: multiple typed questions can be sent in one request; their independence or joint processing is not described in the sources.",
    "variants": [
     "Wald-Q4B v1.0, v1.1, v1.2, v2.0, and v2.1",
     "Wald-26B-A4B"
@@ -2418,7 +2418,7 @@
    "interaction": "systemone",
    "architecture": "Gemma 4 12B IT, a merged rank-32 LoRA fine-tune whose SystemOne server normalizes candidate scores over supplied options",
    "description": "Winnow-12B is EldanRing's local typed-decision model. Its card documents a shared text or image state with noul, choice, and score questions served through SystemOne without generating an explanation; questions can reuse a cached state prefill. The card provides its own frozen JevBench and Kev benchmark results and documents the fine-tune and runtime limitations.",
-   "notes": "74 likes on 2026-10-26 for EldanRing/Winnow-12B (main repository reviewed); no paper. It is a merged rank-32, alpha-64 LoRA fine-tune of Gemma 4 12B IT; ordinary chat is also available from the loaded model. Calibration: default decision temperature is 1.0; no fitted calibration method is described. Questions: multiple questions share a state prefill and may reuse a cached prefix; whether they are inferred independently or jointly is not described.",
+   "notes": "80 likes on 2026-11-03 for EldanRing/Winnow-12B (main repository reviewed); no paper. It is a merged rank-32, alpha-64 LoRA fine-tune of Gemma 4 12B IT; ordinary chat is also available from the loaded model. Calibration: default decision temperature is 1.0; no fitted calibration method is described. Questions: multiple questions share a state prefill and may reuse a cached prefix; whether they are inferred independently or jointly is not described.",
    "variants": [
     "Winnow-12B"
    ],

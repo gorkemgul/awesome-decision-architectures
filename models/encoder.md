@@ -128,7 +128,7 @@ CLM is a contrastive System One model that scores candidate actions against a st
 
 **Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-786 likes on 2026-10-26 for Contrastive-LM/CLM-v0.1-8B, the reference checkpoint; no paper or technical report was found. The repository documents cached state and action embeddings, an embedding-server requirement, and a 2,048-token serving example. Reported agentic verifier results use fine-tuned heads rather than the reviewed zero-shot reference checkpoint. Calibration: not described in the sources. Questions: several typed questions can be supplied in one request; the sources do not state whether their scores are computed independently or jointly.
+790 likes on 2026-11-03 for Contrastive-LM/CLM-v0.1-8B, the reference checkpoint; no paper or technical report was found. The repository documents cached state and action embeddings, an embedding-server requirement, and a 2,048-token serving example. Reported agentic verifier results use fine-tuned heads rather than the reviewed zero-shot reference checkpoint. Calibration: not described in the sources. Questions: several typed questions can be supplied in one request; the sources do not state whether their scores are computed independently or jointly.
 
 **License:** code: Apache-2.0; weights: Apache-2.0.
 
@@ -205,7 +205,7 @@ Laya is a multilingual, non-autoregressive System One decision model from Convai
 
 **Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-Card limits: the root checkpoint reads 512 tokens (head budget 192), and options share a fixed head token budget, so accuracy falls on high-cardinality choice questions (77 options on Banking77: 0.425). Ordinal score is the weakest question type, noul can follow its false/true option labels instead of the state, and the act probability carries no usable signal. Checkpoints ship over-confident, and the card reports that per-question-type and option-count temperatures fitted on own data lower ECE. Comparisons with Jev on the card use third-party published Jev figures and are not reproduced here. The package is installed with pip install laya. Calibration: per-question-type and option-count temperatures fitted on own data. Questions: multiple questions per request; interaction not described in the sources.
+5,890 likes on 2026-11-03; the repository links no paper. Card limits: the root checkpoint reads 512 tokens (head budget 192), and options share a fixed head token budget, so accuracy falls on high-cardinality choice questions (77 options on Banking77: 0.425). Ordinal score is the weakest question type, noul can follow its false/true option labels instead of the state, and the act probability carries no usable signal. Checkpoints ship over-confident, and the card reports that per-question-type and option-count temperatures fitted on own data lower ECE. Comparisons with Jev on the card use third-party published Jev figures and are not reproduced here. The package is installed with pip install laya. Calibration: per-question-type and option-count temperatures fitted on own data. Questions: multiple questions per request; interaction not described in the sources.
 
 **License:** weights: apache-2.0.
 
@@ -330,7 +330,7 @@ Von is an open non-autoregressive System One decision model. Its documented API 
 
 **Input → output:** T → noul, choice, score · **Interaction:** systemone
 
-919 GitHub stars on 2026-10-26. The README describes a 395M ModernBERT encoder, an 8,192-token state limit, CPU and GPU serving, and published benchmark results. Code and weights are Apache-2.0. Calibration: a shipped marker calibration map; the CLI can select and refit a scalar or feature map by k-fold CV. Questions: multiple questions per state; documented as costing one forward pass.
+923 GitHub stars on 2026-11-03. The README describes a 395M ModernBERT encoder, an 8,192-token state limit, CPU and GPU serving, and published benchmark results. Code and weights are Apache-2.0. Calibration: a shipped marker calibration map; the CLI can select and refit a scalar or feature map by k-fold CV. Questions: multiple questions per state; documented as costing one forward pass.
 
 **License:** code: Apache-2.0; weights: Apache-2.0.
 
